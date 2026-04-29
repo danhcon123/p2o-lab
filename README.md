@@ -1,5 +1,14 @@
 # P2O-Lab
+ 
+Das P2O-Lab ist eine ca. 110 m² große Learning Factory auf dem Gelände der Technischen Universität Dresden. Aufbauend auf Lösungsansätzen aus den Bereichen Modularisierung, Digitalisierung und Künstlicher Intelligenz werden im P2O-Lab die nächsten Schritte untersucht, um hochvariable Märkte mit nahezu binären Produktlebenszyklen zu bedienen. 
 
+## Versioned Digital Twin
+
+Dieses Repository ist zum einen ein Forschungsinstrument zur Untersuchung versionierter Digitaler Zwillinge für Modulhersteller und Betreiber. Zum anderen dient es dazu, die Veränderungsbedarfe und Optimierungsschritte im P2O Lab zu dokumentieren. Ziele sind zum einen einen Übericht über die offenen Punkte zu bekommen, zum anderen eine feingranulare Datenbasis für Unterstützungssysteme basierend auf generativer KI zu erzeugen. Die Strukturierung des Verzeichnisbaums der Daten folgt zum einem dem RPP-Modell (processes, products, ressources), die Ressourcen (PEAs) folgen VDI 2770.
+
+## Asset Administration Shell
+
+Im
 
 
 ## Getting started
