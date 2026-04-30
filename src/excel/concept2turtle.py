@@ -16,7 +16,7 @@ Usage example:
 import re
 import sys
 import argparse
-from collections import defaultdict, OrderedDict
+from collections import OrderedDict
 
 import pandas as pd
 
@@ -118,6 +118,7 @@ def read_konzepte(path: str, sheet: str) -> list[dict]:
         pred = row.iloc[1] if len(row) > 1 else None
         obj  = row.iloc[2] if len(row) > 2 else None
         src  = row.iloc[3] if len(row) > 3 else None
+        comment = row.iloc[5] if len(row) > 5 else None  # Column F for comments
 
         # Skip rows with empty subject or predicate
         if pd.isna(subj) or pd.isna(pred):
@@ -135,6 +136,8 @@ def read_konzepte(path: str, sheet: str) -> list[dict]:
             "predicate": str(pred).strip(),
             "object": str(obj).strip() if obj is not None and not pd.isna(obj) else "",
             "source_id": src_id,
+            "comment": str(comment).strip() if comment is not None and not pd.isna(comment) else None,
+
         })
     return rows
 
@@ -159,14 +162,24 @@ def build_subject_blocks(konzepte_rows: list[dict],
         obj_term  = make_term(row["object"],     all_prefixes) if row["object"] else "p2o:Unknown"
 
         if subj_term not in blocks:
-            blocks[subj_term] = {"seen_src_ids": set(), "descriptions": [], "triples": []}
+             blocks[subj_term] = {
+                "seen_src_ids": set(),
+                "comments": [],
+                "definitions": [],
+                "sources": [],
+                "triples": []
+            }
+        if row["comment"]:
+            blocks[subj_term]["comments"].append(escape_ttl_literal(row["comment"]))
 
         # Attach dc:description from Quellen (deduplicated per source id)
         src_id = row["source_id"]
         if src_id is not None and src_id in quellen and src_id not in blocks[subj_term]["seen_src_ids"]:
             src = quellen[src_id]
-            desc_text = f"{src['zitation']} [{src['link']}]"
-            blocks[subj_term]["descriptions"].append(escape_ttl_literal(desc_text))
+            blocks[subj_term]["sources"].append({
+                "name": escape_ttl_literal(src["zitation"]),
+                "url": src["link"]
+            })            
             blocks[subj_term]["seen_src_ids"].add(src_id)
 
         blocks[subj_term]["triples"].append((pred_term, obj_term))
@@ -191,8 +204,19 @@ def serialize_turtle(blocks: OrderedDict, all_prefixes: dict[str, str]) -> str:
         all_po: list[str] = []
 
         # dc:description triples first (Protégé-style annotation)
-        for desc in data["descriptions"]:
-            all_po.append(f'    dc:description "{desc}"')
+        for desc in data["comments"]:
+            all_po.append(f'    rdfs:comment "{desc}"')
+
+        # skos:definition triples
+        for definition in data["definitions"]:
+            all_po.append(f'    skos:definition "{definition}"')
+
+        # Source annotations (dc:source and rdfs:isDefinedBy)
+        for source in data["sources"]:
+            if source["name"]:
+                all_po.append(f'    dc:source "{source["name"]}"')
+            if source["url"]:
+                all_po.append(f'    rdfs:isDefinedBy <{source["url"]}>')
 
         # Regular predicate-object pairs
         for pred_term, obj_term in data["triples"]:
@@ -221,7 +245,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("-i", "--input",  required=True,
                         help="Path to the input Excel file (.xlsx)")
-    parser.add_argument("-o", "--output", required=True,
+    parser.add_argument("-o", "--output", required=False,
                         help="Path to the output Turtle file (.ttl)")
     parser.add_argument("-p", "--prefix", action="append", default=[],
                         metavar="PREFIX=URI",
@@ -235,6 +259,9 @@ def parse_args() -> argparse.Namespace:
                         help="Sheet name for sources (default: Quellen)")
     return parser.parse_args()
 
+def printlg(msg):
+    print(msg,file=sys.stderr)
+
 def main() -> None:
     args = parse_args()
 
@@ -244,36 +271,38 @@ def main() -> None:
 
     for pair in args.prefix:
         if "=" not in pair:
-            print(f"[WARN] Ignoring malformed prefix argument '{pair}' (expected PREFIX=URI)",
-                  file=sys.stderr)
+            printlg(f"[WARN] Ignoring malformed prefix argument '{pair}' (expected PREFIX=URI)")
             continue
         pfx, uri = pair.split("=", 1)
         all_prefixes[pfx.strip()] = uri.strip()
 
     # Read data
-    print(f"[INFO] Reading Quellen from sheet '{args.quellen_sheet}' …")
+    printlg(f"[INFO] Reading Quellen from sheet '{args.quellen_sheet}' …")
     quellen = read_quellen(args.input, args.quellen_sheet)
-    print(f"       {len(quellen)} source(s) loaded.")
+    printlg(f"       {len(quellen)} source(s) loaded.")
 
-    print(f"[INFO] Reading Konzepte from sheet '{args.konzepte_sheet}' …")
+    printlg(f"[INFO] Reading Konzepte from sheet '{args.konzepte_sheet}' …")
     konzepte_rows = read_konzepte(args.input, args.konzepte_sheet)
-    print(f"       {len(konzepte_rows)} triple(s) loaded.")
+    printlg(f"       {len(konzepte_rows)} triple(s) loaded.")
 
     # Build graph
     blocks = build_subject_blocks(konzepte_rows, quellen, all_prefixes)
-    print(f"[INFO] {len(blocks)} subject(s) found.")
+    printlg(f"[INFO] {len(blocks)} subject(s) found.")
 
     # Serialize
     turtle_doc = serialize_turtle(blocks, all_prefixes)
 
     # Write output
-    try:
-        with open(args.output, "w", encoding="utf-8") as fh:
-            fh.write(turtle_doc)
-        print(f"[OK]  Turtle file written to '{args.output}'.")
-    except OSError as exc:
-        print(f"[ERROR] Cannot write output file: {exc}", file=sys.stderr)
-        sys.exit(1)
+    if args.output:
+        try:
+            with open(args.output, "w", encoding="utf-8") as fh:
+                fh.write(turtle_doc)
+            printlg(f"[OK]  Turtle file written to '{args.output}'.")
+        except OSError as exc:
+            printlg(f"[ERROR] Cannot write output file: {exc}")
+            sys.exit(1)
+    else:
+        print(turtle_doc)
 
 if __name__ == "__main__":
     main()
