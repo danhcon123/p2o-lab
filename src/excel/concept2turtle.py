@@ -39,14 +39,15 @@ BUILTIN_PREFIXES: dict[str, str] = {
 # ---------------------------------------------------------------------------
 
 def sanitize_local_name(raw: str) -> str:
-    """Turn a free-text label into a safe Turtle local name."""
+    """Turn a free-text label into a safe Turtle local name. Prefix checking needs to done beforehand as
+    this routine simply replaces : by _ """
     # Strip surrounding triple-quotes or single/double quotes
     raw = raw.strip()
     raw = re.sub(r'^"+|"+$', "", raw)   # strip leading/trailing " characters
     raw = re.sub(r"^'+|'+$", "", raw)   # strip leading/trailing ' characters
     raw = raw.strip()
-    # Replace spaces and most punctuation with underscores
-    local = re.sub(r"[\s/()\[\]{}<>,;!?@#$%^&*+=|\~`]+", "_", raw)
+    # Replace spaces and most punctuation with underscores. 
+    local = re.sub(r"[\s/()\[\]{}<>,;:!?@#$%^&*+=|\~`]+", "_", raw)
     # Collapse multiple underscores
     local = re.sub(r"_+", "_", local)
     # Strip leading/trailing underscores
@@ -66,7 +67,8 @@ def make_term(value: str, all_prefixes: dict[str, str]) -> str:
     if ":" in value:
         prefix_part = value.split(":")[0]
         if prefix_part in all_prefixes:
-            return value   # already a valid prefixed name like owl:Class
+            # already a valid prefixed name like owl:Class, but RHS might need sanitizing
+            return f"{prefix_part}:{sanitize_local_name(value.split(":")[1])}"
 
     # Not a known prefixed name → sanitize and attach p2o:
     local = sanitize_local_name(value)

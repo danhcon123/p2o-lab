@@ -1,7 +1,7 @@
 [project]
 name = "p2o-lab"
 version = "0.1.0"
-description = "Add your description here"
+description = "Algorithms, Models, Data and Tools for the P2O Lab Digital Twin Ecosystem"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
