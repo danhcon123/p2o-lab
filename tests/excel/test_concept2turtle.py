@@ -243,13 +243,9 @@ def test_main_stdout(tmp_path, quellen_excel_bytesio, konzepte_excel_bytesio, mo
     with open(xlsx, "wb") as f:
         f.write(bio.read())
     monkeypatch.setattr(sys, "argv", ["prog", "-i", str(xlsx)])
-
-    def mock_exit(code):
-        print("it's mee")
-        raise SystemExit(code)
-    # monkeypatch.setattr(sys, "exit", lambda code=0: (_ for _ in ()).throw(SystemExit(code)))
-    monkeypatch.setattr(sys, "exit", mock_exit)
-    with pytest.raises(SystemExit) as e:
+    # Patch sys.exit to raise
+    monkeypatch.setattr(sys, "exit", lambda code=0: (_ for _ in ()).throw(SystemExit(code)))
+    with pytest.raises(SystemExit):
         main()
     out = capsys.readouterr().out
     assert "@prefix" in out
