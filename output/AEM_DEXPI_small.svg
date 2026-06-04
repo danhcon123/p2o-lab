@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420.0" height="190.9090909090909" viewBox="-5.0 -25.0 110.0 50.0">
+  <rect x="-5.0" y="-25.0" width="420.0" height="190.9090909090909" fill="#f0f0f0" />
+  <metadata>DEXPI Diagram: AEM Small PID</metadata>
+  <g id="diagram-AEM Small PID" class="diagram" fill="rgb(255,255,255)">
+    <g class="border">
+      <polyline points="0.0,20.0 100.0,20.0 100.0,-20.0 0.0,-20.0 0.0,20.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+    </g>
+    <g id="5329e458-c323-4b1b-8428-1bd017c2edc2" class="representation-group">
+      <g class="label">
+        <text x="30.0" y="5.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="4.0" fill="rgb(0,0,0)">A001</text>
+      </g>
+      <g id="146a9c60-0545-4314-95cf-3dcba3732d3b" class="representation-group">
+        <g id="146a9c60-0545-4314-95cf-3dcba3732d3b" class="representation-group" />
+      </g>
+    </g>
+    <g id="910df078-9567-4be6-8a1a-765a3e61c615" class="representation-group">
+      <g class="label">
+        <text x="70.0" y="5.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="4.0" fill="rgb(0,0,0)">B001</text>
+      </g>
+      <g id="824072ab-5938-4377-b426-5c34c503e42f" class="representation-group">
+        <g id="824072ab-5938-4377-b426-5c34c503e42f" class="representation-group" />
+      </g>
+    </g>
+    <g id="c0f8ea74-292d-48c9-ad03-67eb87a95293" class="representation-group">
+      <g class="label">
+        <text x="50.0" y="10.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="3.0" fill="rgb(0,0,0)">EL Q001 AEMClass DN50</text>
+      </g>
+      <g id="74df3d3c-80b0-4294-bb1b-55907be17619" class="representation-group">
+        <g id="d4651ca8-59ae-4eb0-8ab4-997f7d15d683" class="representation-group">
+          <g id="d4651ca8-59ae-4eb0-8ab4-997f7d15d683" class="representation-group" />
+        </g>
+        <g id="aa26ace9-e902-4756-9d74-d14c35c726ab" class="representation-group">
+          <g id="aa26ace9-e902-4756-9d74-d14c35c726ab" class="representation-group" />
+        </g>
+        <g id="74df3d3c-80b0-4294-bb1b-55907be17619" class="representation-group">
+          <g class="static">
+            <polyline points="10.0,-0.0 90.0,-0.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

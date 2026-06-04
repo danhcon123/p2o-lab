@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.3.1" Discipline="PID" Is3D="no" SchemaVersion="4.1.1" Units="mm" OriginatingSystem="Claude-AI" OriginatingSystemVersion="1.0.0" OriginatingSystemVendor="Anthropic" Date="2026-06-04" Time="08:18:27">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <MetaData ID="MetaData-0cad3754-d202-47dd-a011-18fb09aa6d32" ComponentClass="MetaData" ComponentClassURI="http://sandbox.dexpi.org/rdl/MetaData">
+    <GenericAttributes Set="DexpiAttributes" Number="6">
+      <GenericAttribute Name="CreationDateRepresentationAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/CreationDateRepresentationAssignmentClass" Format="string" Value="2022-10-13"/>
+      <GenericAttribute Name="CreatorNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/CreatorNameAssignmentClass" Format="string" Value="P2O-ENGINEER"/>
+      <GenericAttribute Name="DrawingNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/DrawingNumberAssignmentClass" Format="string" Value="002"/>
+      <GenericAttribute Name="ProjectNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/ProjectNameAssignmentClass" Format="string" Value="AEM-Electrolysis-Module"/>
+      <GenericAttribute Name="ProjectNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/ProjectNumberAssignmentClass" Format="string" Value="M16"/>
+      <GenericAttribute Name="SheetNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/SheetNumberAssignmentClass" Format="string" Value="1"/>
+    </GenericAttributes>
+  </MetaData>
+  <Equipment ID="CustomVessel-07de403c-bf42-4ffa-901b-3f5f09255d48" ComponentClass="CustomVessel" ComponentClassURI="http://sandbox.dexpi.org/rdl/CustomVessel">
+    <GenericAttributes Set="DexpiAttributes" Number="2">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="A001"/>
+      <GenericAttribute Name="TypeNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TypeNameAssignmentClass" Format="string" Value="ElectrolyserStack"/>
+    </GenericAttributes>
+    <Nozzle ID="Nozzle-6b11f0f1-39d1-4632-8e69-a67a449aeb0e" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-ffa09987-0447-4425-a9f5-e937f376a7bb" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-b3a45d1e-2733-4e54-849d-39576d39fbd6" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-365374e7-80be-4b96-ac1c-40be66a4db0c" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+  </Equipment>
+  <Equipment ID="Tank-ecab006e-4f3e-41fc-abd7-2ee596ebc5fb" ComponentClass="Tank" ComponentClassURI="http://sandbox.dexpi.org/rdl/Tank">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="B001"/>
+    </GenericAttributes>
+    <Nozzle ID="Nozzle-695d3572-2f1c-4d5a-bd54-469d48423291" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-52e8f5b5-e8b1-4199-9a82-d680723a978d" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-f7dc95cd-c1e5-4e17-8b99-ee6c00562823" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-c1e402f5-5c02-4bcd-9c5c-f862fc235799" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-03fd6063-522f-4ce8-9a83-fd80cfa02156" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+  </Equipment>
+  <Equipment ID="LiquidFilter-e170a521-d0a5-4a5f-9c8d-f9ae350b7cee" ComponentClass="LiquidFilter" ComponentClassURI="http://sandbox.dexpi.org/rdl/LiquidFilter">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="F001"/>
+    </GenericAttributes>
+    <Nozzle ID="Nozzle-5594e80f-5f09-44b7-8204-9fa62bc05e45" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-079cab62-7740-48f7-95a2-7dd11c0d89ba" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+  </Equipment>
+  <Equipment ID="GravitationalSeparator-5f818679-e3b5-4698-bc26-5b49b3623c87" ComponentClass="GravitationalSeparator" ComponentClassURI="http://sandbox.dexpi.org/rdl/GravitationalSeparator">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="F002"/>
+    </GenericAttributes>
+    <Nozzle ID="Nozzle-207f4fd4-78be-4b0a-a0bc-a82fa1477993" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-c492d4f1-352f-498c-8900-763f4716b74c" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-0deec71c-6190-4c43-b7f6-a7670f473c3e" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-79fda949-2cfb-4195-9f87-1d9037ce24bf" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+  </Equipment>
+  <Equipment ID="CustomVessel-9a64a69a-400d-492e-b71b-2d80c9df7a5a" ComponentClass="CustomVessel" ComponentClassURI="http://sandbox.dexpi.org/rdl/CustomVessel">
+    <GenericAttributes Set="DexpiAttributes" Number="2">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="K001"/>
+      <GenericAttribute Name="TypeNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TypeNameAssignmentClass" Format="string" Value="Recombiner"/>
+    </GenericAttributes>
+    <Nozzle ID="Nozzle-d221b18f-1eb2-4ba0-9c9f-4f079ad97934" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-40871d08-4d96-46d4-b71e-e7e353c5c040" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+  </Equipment>
+  <Equipment ID="CentrifugalPump-42f0551e-efd8-4549-b0d4-50051bb4e968" ComponentClass="CentrifugalPump" ComponentClassURI="http://sandbox.dexpi.org/rdl/CentrifugalPump">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="P107"/>
+    </GenericAttributes>
+    <Nozzle ID="Nozzle-f4d1e7eb-d3f5-41b6-bc0a-99f7002aaa4b" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-f5cb6d0a-dcd2-4959-9e9d-c2bcd2ef637e" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+  </Equipment>
+  <Equipment ID="TubularHeatExchanger-5734f574-bbd8-48e0-a86d-9228f8dd62bc" ComponentClass="TubularHeatExchanger" ComponentClassURI="http://sandbox.dexpi.org/rdl/TubularHeatExchanger">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="W001"/>
+    </GenericAttributes>
+    <Nozzle ID="Nozzle-db4c6e7b-937c-4000-8d6a-e9431f4f53b9" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-7eaa3e84-c986-4e65-8d14-9f2b856dab12" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-6fdfe368-9be1-4200-a342-e1c935388031" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-998712ef-6192-4565-bcb3-2a0144c81951" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+  </Equipment>
+  <Equipment ID="TubularHeatExchanger-8d425a5c-7bf9-4810-b46d-e81a033b5b5b" ComponentClass="TubularHeatExchanger" ComponentClassURI="http://sandbox.dexpi.org/rdl/TubularHeatExchanger">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="W002"/>
+    </GenericAttributes>
+    <Nozzle ID="Nozzle-2a4aa721-234e-40f7-b9c9-ccc669c4f8d7" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+    <Nozzle ID="Nozzle-ef4a998d-2bfb-4813-ae8b-9240a5b45c83" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
+  </Equipment>
+</PlantModel>

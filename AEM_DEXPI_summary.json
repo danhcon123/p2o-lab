@@ -1,0 +1,144 @@
+{
+  "project": "AEM-Electrolysis-Module (M16)",
+  "generated": "2026-06-04T10:24:46",
+  "equipment": [
+    {
+      "tag": "A001",
+      "class": "CustomVessel",
+      "typeName": "ElectrolyserStack",
+      "nozzle_count": 4
+    },
+    {
+      "tag": "B001",
+      "class": "Tank",
+      "nozzle_count": 5
+    },
+    {
+      "tag": "F001",
+      "class": "LiquidFilter",
+      "nozzle_count": 2
+    },
+    {
+      "tag": "F002",
+      "class": "GravitationalSeparator",
+      "nozzle_count": 4
+    },
+    {
+      "tag": "K001",
+      "class": "CustomVessel",
+      "typeName": "Recombiner",
+      "nozzle_count": 2
+    },
+    {
+      "tag": "P107",
+      "class": "CentrifugalPump",
+      "nozzle_count": 2
+    },
+    {
+      "tag": "W001",
+      "class": "TubularHeatExchanger",
+      "nozzle_count": 4
+    },
+    {
+      "tag": "W002",
+      "class": "TubularHeatExchanger",
+      "nozzle_count": 2
+    }
+  ],
+  "piping_segments": [
+    {
+      "segment": "LINE-001",
+      "from": "FlowInPipeOffPageConnector",
+      "to": "B001",
+      "inline": [
+        "GateValve",
+        "GateValve"
+      ]
+    },
+    {
+      "segment": "LINE-002",
+      "from": "B001",
+      "to": "FlowOutPipeOffPageConnector",
+      "inline": []
+    },
+    {
+      "segment": "LINE-003a",
+      "from": "B001",
+      "to": "P107",
+      "inline": []
+    },
+    {
+      "segment": "LINE-003b",
+      "from": "P107",
+      "to": "F001",
+      "inline": [
+        "ElectromagneticFlowMeter"
+      ]
+    },
+    {
+      "segment": "LINE-003c",
+      "from": "F001",
+      "to": "W001",
+      "inline": []
+    },
+    {
+      "segment": "LINE-003d",
+      "from": "W001",
+      "to": "A001",
+      "inline": []
+    },
+    {
+      "segment": "LINE-003e",
+      "from": "A001",
+      "to": "B001",
+      "inline": []
+    },
+    {
+      "segment": "LINE-004a",
+      "from": "A001",
+      "to": "W002",
+      "inline": []
+    },
+    {
+      "segment": "LINE-004b",
+      "from": "W002",
+      "to": "K001",
+      "inline": []
+    },
+    {
+      "segment": "LINE-004c",
+      "from": "K001",
+      "to": "F002",
+      "inline": []
+    },
+    {
+      "segment": "LINE-005",
+      "from": "F002",
+      "to": "FlowOutPipeOffPageConnector",
+      "inline": [
+        "ConicalStrainer",
+        "ConicalStrainer",
+        "ConicalStrainer",
+        "GateValve"
+      ]
+    },
+    {
+      "segment": "LINE-006",
+      "from": "F002",
+      "to": "FlowOutPipeOffPageConnector",
+      "inline": []
+    },
+    {
+      "segment": "LINE-007",
+      "from": "F002",
+      "to": "FlowOutPipeOffPageConnector",
+      "inline": []
+    },
+    {
+      "segment": "LINE-008",
+      "from": "B001",
+      "to": "FlowOutPipeOffPageConnector",
+      "inline": []
+    }
+  ]
+}

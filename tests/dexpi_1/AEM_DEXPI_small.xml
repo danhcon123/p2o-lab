@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Minimal DEXPI (Proteus) XML model for a small portion of the AEM plant.
+
+  This file demonstrates how to build a simple, yet formally correct,
+  plant model that can be imported by pyDEXPI.  It contains two
+  pieces of equipment (the electrolyser stack and the electrolyte tank)
+  connected by a single piping segment.  The piping network system
+  includes inlet and outlet off‑page connectors, and the equipment
+  items each provide a nozzle to which the segment connects.  This
+  example follows the same structural patterns found in the provided
+  C01V04‑VER.EX01.xml reference: unique IDs, generic attribute
+  assignments, labels for tag names and simple position/scale
+  definitions.
+
+  Use this file as a starting point before extending the model to
+  include the full set of equipment, valves and instruments from
+  the AEM PID.  The coordinates and sizes are illustrative; they
+  place the components along a horizontal line to make the
+  connectivity obvious.
+-->
+<PlantModel>
+  <!-- Basic metadata about the plant model.  Update the date,
+       time and originating system as needed. -->
+  <PlantInformation
+      Application="ChatGPT"
+      ApplicationVersion="1.0"
+      Date="2026-06-04"
+      Discipline="PID"
+      Is3D="no"
+      OriginatingSystem="p2o-lab"
+      SchemaVersion="4.1.1"
+      Time="12:00:00"
+      Units="mm"/>
+
+  <!-- Piping network system for the electrolyte loop.  The label
+       combines the fluid code, line number, class code and nominal
+       diameter.  Generic attributes provide machine‑readable
+       definitions of these values. -->
+  <PipingNetworkSystem
+      ID="PNS-EL-1"
+      ComponentClass="PipingNetworkSystem"
+      ComponentClassURI="http://data.posccaesar.org/rdl/RDS270359">
+    <Label
+        ID="PNS-EL-1-Label"
+        ComponentClass="PipingNetworkSystemLabel"
+        ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSystemLabel">
+      <Text String="EL Q001 AEMClass DN50" Font="Calibri" Height="3" Width="0" Justification="CenterCenter">
+        <Presentation R="0" G="0" B="0"/>
+        <Position>
+          <Location X="50" Y="-10" Z="0"/>
+          <Axis X="0" Y="0" Z="1"/>
+          <Reference X="1" Y="0" Z="0"/>
+        </Position>
+      </Text>
+    </Label>
+    <GenericAttributes Set="DexpiAttributes" Number="7">
+      <GenericAttribute Name="FluidCodeAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" Format="string" Value="EL"/>
+      <GenericAttribute Name="LineNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" Format="string" Value="Q001"/>
+      <GenericAttribute Name="NominalDiameterNumericalValueRepresentationAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass" Format="string" Value="50"/>
+      <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" Format="string" Value="DN 50"/>
+      <GenericAttribute Name="NominalDiameterStandardSpecialization" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization" Format="anyURI" Value="Din2448ObjectDn50" ValueURI="http://sandbox.dexpi.org/rdl/Din2448ObjectDn50"/>
+      <GenericAttribute Name="NominalDiameterTypeRepresentationAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass" Format="string" Value="DN"/>
+      <GenericAttribute Name="PipingClassCodeAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass" Format="string" Value="AEMClass"/>
+    </GenericAttributes>
+
+    <!-- Primary piping segment connecting the inlet off‑page connector,
+         the electrolyser stack (A001), the electrolyte tank (B001) and
+         the outlet off‑page connector.  A simple straight centreline
+         defines the routing. -->
+    <PipingNetworkSegment
+        ID="PNS-EL-1-S1"
+        ComponentClass="PipingNetworkSegment"
+        ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <GenericAttributes Set="DexpiAttributes" Number="8">
+        <GenericAttribute Name="FluidCodeAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" Format="string" Value="EL"/>
+        <GenericAttribute Name="NominalDiameterNumericalValueRepresentationAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass" Format="string" Value="50"/>
+        <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" Format="string" Value="DN 50"/>
+        <GenericAttribute Name="NominalDiameterStandardSpecialization" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization" Format="anyURI" Value="Din2448ObjectDn50" ValueURI="http://sandbox.dexpi.org/rdl/Din2448ObjectDn50"/>
+        <GenericAttribute Name="NominalDiameterTypeRepresentationAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass" Format="string" Value="DN"/>
+        <GenericAttribute Name="PipingClassCodeAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass" Format="string" Value="AEMClass"/>
+        <GenericAttribute Name="PrimarySecondaryPipingNetworkSegmentSpecialization" AttributeURI="http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization" Format="anyURI" Value="PrimaryPipingNetworkSegment" ValueURI="http://sandbox.dexpi.org/rdl/PrimaryPipingNetworkSegment"/>
+        <GenericAttribute Name="SegmentNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass" Format="string" Value="S1"/>
+      </GenericAttributes>
+      <CenterLine NumPoints="2">
+        <Presentation LineType="0" LineWeight="0.5" R="0" G="0" B="0"/>
+        <Coordinate X="10" Y="0"/>
+        <Coordinate X="90" Y="0"/>
+      </CenterLine>
+
+      <!-- Off‑page connector representing the inlet from upstream
+           process equipment.  The process node is positioned at
+           the beginning of the centreline. -->
+      <PipeOffPageConnector
+          ID="PNS-EL-1-S1-In"
+          ComponentClass="FlowInPipeOffPageConnector"
+          ComponentClassURI="http://sandbox.dexpi.org/rdl/FlowInPipeOffPageConnector"
+          ComponentName="ARROW_FOR_INLET_OF_ESSENTIAL_SUBSTANCES_SHAPE">
+        <ConnectionPoints FlowOut="1" NumPoints="2">
+          <Node ID="PNS-EL-1-S1-In-DefaultNode"/>
+          <Node Type="process" ID="PNS-EL-1-S1-In-Node">
+            <Position>
+              <Location X="10" Y="0" Z="0"/>
+              <Axis X="0" Y="0" Z="1"/>
+              <Reference X="1" Y="0" Z="0"/>
+            </Position>
+          </Node>
+        </ConnectionPoints>
+        <Position>
+          <Location X="10" Y="0" Z="0"/>
+          <Axis X="0" Y="0" Z="1"/>
+          <Reference X="1" Y="0" Z="0"/>
+        </Position>
+        <Scale X="0.5" Y="0.5"/>
+      </PipeOffPageConnector>
+
+      <!-- Off‑page connector representing the outlet to downstream
+           process equipment.  Positioned at the end of the
+           centreline. -->
+      <PipeOffPageConnector
+          ID="PNS-EL-1-S1-Out"
+          ComponentClass="FlowOutPipeOffPageConnector"
+          ComponentClassURI="http://sandbox.dexpi.org/rdl/FlowOutPipeOffPageConnector"
+          ComponentName="ARROW_FOR_OUTLET_OF_ESSENTIAL_SUBSTANCES_SHAPE">
+        <ConnectionPoints FlowIn="1" NumPoints="2">
+          <Node ID="PNS-EL-1-S1-Out-DefaultNode"/>
+          <Node Type="process" ID="PNS-EL-1-S1-Out-Node">
+            <Position>
+              <Location X="90" Y="0" Z="0"/>
+              <Axis X="0" Y="0" Z="1"/>
+              <Reference X="1" Y="0" Z="0"/>
+            </Position>
+          </Node>
+        </ConnectionPoints>
+        <Position>
+          <Location X="90" Y="0" Z="0"/>
+          <Axis X="0" Y="0" Z="1"/>
+          <Reference X="1" Y="0" Z="0"/>
+        </Position>
+        <Scale X="0.5" Y="0.5"/>
+      </PipeOffPageConnector>
+
+      <!-- Flow arrow indicates flow direction along the centreline. -->
+      <PipeFlowArrow
+          ID="PNS-EL-1-S1-Arrow"
+          ComponentName="DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT">
+        <Position>
+          <Location X="50" Y="0" Z="0"/>
+          <Axis X="0" Y="0" Z="1"/>
+          <Reference X="1" Y="0" Z="0"/>
+        </Position>
+        <Scale X="0.6" Y="0.6"/>
+      </PipeFlowArrow>
+
+      <!-- Connection map: the piping segment links the inlet
+           connector to the nozzle on A001, the nozzle on A001
+           to the nozzle on B001, and finally B001’s nozzle to
+           the outlet connector.  The FromNode and ToNode index
+           refers to the process node within each connector or
+           nozzle (the second node is the process node). -->
+      <Connection FromID="PNS-EL-1-S1-In" FromNode="1" ToID="A001-N1" ToNode="1"/>
+      <Connection FromID="A001-N1" FromNode="1" ToID="B001-N1" ToNode="1"/>
+      <Connection FromID="B001-N1" FromNode="1" ToID="PNS-EL-1-S1-Out" ToNode="1"/>
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+
+  <!-- Equipment: Electrolyser stack (A001).  A simple piece of
+       equipment with one nozzle for piping connection.  It is
+       positioned at X=30 mm on the drawing. -->
+  <Equipment
+      ID="A001"
+      ComponentClass="Reactor"
+      ComponentClassURI="http://data.posccaesar.org/rdl/RDS905614"
+      ComponentName="GENERIC_REACTOR_SHAPE">
+    <Position>
+      <Location X="30" Y="0" Z="0"/>
+      <Axis X="0" Y="0" Z="1"/>
+      <Reference X="1" Y="0" Z="0"/>
+    </Position>
+    <Scale X="0.8" Y="0.8"/>
+    <Label
+        ID="A001-TagLabel"
+        ComponentClass="EquipmentTagNameLabel"
+        ComponentClassURI="http://sandbox.dexpi.org/rdl/EquipmentTagNameLabel">
+      <Text String="A001" Font="Calibri" Height="4" Width="0" Justification="CenterCenter">
+        <Presentation R="0" G="0" B="0"/>
+        <Position>
+          <Location X="30" Y="-5" Z="0"/>
+          <Axis X="0" Y="0" Z="1"/>
+          <Reference X="1" Y="0" Z="0"/>
+        </Position>
+        <TextStringFormatSpecification>
+          <ObjectAttributesReference ItemID="A001" DependantAttribute="TagName" DependantAttributeContents="Value"/>
+        </TextStringFormatSpecification>
+      </Text>
+    </Label>
+    <GenericAttributes Set="DexpiAttributes" Number="3">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="A001"/>
+      <GenericAttribute Name="TagNamePrefixAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass" Format="string" Value="A"/>
+      <GenericAttribute Name="TagNameSequenceNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass" Format="string" Value="001"/>
+    </GenericAttributes>
+    <Nozzle
+        ID="A001-N1"
+        ComponentClass="Nozzle"
+        ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"
+        ComponentName="NOZZLE_SHAPE">
+      <ConnectionPoints NumPoints="2">
+        <Node ID="A001-N1-DefaultNode"/>
+        <Node Type="process" ID="PipingNode-A001-1">
+          <Position>
+            <Location X="30" Y="0" Z="0"/>
+            <Axis X="0" Y="0" Z="1"/>
+            <Reference X="1" Y="0" Z="0"/>
+          </Position>
+        </Node>
+      </ConnectionPoints>
+      <Position>
+        <Location X="30" Y="0" Z="0"/>
+        <Axis X="0" Y="0" Z="1"/>
+        <Reference X="1" Y="0" Z="0"/>
+      </Position>
+      <Scale X="0.5" Y="0.5"/>
+    </Nozzle>
+  </Equipment>
+
+  <!-- Equipment: Electrolyte tank and separator (B001).  This
+       piece of equipment likewise contains a single nozzle for
+       connection to the piping segment.  It is positioned at
+       X=70 mm on the drawing. -->
+  <Equipment
+      ID="B001"
+      ComponentClass="PressureVessel"
+      ComponentClassURI="http://data.posccaesar.org/rdl/RDS415362"
+      ComponentName="PRESSURE_VESSEL_SHAPE">
+    <Position>
+      <Location X="70" Y="0" Z="0"/>
+      <Axis X="0" Y="0" Z="1"/>
+      <Reference X="1" Y="0" Z="0"/>
+    </Position>
+    <Scale X="0.9" Y="0.9"/>
+    <Label
+        ID="B001-TagLabel"
+        ComponentClass="EquipmentTagNameLabel"
+        ComponentClassURI="http://sandbox.dexpi.org/rdl/EquipmentTagNameLabel">
+      <Text String="B001" Font="Calibri" Height="4" Width="0" Justification="CenterCenter">
+        <Presentation R="0" G="0" B="0"/>
+        <Position>
+          <Location X="70" Y="-5" Z="0"/>
+          <Axis X="0" Y="0" Z="1"/>
+          <Reference X="1" Y="0" Z="0"/>
+        </Position>
+        <TextStringFormatSpecification>
+          <ObjectAttributesReference ItemID="B001" DependantAttribute="TagName" DependantAttributeContents="Value"/>
+        </TextStringFormatSpecification>
+      </Text>
+    </Label>
+    <GenericAttributes Set="DexpiAttributes" Number="3">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="B001"/>
+      <GenericAttribute Name="TagNamePrefixAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass" Format="string" Value="B"/>
+      <GenericAttribute Name="TagNameSequenceNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass" Format="string" Value="001"/>
+    </GenericAttributes>
+    <Nozzle
+        ID="B001-N1"
+        ComponentClass="Nozzle"
+        ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"
+        ComponentName="NOZZLE_SHAPE">
+      <ConnectionPoints NumPoints="2">
+        <Node ID="B001-N1-DefaultNode"/>
+        <Node Type="process" ID="PipingNode-B001-1">
+          <Position>
+            <Location X="70" Y="0" Z="0"/>
+            <Axis X="0" Y="0" Z="1"/>
+            <Reference X="1" Y="0" Z="0"/>
+          </Position>
+        </Node>
+      </ConnectionPoints>
+      <Position>
+        <Location X="70" Y="0" Z="0"/>
+        <Axis X="0" Y="0" Z="1"/>
+        <Reference X="1" Y="0" Z="0"/>
+      </Position>
+      <Scale X="0.5" Y="0.5"/>
+    </Nozzle>
+  </Equipment>
+
+  <!-- Drawing definition.  A diagram element is required by
+       pyDEXPI’s SVG exporter.  It defines the page extent and
+       border for the P&ID.  The coordinates are chosen to
+       encompass the equipment and piping defined above. -->
+  <Drawing Name="AEM Small PID" Type="PID">
+    <!-- White background -->
+    <Presentation R="1" G="1" B="1"/>
+    <!-- Page extent in millimetres.  Adjust the Y values to
+         provide some margin around the piping which lies on the
+         Y=0 axis. -->
+    <Extent>
+      <Min X="0" Y="-20"/>
+      <Max X="100" Y="20"/>
+    </Extent>
+    <!-- Simple rectangular border around the drawing. -->
+    <DrawingBorder>
+      <PolyLine NumPoints="5">
+        <Presentation LineType="0" LineWeight="0.3" R="0" G="0" B="0"/>
+        <Coordinate X="0" Y="-20"/>
+        <Coordinate X="100" Y="-20"/>
+        <Coordinate X="100" Y="20"/>
+        <Coordinate X="0" Y="20"/>
+        <Coordinate X="0" Y="-20"/>
+      </PolyLine>
+    </DrawingBorder>
+  </Drawing>
+
+</PlantModel>

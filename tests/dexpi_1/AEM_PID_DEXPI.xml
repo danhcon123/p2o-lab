@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DEXPI P&ID XML (Proteus XML Schema)
+  Project:   AEM-Electrolysis-Module
+  Plant:     =M01
+  Drawing:   002 / Sheet 1
+  Date:      2022-10-13
+  Engineer:  P2O-ENGINEER
+  Standard:  EN 10628, DEXPI 1.4 / Proteus XML
+-->
+<PlantModel
+  xmlns="http://www.dexpi.org/1.4"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.dexpi.org/1.4 DEXPI_1_4.xsd"
+  SchemaVersion="1.4">
+
+  <!-- ═══════════════════════════════════════════
+       PROJECT / DRAWING INFORMATION
+  ═══════════════════════════════════════════ -->
+  <PlantInformation
+    Tag="=M01"
+    ProjectNumber="M16"
+    ProjectName="AEM-Electrolysis-Module"
+    DrawingNumber="002"
+    SheetNumber="1"
+    RevisionDate="2022-10-13"
+    Engineer="P2O-ENGINEER"
+    Standard="EN 10628" />
+
+  <!-- ═══════════════════════════════════════════
+       EQUIPMENT
+  ═══════════════════════════════════════════ -->
+
+  <!-- A001: Electrolyser Stack (24 cells) -->
+  <Equipment
+    ID="A001"
+    Tag="A001"
+    EquipmentClass="Reactor"
+    Description="Electrolyser Stack, 24 cells"
+    ComponentClass="ElectrolyserStack">
+    <Nozzle ID="A001-N1" Tag="N1" Description="Electrolyte In" />
+    <Nozzle ID="A001-N2" Tag="N2" Description="Electrolyte Out" />
+    <Nozzle ID="A001-N3" Tag="N3" Description="H2 Out" />
+    <Nozzle ID="A001-N4" Tag="N4" Description="O2 Out" />
+  </Equipment>
+
+  <!-- B001: Electrolyte Tank / O2-Electrolyte Separator -->
+  <Equipment
+    ID="B001"
+    Tag="B001"
+    EquipmentClass="Vessel"
+    Description="Electrolyte Tank / O2-Electrolyte Separator"
+    ComponentClass="Separator">
+    <Nozzle ID="B001-N1" Tag="N1" Description="Inlet from A001" />
+    <Nozzle ID="B001-N2" Tag="N2" Description="Electrolyte Out to P107" />
+    <Nozzle ID="B001-N3" Tag="N3" Description="O2 Vent Out" />
+    <Nozzle ID="B001-N4" Tag="N4" Description="H2O In" />
+    <Nozzle ID="B001-N5" Tag="N5" Description="Drain" />
+  </Equipment>
+
+  <!-- F001: Ion Exchange Filter -->
+  <Equipment
+    ID="F001"
+    Tag="F001"
+    EquipmentClass="Filter"
+    Description="Ion Exchange Filter"
+    ComponentClass="IonExchangeFilter">
+    <Nozzle ID="F001-N1" Tag="N1" Description="Inlet" />
+    <Nozzle ID="F001-N2" Tag="N2" Description="Outlet" />
+  </Equipment>
+
+  <!-- F002: H2/H2O Separator -->
+  <Equipment
+    ID="F002"
+    Tag="F002"
+    EquipmentClass="Vessel"
+    Description="H2/H2O Separator"
+    ComponentClass="GasLiquidSeparator">
+    <Nozzle ID="F002-N1" Tag="N1" Description="Inlet from W002" />
+    <Nozzle ID="F002-N2" Tag="N2" Description="H2 Out" />
+    <Nozzle ID="F002-N3" Tag="N3" Description="H2O Flush Out" />
+    <Nozzle ID="F002-N4" Tag="N4" Description="H2 Vent" />
+  </Equipment>
+
+  <!-- K001: Recombiner -->
+  <Equipment
+    ID="K001"
+    Tag="K001"
+    EquipmentClass="Reactor"
+    Description="Recombiner"
+    ComponentClass="Recombiner">
+    <Nozzle ID="K001-N1" Tag="N1" Description="Inlet" />
+    <Nozzle ID="K001-N2" Tag="N2" Description="Outlet to F002" />
+  </Equipment>
+
+  <!-- P107: Electrolyte Pump -->
+  <Equipment
+    ID="P107"
+    Tag="P107"
+    EquipmentClass="Pump"
+    Description="Electrolyte Pump"
+    ComponentClass="CentrifugalPump"
+    MotorPower_W="75"
+    MaxFlowRate_ml_min="3500"
+    MaxSpeed_rpm="1">
+    <Nozzle ID="P107-N1" Tag="N1" Description="Suction from B001" />
+    <Nozzle ID="P107-N2" Tag="N2" Description="Discharge to W001" />
+  </Equipment>
+
+  <!-- W001: Electrolyte Heat Exchanger -->
+  <Equipment
+    ID="W001"
+    Tag="W001"
+    EquipmentClass="HeatExchanger"
+    Description="Electrolyte Heat Exchanger"
+    ComponentClass="ShellAndTubeHeatExchanger">
+    <Nozzle ID="W001-N1" Tag="N1" Description="Process Inlet" />
+    <Nozzle ID="W001-N2" Tag="N2" Description="Process Outlet" />
+    <Nozzle ID="W001-N3" Tag="N3" Description="Utility Inlet" />
+    <Nozzle ID="W001-N4" Tag="N4" Description="Utility Outlet" />
+  </Equipment>
+
+  <!-- W002: Gas Heat Exchanger -->
+  <Equipment
+    ID="W002"
+    Tag="W002"
+    EquipmentClass="HeatExchanger"
+    Description="Gas Heat Exchanger"
+    ComponentClass="GasHeatExchanger">
+    <Nozzle ID="W002-N1" Tag="N1" Description="Gas Inlet from A001" />
+    <Nozzle ID="W002-N2" Tag="N2" Description="Gas Outlet to F002" />
+  </Equipment>
+
+  <!-- ═══════════════════════════════════════════
+       PIPING COMPONENTS (Valves, etc.)
+  ═══════════════════════════════════════════ -->
+
+  <!-- V101: Valve (H2O supply / drain line) -->
+  <PipingComponent
+    ID="V101"
+    Tag="V101"
+    ComponentClass="Valve"
+    Description="Manual Valve - H2O Supply">
+    <Nozzle ID="V101-N1" Tag="N1" />
+    <Nozzle ID="V101-N2" Tag="N2" />
+  </PipingComponent>
+
+  <!-- V105: Valve (H2O In to B001) -->
+  <PipingComponent
+    ID="V105"
+    Tag="V105"
+    ComponentClass="Valve"
+    Description="Manual Valve - H2O In">
+    <Nozzle ID="V105-N1" Tag="N1" />
+    <Nozzle ID="V105-N2" Tag="N2" />
+  </PipingComponent>
+
+  <!-- V121: Valve (H2 output line) -->
+  <PipingComponent
+    ID="V121"
+    Tag="V121"
+    ComponentClass="Valve"
+    Description="Manual Valve - H2 Out line">
+    <Nozzle ID="V121-N1" Tag="N1" />
+    <Nozzle ID="V121-N2" Tag="N2" />
+  </PipingComponent>
+
+  <!-- R001: Restriction/Check device -->
+  <PipingComponent
+    ID="R001"
+    Tag="R001"
+    ComponentClass="Restriction"
+    Description="Flow Restriction R001">
+    <Nozzle ID="R001-N1" Tag="N1" />
+    <Nozzle ID="R001-N2" Tag="N2" />
+  </PipingComponent>
+
+  <!-- R002: Restriction/Check device -->
+  <PipingComponent
+    ID="R002"
+    Tag="R002"
+    ComponentClass="Restriction"
+    Description="Flow Restriction R002">
+    <Nozzle ID="R002-N1" Tag="N1" />
+    <Nozzle ID="R002-N2" Tag="N2" />
+  </PipingComponent>
+
+  <!-- S001: Separator / Strainer -->
+  <PipingComponent
+    ID="S001"
+    Tag="S001"
+    ComponentClass="Strainer"
+    Description="Strainer S001">
+    <Nozzle ID="S001-N1" Tag="N1" />
+    <Nozzle ID="S001-N2" Tag="N2" />
+  </PipingComponent>
+
+  <!-- ═══════════════════════════════════════════
+       INSTRUMENTATION
+  ═══════════════════════════════════════════ -->
+
+  <InstrumentationFunction ID="PT105A"  Tag="PT105A"  FunctionClass="PressureTransmitter"  Description="Pressure Transmitter - H2O Inlet" />
+  <InstrumentationFunction ID="PT101A"  Tag="PT101A"  FunctionClass="PressureTransmitter"  Description="Pressure Transmitter - H2 line A" />
+  <InstrumentationFunction ID="PT101C"  Tag="PT101C"  FunctionClass="PressureTransmitter"  Description="Pressure Transmitter - H2 line C" />
+  <InstrumentationFunction ID="PSH102"  Tag="PSH102"  FunctionClass="PressureSwitchHigh"   Description="Pressure Switch High - B001" />
+  <InstrumentationFunction ID="TE102"   Tag="TE102"   FunctionClass="TemperatureElement"   Description="Temperature Element - B001" />
+  <InstrumentationFunction ID="TT102A"  Tag="TT102A"  FunctionClass="TemperatureTransmitter" Description="Temperature Transmitter - A001 outlet A" />
+  <InstrumentationFunction ID="TE106"   Tag="TE106"   FunctionClass="TemperatureElement"   Description="Temperature Element - W001 outlet" />
+  <InstrumentationFunction ID="TE109"   Tag="TE109"   FunctionClass="TemperatureElement"   Description="Temperature Element - W002/K001 area" />
+  <InstrumentationFunction ID="TT109"   Tag="TT109"   FunctionClass="TemperatureTransmitter" Description="Temperature Transmitter - W002/K001 area" />
+  <InstrumentationFunction ID="LSL102D" Tag="LSL102D" FunctionClass="LevelSwitchLow"      Description="Level Switch Low - B001" />
+  <InstrumentationFunction ID="LSHH102A" Tag="LSHH102A" FunctionClass="LevelSwitchHighHigh" Description="Level Switch High-High - B001" />
+  <InstrumentationFunction ID="LSM102C" Tag="LSM102C" FunctionClass="LevelMeasurement"    Description="Level Measurement - B001" />
+  <InstrumentationFunction ID="FM106"   Tag="FM106"   FunctionClass="FlowMeter"            Description="Flow Meter - Electrolyte circuit" />
+  <InstrumentationFunction ID="WPS104"  Tag="WPS104"  FunctionClass="WeightPressureSensor" Description="WPS - H2 outlet area" />
+  <InstrumentationFunction ID="H104"    Tag="H104"    FunctionClass="Indicator"            Description="Indicator H104" />
+  <InstrumentationFunction ID="PT321A"  Tag="PT321A"  FunctionClass="PressureTransmitter"  Description="Pressure Transmitter - H2 Out line" />
+
+  <!-- ═══════════════════════════════════════════
+       PIPING NETWORK SYSTEMS
+       (Process line connections)
+  ═══════════════════════════════════════════ -->
+
+  <!-- LINE 001: H2O In → V101 → V105 → B001 -->
+  <PipingNetworkSystem ID="LINE-001" Description="H2O Supply Line">
+    <PipingNetworkSegment ID="LINE-001-SEG1">
+      <StartNode xsi:type="ProcessNode" Description="H2O In" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="V101" NozzleID="V101-N1" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="LINE-001-SEG2">
+      <StartNode xsi:type="NozzleNode" EquipmentID="V101" NozzleID="V101-N2" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="V105" NozzleID="V105-N1" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="LINE-001-SEG3">
+      <StartNode xsi:type="NozzleNode" EquipmentID="V105" NozzleID="V105-N2" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="B001" NozzleID="B001-N4" />
+      <InstrumentConnection InstrumentID="PT105A" />
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+
+  <!-- LINE 002: H2O Drain from B001 -->
+  <PipingNetworkSystem ID="LINE-002" Description="H2O Drain Line">
+    <PipingNetworkSegment ID="LINE-002-SEG1">
+      <StartNode xsi:type="NozzleNode" EquipmentID="B001" NozzleID="B001-N5" />
+      <EndNode xsi:type="ProcessNode" Description="H2O Drain" />
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+
+  <!-- LINE 003: Electrolyte Loop B001 → P107 → F001 → W001 → A001 → B001 -->
+  <PipingNetworkSystem ID="LINE-003" Description="Electrolyte Circulation Loop">
+    <PipingNetworkSegment ID="LINE-003-SEG1" Description="B001 to P107 suction">
+      <StartNode xsi:type="NozzleNode" EquipmentID="B001" NozzleID="B001-N2" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="P107" NozzleID="P107-N1" />
+      <InstrumentConnection InstrumentID="LSL102D" />
+      <InstrumentConnection InstrumentID="LSHH102A" />
+      <InstrumentConnection InstrumentID="LSM102C" />
+      <InstrumentConnection InstrumentID="TE102" />
+      <InstrumentConnection InstrumentID="PSH102" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="LINE-003-SEG2" Description="P107 discharge to F001">
+      <StartNode xsi:type="NozzleNode" EquipmentID="P107" NozzleID="P107-N2" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="F001" NozzleID="F001-N1" />
+      <InstrumentConnection InstrumentID="FM106" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="LINE-003-SEG3" Description="F001 to W001">
+      <StartNode xsi:type="NozzleNode" EquipmentID="F001" NozzleID="F001-N2" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="W001" NozzleID="W001-N1" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="LINE-003-SEG4" Description="W001 to A001">
+      <StartNode xsi:type="NozzleNode" EquipmentID="W001" NozzleID="W001-N2" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="A001" NozzleID="A001-N1" />
+      <InstrumentConnection InstrumentID="TE106" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="LINE-003-SEG5" Description="A001 back to B001">
+      <StartNode xsi:type="NozzleNode" EquipmentID="A001" NozzleID="A001-N2" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="B001" NozzleID="B001-N1" />
+      <InstrumentConnection InstrumentID="TT102A" />
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+
+  <!-- LINE 004: H2 Gas Path: A001 → W002 → K001 → F002 -->
+  <PipingNetworkSystem ID="LINE-004" Description="H2 Gas Processing Line">
+    <PipingNetworkSegment ID="LINE-004-SEG1" Description="A001 H2 to W002">
+      <StartNode xsi:type="NozzleNode" EquipmentID="A001" NozzleID="A001-N3" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="W002" NozzleID="W002-N1" />
+      <InstrumentConnection InstrumentID="TE109" />
+      <InstrumentConnection InstrumentID="TT109" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="LINE-004-SEG2" Description="W002 to K001">
+      <StartNode xsi:type="NozzleNode" EquipmentID="W002" NozzleID="W002-N2" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="K001" NozzleID="K001-N1" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="LINE-004-SEG3" Description="K001 to F002">
+      <StartNode xsi:type="NozzleNode" EquipmentID="K001" NozzleID="K001-N2" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="F002" NozzleID="F002-N1" />
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+
+  <!-- LINE 005: H2 Output from F002 → S001 → R001 → R002 → V121 → H2 Out / H2 Vent -->
+  <PipingNetworkSystem ID="LINE-005" Description="H2 Product Output Line">
+    <PipingNetworkSegment ID="LINE-005-SEG1" Description="F002 H2 Out to S001">
+      <StartNode xsi:type="NozzleNode" EquipmentID="F002" NozzleID="F002-N2" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="S001" NozzleID="S001-N1" />
+      <InstrumentConnection InstrumentID="PT101A" />
+      <InstrumentConnection InstrumentID="PT101C" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="LINE-005-SEG2" Description="S001 to R001">
+      <StartNode xsi:type="NozzleNode" EquipmentID="S001" NozzleID="S001-N2" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="R001" NozzleID="R001-N1" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="LINE-005-SEG3" Description="R001 to R002">
+      <StartNode xsi:type="NozzleNode" EquipmentID="R001" NozzleID="R001-N2" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="R002" NozzleID="R002-N1" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="LINE-005-SEG4" Description="R002 to V121">
+      <StartNode xsi:type="NozzleNode" EquipmentID="R002" NozzleID="R002-N2" />
+      <EndNode xsi:type="NozzleNode" EquipmentID="V121" NozzleID="V121-N1" />
+      <InstrumentConnection InstrumentID="PT321A" />
+      <InstrumentConnection InstrumentID="WPS104" />
+      <InstrumentConnection InstrumentID="H104" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="LINE-005-SEG5" Description="V121 to H2 Out">
+      <StartNode xsi:type="NozzleNode" EquipmentID="V121" NozzleID="V121-N2" />
+      <EndNode xsi:type="ProcessNode" Description="H2 Out" />
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+
+  <!-- LINE 006: H2 Vent from F002 -->
+  <PipingNetworkSystem ID="LINE-006" Description="H2 Vent Line from F002">
+    <PipingNetworkSegment ID="LINE-006-SEG1">
+      <StartNode xsi:type="NozzleNode" EquipmentID="F002" NozzleID="F002-N4" />
+      <EndNode xsi:type="ProcessNode" Description="H2 Vent" />
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+
+  <!-- LINE 007: H2/H2O Flush from F002 -->
+  <PipingNetworkSystem ID="LINE-007" Description="H2/H2O Flush Line">
+    <PipingNetworkSegment ID="LINE-007-SEG1">
+      <StartNode xsi:type="NozzleNode" EquipmentID="F002" NozzleID="F002-N3" />
+      <EndNode xsi:type="ProcessNode" Description="H2/H2O Flush" />
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+
+  <!-- LINE 008: O2 Vent from B001 -->
+  <PipingNetworkSystem ID="LINE-008" Description="O2 Vent Line from B001">
+    <PipingNetworkSegment ID="LINE-008-SEG1">
+      <StartNode xsi:type="NozzleNode" EquipmentID="B001" NozzleID="B001-N3" />
+      <EndNode xsi:type="ProcessNode" Description="O2 Vent" />
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+
+</PlantModel>
