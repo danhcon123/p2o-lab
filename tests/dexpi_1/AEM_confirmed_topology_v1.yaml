@@ -1,0 +1,257 @@
+model:
+  name: AEM_confirmed_topology
+  version: 1
+  status: confirmed_topology_draft
+  purpose: >
+    Human-readable source of truth for rebuilding the Proteus XML model.
+    This file records only connections confirmed during the QA loop.
+  notes:
+    - Unknown engineering values must remain empty until verified from source documents.
+    - S001 is temporarily modeled as Strainer.
+    - WPS104 and H104 are intentionally left without interpreted connections.
+    - Cooling-side connections for W001 and W002 are not included because they were not confirmed.
+
+external_connections:
+  - id: H2O_IN
+    label: H2O In
+    direction: inlet
+  - id: H2O_DRAIN
+    label: H2O Drain
+    direction: outlet
+  - id: O2_VENT
+    label: O2 Vent
+    direction: outlet
+  - id: H2_VENT
+    label: H2 Vent
+    direction: outlet
+  - id: H2_OUT
+    label: H2 Out
+    direction: outlet
+
+components:
+  - id: B001
+    provisional_type: Tank
+    confirmed_connections:
+      - from: J_H2O_AFTER_V105
+        to: B001
+        role: water_inlet
+      - from: B001
+        to: K001
+        role: vessel_connection
+      - from: B001
+        to: A001_TOP_LEFT
+        role: process_line_with_TE106
+      - from: B001
+        to: P107
+        role: pump_feed
+    associated_instruments:
+      - TE102
+      - PSH102
+      - TT102A
+      - LSHH102A
+      - LSL102D
+      - LSM102C
+
+  - id: K001
+    provisional_type: Vessel
+    confirmed_connections:
+      - from: B001
+        to: K001
+        role: bottom_connection
+      - from: K001
+        to: O2_VENT
+        role: top_vent
+    associated_instruments:
+      - TE109
+      - TT109
+    unresolved:
+      - final_semantic_class
+
+  - id: P107
+    provisional_type: Pump
+    confirmed_connections:
+      - from: B001
+        to: P107
+        role: inlet
+      - from: P107
+        to: F001
+        role: outlet
+
+  - id: F001
+    provisional_type: Filter
+    confirmed_connections:
+      - from: P107
+        to: F001
+        role: inlet
+      - from: F001
+        to: W001
+        role: outlet
+
+  - id: W001
+    provisional_type: HeatExchanger
+    confirmed_connections:
+      - from: F001
+        to: W001
+        role: inlet
+      - from: W001
+        to: A001_BOTTOM
+        role: outlet_with_FM106
+    associated_instruments:
+      - FM106
+
+  - id: A001
+    provisional_type: ElectrolyserStack
+    ports:
+      top_left:
+        from: B001
+        line_instrumentation:
+          - TE106
+      top_right:
+        to: W002
+        line_instrumentation:
+          - PT101A
+      bottom:
+        from: W001
+        line_instrumentation:
+          - FM106
+
+  - id: W002
+    provisional_type: HeatExchanger
+    confirmed_connections:
+      - from: A001_TOP_RIGHT
+        to: W002
+        role: inlet_after_PT101A
+      - from: W002
+        to: F002
+        role: outlet
+
+  - id: F002
+    provisional_type: Separator
+    confirmed_connections:
+      - from: W002
+        to: F002
+        role: inlet
+      - from: F002_TOP
+        to: S001
+        role: upper_outlet
+      - from: F002_RIGHT
+        to: R001
+        role: h2_outlet
+      - from: F002_BOTTOM
+        to: V101
+        role: h2_h2o_flush_line
+
+  - id: S001
+    provisional_type: Strainer
+    status: temporary_classification
+    confirmed_connections:
+      - from: F002_TOP
+        to: S001
+        role: inlet
+      - from: S001
+        to: R002
+        role: outlet
+
+  - id: R002
+    provisional_type: CheckValve
+    confirmed_connections:
+      - from: S001
+        to: R002
+        role: inlet
+      - from: R002
+        to: J_H2_VENT_BRANCH
+        role: outlet
+
+  - id: R001
+    provisional_type: CheckValve
+    confirmed_connections:
+      - from: F002_RIGHT
+        to: R001
+        role: inlet
+      - from: R001
+        to: V101
+        role: outlet
+
+  - id: V101
+    provisional_type: MultiportValve
+    confirmed_connections:
+      - from: J_H2_VENT_BRANCH
+        to: V101
+        role: branch_from_upper_f002_path
+      - from: R001
+        to: V101
+        role: branch_from_f002_h2_outlet
+      - from: F002_BOTTOM
+        to: V101
+        role: h2_h2o_flush_line
+      - from: V101
+        to: H2_OUT
+        role: outlet_via_PT101C
+    associated_instruments:
+      - PT101C
+
+  - id: V105
+    provisional_type: Valve
+    confirmed_connections:
+      - from: H2O_IN
+        to: V105
+        role: inlet_after_PT105A
+      - from: V105
+        to: J_H2O_AFTER_V105
+        role: outlet
+    associated_instruments:
+      - PT105A
+
+junctions:
+  - id: J_H2O_AFTER_V105
+    incoming:
+      - V105
+    outgoing:
+      - B001
+      - H2O_DRAIN
+
+  - id: J_H2_VENT_BRANCH
+    incoming:
+      - R002
+    outgoing:
+      - H2_VENT
+      - V101
+
+confirmed_flow_paths:
+  - name: water_inlet_and_drain
+    path: H2O_IN -> PT105A -> V105 -> J_H2O_AFTER_V105 -> [B001, H2O_DRAIN]
+
+  - name: oxygen_vent_path
+    path: B001 -> K001 -> O2_VENT
+
+  - name: liquid_process_path_to_stack
+    path: B001 -> P107 -> F001 -> W001 -> FM106 -> A001_BOTTOM
+
+  - name: tank_to_stack_top_left
+    path: B001 -> TE106 -> A001_TOP_LEFT
+
+  - name: stack_to_separator
+    path: A001_TOP_RIGHT -> PT101A -> W002 -> F002
+
+  - name: upper_separator_branch
+    path: F002_TOP -> S001 -> R002 -> J_H2_VENT_BRANCH -> [H2_VENT, V101]
+
+  - name: main_h2_outlet_branch
+    path: F002_RIGHT -> R001 -> V101 -> PT101C -> H2_OUT
+
+  - name: flush_branch
+    path: F002_BOTTOM -> H2_H2O_FLUSH_LINE -> V101
+
+unresolved_items:
+  - id: K001
+    question: Confirm the final semantic equipment class and process role.
+  - id: S001
+    question: Confirm whether Strainer is the final semantic class.
+  - id: WPS104
+    question: Role and connection remain unknown.
+  - id: H104
+    question: Role and connection remain unknown.
+  - id: W001
+    question: Confirm whether cooling-side connections should be modeled.
+  - id: W002
+    question: Confirm whether cooling-side connections should be modeled.

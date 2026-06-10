@@ -1,0 +1,1042 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420.0" height="142.2950819672131" viewBox="-5.0 -119.0 366.0 124.0">
+  <rect x="-5.0" y="-119.0" width="420.0" height="142.2950819672131" fill="#f0f0f0" />
+  <metadata>DEXPI Diagram: AEM Electrolysis Module PID - visual prototype v1</metadata>
+  <g id="diagram-AEM Electrolysis Module PID - visual prototype v1" class="diagram" fill="rgb(255,255,255)">
+    <g class="border">
+      <polyline points="4.0,-4.0 356.0,-4.0 356.0,-114.0 4.0,-114.0 4.0,-4.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+      <text x="180.0" y="-109.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="3.1" fill="rgb(0,0,0)">AEM Electrolysis Module - visual DEXPI prototype</text>
+    </g>
+    <g id="2b1742b8-fef4-49a6-9853-0e1ef658334f" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="AEM_TANK_SHAPE" transform="translate(92.00,-40.00)">
+            <polyline points="-10.0,14.0 10.0,14.0 10.0,-14.0 -10.0,-14.0 -10.0,14.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-7.0,-14.0 0.0,-17.0 7.0,-14.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-7.0,14.0 0.0,17.0 7.0,14.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="equipmenttagnamelabel">
+        <text x="92.0" y="-22.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="3.2" fill="rgb(0,0,0)">B001</text>
+      </g>
+      <g id="905da76d-cb06-436e-9e61-29a5c44d12a3" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(82.80,-40.00) rotate(180.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="80.0" y="-44.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N1</text>
+        </g>
+        <g id="905da76d-cb06-436e-9e61-29a5c44d12a3" class="representation-group" />
+      </g>
+      <g id="75ce189d-1b44-4d7d-aa04-d443db4ee7ec" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(101.20,-40.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="104.0" y="-44.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N2</text>
+        </g>
+        <g id="75ce189d-1b44-4d7d-aa04-d443db4ee7ec" class="representation-group" />
+      </g>
+      <g id="92437a6c-36c9-4d53-904f-08db1321c9c2" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(92.00,-51.20) rotate(270.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="92.0" y="-58.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N3</text>
+        </g>
+        <g id="92437a6c-36c9-4d53-904f-08db1321c9c2" class="representation-group" />
+      </g>
+      <g id="6fceb883-ee5f-42a1-a329-0ca6809b9b7d" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(100.00,-51.20) rotate(270.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="100.0" y="-58.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N4</text>
+        </g>
+        <g id="6fceb883-ee5f-42a1-a329-0ca6809b9b7d" class="representation-group" />
+      </g>
+    </g>
+    <g id="215df40b-7679-4fc2-8aa2-9034b48d8f25" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="AEM_RECOMBINER_SHAPE" transform="translate(92.00,-78.00) scale(0.90,0.90)">
+            <polyline points="-8.0,8.0 8.0,8.0 8.0,-8.0 -8.0,-8.0 -8.0,8.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-7.0,7.0 7.0,-7.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-7.0,-7.0 7.0,7.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="equipmenttagnamelabel">
+        <text x="92.0" y="-67.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="3.2" fill="rgb(0,0,0)">K001</text>
+      </g>
+      <g id="39abed86-eaf1-4772-82ec-cc2d95ce42c5" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(92.00,-72.80) rotate(90.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="92.0" y="-74.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N1</text>
+        </g>
+        <g id="39abed86-eaf1-4772-82ec-cc2d95ce42c5" class="representation-group" />
+      </g>
+      <g id="561a50b2-f22d-457c-98ad-64fb4946e17b" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(92.00,-84.20) rotate(270.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="92.0" y="-91.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N3</text>
+        </g>
+        <g id="561a50b2-f22d-457c-98ad-64fb4946e17b" class="representation-group" />
+      </g>
+    </g>
+    <g id="746fe8ea-1d34-4b7a-a631-83b346a693c6" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="CENTRIFUGAL_PUMP_SHAPE" transform="translate(130.00,-40.00) scale(0.52,0.52)">
+            <ellipse cx="0.0" cy="-0.0" rx="7.5" ry="7.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-7.5,-0.0 7.5,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="0.0,7.5 7.5,-0.0 0.0,-7.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="equipmenttagnamelabel">
+        <text x="130.0" y="-30.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="3.2" fill="rgb(0,0,0)">P107</text>
+      </g>
+      <g id="f46fa467-fd56-41a7-bbb2-3aef66212b22" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(126.30,-40.00) rotate(180.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="123.5" y="-44.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N1</text>
+        </g>
+        <g id="f46fa467-fd56-41a7-bbb2-3aef66212b22" class="representation-group" />
+      </g>
+      <g id="b1b51daa-c2a0-4bbd-a6ec-82ef21fc3078" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(133.70,-40.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="136.5" y="-44.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N2</text>
+        </g>
+        <g id="b1b51daa-c2a0-4bbd-a6ec-82ef21fc3078" class="representation-group" />
+      </g>
+    </g>
+    <g id="9be3aec2-47b4-44cc-99f3-8477b32278a2" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="AEM_FILTER_SHAPE" transform="translate(155.00,-40.00) scale(0.90,0.90)">
+            <polyline points="-8.0,6.0 8.0,6.0 8.0,-6.0 -8.0,-6.0 -8.0,6.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,6.0 -3.0,-6.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="3.0,6.0 3.0,-6.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="equipmenttagnamelabel">
+        <text x="155.0" y="-30.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="3.2" fill="rgb(0,0,0)">F001</text>
+      </g>
+      <g id="4a65ea1d-ccd8-413c-ba2e-9e5cd258dc94" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(149.80,-40.00) rotate(180.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="147.0" y="-44.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N1</text>
+        </g>
+        <g id="4a65ea1d-ccd8-413c-ba2e-9e5cd258dc94" class="representation-group" />
+      </g>
+      <g id="34110cf4-ea4e-4178-9221-2377994977d5" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(160.20,-40.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="163.0" y="-44.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N2</text>
+        </g>
+        <g id="34110cf4-ea4e-4178-9221-2377994977d5" class="representation-group" />
+      </g>
+    </g>
+    <g id="4f478317-a231-4aad-98f8-a88287e36302" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="AEM_HX_SHAPE" transform="translate(184.00,-40.00) scale(0.90,0.90)">
+            <ellipse cx="0.0" cy="-0.0" rx="8.0" ry="8.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-5.0,5.0 -2.0,-5.0 2.0,5.0 5.0,-5.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="equipmenttagnamelabel">
+        <text x="184.0" y="-29.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="3.2" fill="rgb(0,0,0)">W001</text>
+      </g>
+      <g id="45a0e305-6acd-42ef-8905-4c9c803fb4cc" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(178.80,-40.00) rotate(180.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="176.0" y="-44.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N1</text>
+        </g>
+        <g id="45a0e305-6acd-42ef-8905-4c9c803fb4cc" class="representation-group" />
+      </g>
+      <g id="81195958-cfb7-4e03-950d-b938ee03396e" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(189.20,-40.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="192.0" y="-44.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N2</text>
+        </g>
+        <g id="81195958-cfb7-4e03-950d-b938ee03396e" class="representation-group" />
+      </g>
+    </g>
+    <g id="24d7b53a-ffd3-4ebd-9c40-f836b025924f" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="AEM_STACK_SHAPE" transform="translate(214.00,-60.00)">
+            <polyline points="-12.0,8.0 12.0,8.0 12.0,-8.0 -12.0,-8.0 -12.0,8.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-7.0,5.0 -7.0,-5.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,5.0 -3.0,-5.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="1.0,5.0 1.0,-5.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="5.0,5.0 5.0,-5.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-9.0,-0.0 9.0,-0.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="equipmenttagnamelabel">
+        <text x="214.0" y="-45.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="3.2" fill="rgb(0,0,0)">A001</text>
+      </g>
+      <g id="5c7ba26d-f33f-4ca5-b4dd-7a0969bc4379" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(206.00,-67.20) rotate(270.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="206.0" y="-74.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N1</text>
+        </g>
+        <g id="5c7ba26d-f33f-4ca5-b4dd-7a0969bc4379" class="representation-group" />
+      </g>
+      <g id="8a854c9f-1898-4930-a9c0-373995871dfc" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(214.00,-52.80) rotate(90.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="214.0" y="-54.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N2</text>
+        </g>
+        <g id="8a854c9f-1898-4930-a9c0-373995871dfc" class="representation-group" />
+      </g>
+      <g id="0db5df16-abbc-4780-a367-3f402d38620c" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(222.00,-67.20) rotate(270.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="222.0" y="-74.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N3</text>
+        </g>
+        <g id="0db5df16-abbc-4780-a367-3f402d38620c" class="representation-group" />
+      </g>
+    </g>
+    <g id="ba323c2f-02ab-4779-ad01-a5c8d0824a16" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="AEM_HX_SHAPE" transform="translate(242.00,-78.00) scale(0.90,0.90)">
+            <ellipse cx="0.0" cy="-0.0" rx="8.0" ry="8.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-5.0,5.0 -2.0,-5.0 2.0,5.0 5.0,-5.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="equipmenttagnamelabel">
+        <text x="242.0" y="-67.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="3.2" fill="rgb(0,0,0)">W002</text>
+      </g>
+      <g id="503dbb2b-61d9-4bc4-b01e-a1287a8f4a88" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(236.80,-78.00) rotate(180.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="234.0" y="-82.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N1</text>
+        </g>
+        <g id="503dbb2b-61d9-4bc4-b01e-a1287a8f4a88" class="representation-group" />
+      </g>
+      <g id="f35b25f9-73c9-4599-bb8b-0a69faf413ec" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(247.20,-78.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="250.0" y="-82.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N2</text>
+        </g>
+        <g id="f35b25f9-73c9-4599-bb8b-0a69faf413ec" class="representation-group" />
+      </g>
+    </g>
+    <g id="dc939cac-6788-4d65-88e1-014632d4811d" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="AEM_SEPARATOR_SHAPE" transform="translate(268.00,-78.00) scale(0.90,0.90)">
+            <polyline points="-10.0,-8.0 10.0,-8.0 10.0,-1.0 4.0,4.0 4.0,11.0 -4.0,11.0 -4.0,4.0 -10.0,-1.0 -10.0,-8.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-8.0,-5.0 8.0,-5.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="equipmenttagnamelabel">
+        <text x="268.0" y="-65.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="3.2" fill="rgb(0,0,0)">F002</text>
+      </g>
+      <g id="a456e765-a59f-4799-b733-7e1b407cf344" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(260.80,-78.00) rotate(180.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="258.0" y="-82.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N1</text>
+        </g>
+        <g id="a456e765-a59f-4799-b733-7e1b407cf344" class="representation-group" />
+      </g>
+      <g id="0c8ccada-ed49-4601-855c-ba83a68d33d5" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(275.20,-78.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="278.0" y="-82.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N2</text>
+        </g>
+        <g id="0c8ccada-ed49-4601-855c-ba83a68d33d5" class="representation-group" />
+      </g>
+      <g id="ae029251-5a87-44eb-b308-5e54247a24ce" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(268.00,-68.80) rotate(90.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="268.0" y="-70.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N3</text>
+        </g>
+        <g id="ae029251-5a87-44eb-b308-5e54247a24ce" class="representation-group" />
+      </g>
+      <g id="09703c83-1943-4fb3-b4b6-afa83a4a9616" class="representation-group">
+        <g class="static">
+          <g>
+            <g id="NOZZLE_SHAPE" transform="translate(268.00,-87.20) rotate(270.00) scale(0.58,0.35)">
+              <polyline points="5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              <polyline points="5.0,-0.0 0.0,-0.0" fill="none" stroke="rgb(127,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g class="nozzlestandardlabel">
+          <text x="268.0" y="-94.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.7" fill="rgb(0,0,0)">N4</text>
+        </g>
+        <g id="09703c83-1943-4fb3-b4b6-afa83a4a9616" class="representation-group" />
+      </g>
+    </g>
+    <g id="dc11f0ab-b6cd-4e79-b13c-30210b93f9a6" class="representation-group">
+      <g id="0ee60f80-a7b8-4e0b-b1c8-60a8ea03161a" class="representation-group">
+        <g id="86128751-2291-4889-8b32-46c2a817b1d6" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="ARROW_FOR_INLET_OF_ESSENTIAL_SUBSTANCES_SHAPE" transform="translate(14.00,-40.00) scale(0.55,0.55)">
+                <polyline points="-10.0,2.5 -10.0,-2.5 -5.0,-2.5 -5.0,-5.0 0.0,-0.0 -5.0,5.0 -5.0,2.5 -10.0,2.5" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </g>
+          <g class="offpageconnectordescriptionlabel">
+            <text x="14.0" y="-46.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.9" fill="rgb(0,0,0)">H2O In</text>
+          </g>
+          <g id="86128751-2291-4889-8b32-46c2a817b1d6" class="representation-group" />
+        </g>
+        <g id="b07af024-ecac-478e-af3e-2a52040f72a1" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="BALL_VALVE_SHAPE" transform="translate(38.00,-40.00) scale(0.35,0.35)">
+                <polyline points="-5.0,-2.5 5.0,2.5 5.0,-2.5 -5.0,2.5 -5.0,-2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+                <ellipse cx="0.0" cy="-0.0" rx="2.5" ry="2.5" fill="none" stroke="rgb(255,255,255)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+                <ellipse cx="0.0" cy="-0.0" rx="2.5" ry="2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </g>
+          <g class="valvelabel">
+            <text x="38.0" y="-34.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.8" fill="rgb(0,0,0)">V105</text>
+          </g>
+          <g id="b07af024-ecac-478e-af3e-2a52040f72a1" class="representation-group" />
+        </g>
+        <g class="pipeflowarrow">
+          <g>
+            <g id="DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT" transform="translate(25.00,-40.00) scale(0.58,0.58)">
+              <polyline points="-2.5,-2.5 0.0,-0.0 -2.5,2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g id="0ee60f80-a7b8-4e0b-b1c8-60a8ea03161a" class="representation-group">
+          <g class="static">
+            <polyline points="14.0,-40.0 36.0,-40.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g id="bee30465-4109-4744-8c7d-546eccab9767" class="representation-group">
+        <g id="4417e907-c675-4e96-b617-0cd23f4b4fb7" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="PIPE_TEE_SHAPE" transform="translate(60.00,-40.00)">
+                <ellipse cx="0.0" cy="-0.0" rx="1.15" ry="1.15" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </g>
+          <g id="4417e907-c675-4e96-b617-0cd23f4b4fb7" class="representation-group" />
+        </g>
+        <g id="bee30465-4109-4744-8c7d-546eccab9767" class="representation-group">
+          <g class="static">
+            <polyline points="40.0,-40.0 60.0,-40.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g id="c349985c-682c-4b84-97ea-70a661b3bcf7" class="representation-group">
+        <g class="pipeflowarrow">
+          <g>
+            <g id="DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT" transform="translate(70.00,-40.00) scale(0.58,0.58)">
+              <polyline points="-2.5,-2.5 0.0,-0.0 -2.5,2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g id="c349985c-682c-4b84-97ea-70a661b3bcf7" class="representation-group">
+          <g class="static">
+            <polyline points="60.0,-40.0 80.0,-40.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g id="39941c3c-1c8f-4769-8784-7649b3aa1411" class="representation-group">
+        <g id="19b6a429-46ba-42d8-98cd-7225fa3bfe73" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="ARROW_FOR_OUTLET_OF_ESSENTIAL_SUBSTANCES_SHAPE" transform="translate(14.00,-23.00) rotate(180.00) scale(0.55,0.55)">
+                <polyline points="0.0,2.5 0.0,-2.5 5.0,-2.5 5.0,-5.0 10.0,-0.0 5.0,5.0 5.0,2.5 0.0,2.5" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </g>
+          <g class="offpageconnectordescriptionlabel">
+            <text x="14.0" y="-17.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.9" fill="rgb(0,0,0)">H2O Drain</text>
+          </g>
+          <g id="19b6a429-46ba-42d8-98cd-7225fa3bfe73" class="representation-group" />
+        </g>
+        <g class="pipeflowarrow">
+          <g>
+            <g id="DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT" transform="translate(38.00,-23.00) rotate(180.00) scale(0.58,0.58)">
+              <polyline points="-2.5,-2.5 0.0,-0.0 -2.5,2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g id="39941c3c-1c8f-4769-8784-7649b3aa1411" class="representation-group">
+          <g class="static">
+            <polyline points="60.0,-40.0 60.0,-23.0 14.0,-23.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="99217a67-507b-450e-ada8-f5804d2a43d2" class="representation-group">
+      <g id="27441ef9-433e-4ff9-95ac-e27b1b54624c" class="representation-group">
+        <g class="pipeflowarrow">
+          <g>
+            <g id="DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT" transform="translate(92.00,-62.00) rotate(270.00) scale(0.58,0.58)">
+              <polyline points="-2.5,-2.5 0.0,-0.0 -2.5,2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g id="27441ef9-433e-4ff9-95ac-e27b1b54624c" class="representation-group">
+          <g class="static">
+            <polyline points="92.0,-54.0 92.0,-70.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="e51e7a6a-931a-4b76-a5bb-05f2cc219877" class="representation-group">
+      <g id="7294eca3-0b72-447f-86b8-3b39f8083fc8" class="representation-group">
+        <g id="dac7071b-a0a8-427b-b28d-9603f1c152e3" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="ARROW_FOR_OUTLET_OF_ESSENTIAL_SUBSTANCES_SHAPE" transform="translate(92.00,-102.00) rotate(270.00) scale(0.55,0.55)">
+                <polyline points="0.0,2.5 0.0,-2.5 5.0,-2.5 5.0,-5.0 10.0,-0.0 5.0,5.0 5.0,2.5 0.0,2.5" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </g>
+          <g class="offpageconnectordescriptionlabel">
+            <text x="104.0" y="-102.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.9" fill="rgb(0,0,0)">O2 Vent</text>
+          </g>
+          <g id="dac7071b-a0a8-427b-b28d-9603f1c152e3" class="representation-group" />
+        </g>
+        <g class="pipeflowarrow">
+          <g>
+            <g id="DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT" transform="translate(92.00,-95.00) rotate(270.00) scale(0.58,0.58)">
+              <polyline points="-2.5,-2.5 0.0,-0.0 -2.5,2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g id="7294eca3-0b72-447f-86b8-3b39f8083fc8" class="representation-group">
+          <g class="static">
+            <polyline points="92.0,-87.0 92.0,-102.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="f81bc03f-7166-4373-bc5c-393eac429ddb" class="representation-group">
+      <g id="b69b1ec9-1cfb-43dd-ab50-9b8d26832029" class="representation-group">
+        <g id="b69b1ec9-1cfb-43dd-ab50-9b8d26832029" class="representation-group">
+          <g class="static">
+            <polyline points="104.0,-40.0 123.5,-40.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g id="6ac7165e-670c-415f-b9ff-4b012fc0feb8" class="representation-group">
+        <g id="6ac7165e-670c-415f-b9ff-4b012fc0feb8" class="representation-group">
+          <g class="static">
+            <polyline points="136.5,-40.0 147.0,-40.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g id="756245b1-6b85-470b-ae3e-e7d49ebdd5e3" class="representation-group">
+        <g id="756245b1-6b85-470b-ae3e-e7d49ebdd5e3" class="representation-group">
+          <g class="static">
+            <polyline points="163.0,-40.0 176.0,-40.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g id="2f576ea0-704d-4aad-a7e8-8e232a55401d" class="representation-group">
+        <g class="pipeflowarrow">
+          <g>
+            <g id="DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT" transform="translate(205.00,-40.00) scale(0.58,0.58)">
+              <polyline points="-2.5,-2.5 0.0,-0.0 -2.5,2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g id="2f576ea0-704d-4aad-a7e8-8e232a55401d" class="representation-group">
+          <g class="static">
+            <polyline points="192.0,-40.0 214.0,-40.0 214.0,-50.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="bbdff147-fc03-455a-b3f2-f35e0ec198cc" class="representation-group">
+      <g id="d60ed18d-88bd-4da6-a429-02d41ce39289" class="representation-group">
+        <g class="pipeflowarrow">
+          <g>
+            <g id="DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT" transform="translate(160.00,-70.00) scale(0.58,0.58)">
+              <polyline points="-2.5,-2.5 0.0,-0.0 -2.5,2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g id="d60ed18d-88bd-4da6-a429-02d41ce39289" class="representation-group">
+          <g class="static">
+            <polyline points="100.0,-54.0 100.0,-70.0 206.0,-70.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="e0a1b12c-b312-40a9-8de5-9aa480f5fdd2" class="representation-group">
+      <g id="4d4a7e0a-741f-4042-bf9c-535297f43602" class="representation-group">
+        <g id="4d4a7e0a-741f-4042-bf9c-535297f43602" class="representation-group">
+          <g class="static">
+            <polyline points="222.0,-70.0 222.0,-78.0 234.0,-78.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g id="dd496415-2d9e-4b75-a636-4e0732c1acd2" class="representation-group">
+        <g class="pipeflowarrow">
+          <g>
+            <g id="DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT" transform="translate(254.00,-78.00) scale(0.58,0.58)">
+              <polyline points="-2.5,-2.5 0.0,-0.0 -2.5,2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g id="dd496415-2d9e-4b75-a636-4e0732c1acd2" class="representation-group">
+          <g class="static">
+            <polyline points="250.0,-78.0 258.0,-78.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="ea874bee-b0c6-494f-a9d1-cc68accf34ff" class="representation-group">
+      <g id="3e267967-b837-4db7-bf17-300e6c8154fe" class="representation-group">
+        <g id="ad43fa55-df2c-4f42-acf5-a8b0cf9875a7" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="BALL_VALVE_SHAPE" transform="translate(288.00,-100.00) scale(0.35,0.35)">
+                <polyline points="-5.0,-2.5 5.0,2.5 5.0,-2.5 -5.0,2.5 -5.0,-2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+                <ellipse cx="0.0" cy="-0.0" rx="2.5" ry="2.5" fill="none" stroke="rgb(255,255,255)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+                <ellipse cx="0.0" cy="-0.0" rx="2.5" ry="2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </g>
+          <g class="valvelabel">
+            <text x="288.0" y="-94.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.8" fill="rgb(0,0,0)">S001</text>
+          </g>
+          <g id="ad43fa55-df2c-4f42-acf5-a8b0cf9875a7" class="representation-group" />
+        </g>
+        <g id="3e267967-b837-4db7-bf17-300e6c8154fe" class="representation-group">
+          <g class="static">
+            <polyline points="268.0,-90.0 268.0,-100.0 286.0,-100.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g id="d21df216-81ef-4a36-aa87-854cf85fc67c" class="representation-group">
+        <g id="50bd1189-daf5-49c5-9468-f3a032287d02" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="SWING_CHECK_VALVE_SHAPE" transform="translate(300.00,-100.00) scale(0.35,0.35)">
+                <polyline points="-5.0,-2.5 -5.0,2.5 5.0,2.5 5.0,-2.5 -5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+                <ellipse cx="-5.0" cy="-2.5" rx="1.25" ry="1.25" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </g>
+          <g class="valvelabel">
+            <text x="300.0" y="-94.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.8" fill="rgb(0,0,0)">R002</text>
+          </g>
+          <g id="50bd1189-daf5-49c5-9468-f3a032287d02" class="representation-group" />
+        </g>
+        <g id="d21df216-81ef-4a36-aa87-854cf85fc67c" class="representation-group">
+          <g class="static">
+            <polyline points="290.0,-100.0 298.0,-100.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g id="5dd15d93-6e28-40f0-b3a5-bf47d1fa77da" class="representation-group">
+        <g id="5b97d6b3-e5aa-4c30-b3ae-4261dee56777" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="PIPE_TEE_SHAPE" transform="translate(312.00,-100.00)">
+                <ellipse cx="0.0" cy="-0.0" rx="1.15" ry="1.15" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </g>
+          <g id="5b97d6b3-e5aa-4c30-b3ae-4261dee56777" class="representation-group" />
+        </g>
+        <g id="5dd15d93-6e28-40f0-b3a5-bf47d1fa77da" class="representation-group">
+          <g class="static">
+            <polyline points="302.0,-100.0 312.0,-100.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g id="d8555ba9-cc6b-41f5-8ef2-e5cd3c1b1a24" class="representation-group">
+        <g id="61c4cbe2-1813-4724-b4c9-ce3746129cdf" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="ARROW_FOR_OUTLET_OF_ESSENTIAL_SUBSTANCES_SHAPE" transform="translate(344.00,-100.00) scale(0.55,0.55)">
+                <polyline points="0.0,2.5 0.0,-2.5 5.0,-2.5 5.0,-5.0 10.0,-0.0 5.0,5.0 5.0,2.5 0.0,2.5" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </g>
+          <g class="offpageconnectordescriptionlabel">
+            <text x="337.0" y="-106.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.9" fill="rgb(0,0,0)">H2 Vent</text>
+          </g>
+          <g id="61c4cbe2-1813-4724-b4c9-ce3746129cdf" class="representation-group" />
+        </g>
+        <g class="pipeflowarrow">
+          <g>
+            <g id="DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT" transform="translate(330.00,-100.00) scale(0.58,0.58)">
+              <polyline points="-2.5,-2.5 0.0,-0.0 -2.5,2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g id="d8555ba9-cc6b-41f5-8ef2-e5cd3c1b1a24" class="representation-group">
+          <g class="static">
+            <polyline points="312.0,-100.0 344.0,-100.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g id="971a831e-8673-4a07-83f1-e772203379f9" class="representation-group">
+        <g id="971a831e-8673-4a07-83f1-e772203379f9" class="representation-group">
+          <g class="static">
+            <polyline points="312.0,-100.0 324.0,-100.0 324.0,-70.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="d8630114-9c05-4ec6-83a0-705139b33e09" class="representation-group">
+      <g id="59ba7ab0-092b-4882-884f-cbd5d4c6c230" class="representation-group">
+        <g id="bfe26d01-7537-4d84-90c2-7a132541fc35" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="SWING_CHECK_VALVE_SHAPE" transform="translate(300.00,-66.00) scale(0.35,0.35)">
+                <polyline points="-5.0,-2.5 -5.0,2.5 5.0,2.5 5.0,-2.5 -5.0,-2.5 5.0,2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+                <ellipse cx="-5.0" cy="-2.5" rx="1.25" ry="1.25" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </g>
+          <g class="valvelabel">
+            <text x="300.0" y="-60.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.8" fill="rgb(0,0,0)">R001</text>
+          </g>
+          <g id="bfe26d01-7537-4d84-90c2-7a132541fc35" class="representation-group" />
+        </g>
+        <g id="59ba7ab0-092b-4882-884f-cbd5d4c6c230" class="representation-group">
+          <g class="static">
+            <polyline points="278.0,-78.0 286.0,-78.0 286.0,-66.0 298.0,-66.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g id="31d03369-c373-4d88-a997-ed2cc9be21e4" class="representation-group">
+        <g id="09c27920-916a-4a87-97f5-8607366538b3" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="MULTIPORT_VALVE_SHAPE" transform="translate(324.00,-66.00) scale(0.35,0.35)">
+                <polyline points="-4.0,-0.0 0.0,-4.0 4.0,-0.0 0.0,4.0 -4.0,-0.0" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+                <polyline points="-4.0,-0.0 4.0,-0.0" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+                <polyline points="0.0,4.0 0.0,-4.0" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </g>
+          <g class="valvelabel">
+            <text x="332.0" y="-60.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.8" fill="rgb(0,0,0)">V101</text>
+          </g>
+          <g id="09c27920-916a-4a87-97f5-8607366538b3" class="representation-group" />
+        </g>
+        <g id="31d03369-c373-4d88-a997-ed2cc9be21e4" class="representation-group">
+          <g class="static">
+            <polyline points="302.0,-66.0 322.0,-66.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g id="92034a5d-f972-459a-bddd-01cd796be776" class="representation-group">
+        <g id="4b47dd89-102f-43e7-b24d-333e3b793fe3" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="ARROW_FOR_OUTLET_OF_ESSENTIAL_SUBSTANCES_SHAPE" transform="translate(344.00,-66.00) scale(0.55,0.55)">
+                <polyline points="0.0,2.5 0.0,-2.5 5.0,-2.5 5.0,-5.0 10.0,-0.0 5.0,5.0 5.0,2.5 0.0,2.5" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </g>
+          <g class="offpageconnectordescriptionlabel">
+            <text x="337.0" y="-72.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.9" fill="rgb(0,0,0)">H2 Out</text>
+          </g>
+          <g id="4b47dd89-102f-43e7-b24d-333e3b793fe3" class="representation-group" />
+        </g>
+        <g class="pipeflowarrow">
+          <g>
+            <g id="DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT" transform="translate(335.00,-66.00) scale(0.58,0.58)">
+              <polyline points="-2.5,-2.5 0.0,-0.0 -2.5,2.5" fill="none" stroke="rgb(127,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            </g>
+          </g>
+        </g>
+        <g id="92034a5d-f972-459a-bddd-01cd796be776" class="representation-group">
+          <g class="static">
+            <polyline points="326.0,-66.0 344.0,-66.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="fdd52c0a-1d13-4175-bb86-0b816f2c9fa7" class="representation-group">
+      <g id="e85e9b98-44da-474b-b336-be0a2eddfc4b" class="representation-group">
+        <g id="e85e9b98-44da-474b-b336-be0a2eddfc4b" class="representation-group">
+          <g class="static">
+            <polyline points="268.0,-66.0 268.0,-50.0 324.0,-50.0 324.0,-62.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="10ee26f5-9d18-4116-9294-d5f6bbaaea25" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(45.00,-52.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="45.0" y="-52.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">PT105A</text>
+      </g>
+    </g>
+    <g id="8e3e2bb3-831b-4009-a2ce-27e97995bca5" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(74.00,-49.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="74.0" y="-49.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">TE102</text>
+      </g>
+    </g>
+    <g id="8432399f-8b19-4a77-88a1-c3720305e881" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(74.00,-34.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="74.0" y="-34.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">PSH102</text>
+      </g>
+    </g>
+    <g id="a9e8ee8e-b79e-458d-b9f7-e01d9dd5cf1d" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(109.00,-51.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="109.0" y="-51.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">LSHH102A</text>
+      </g>
+    </g>
+    <g id="11100ff4-94fc-468b-9291-609fd749ec14" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(76.00,-24.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="76.0" y="-24.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">TT102A</text>
+      </g>
+    </g>
+    <g id="d66dbd75-ac10-45de-b3b7-f6681038aad3" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(108.00,-29.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="108.0" y="-29.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">LSL102D</text>
+      </g>
+    </g>
+    <g id="084fe515-cc0f-487a-99be-40893fe3dafd" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(119.00,-29.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="119.0" y="-29.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">LSM102C</text>
+      </g>
+    </g>
+    <g id="df15eae2-2330-4c78-9848-6e75ab057ee6" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(196.00,-51.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="196.0" y="-51.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">FM106</text>
+      </g>
+    </g>
+    <g id="d22d2562-2657-4f91-a3c2-126252a14e52" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(204.00,-83.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="204.0" y="-83.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">TE106</text>
+      </g>
+    </g>
+    <g id="fe7f0318-7029-41b3-aca4-fcc43e98aee9" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(218.00,-83.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="218.0" y="-83.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">PT101A</text>
+      </g>
+    </g>
+    <g id="6e8dc059-c194-407a-8f41-7e24799e6ca7" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(72.00,-87.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="72.0" y="-87.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">TE109</text>
+      </g>
+    </g>
+    <g id="b753e785-db8d-4849-bc90-1471a3d546ea" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(72.00,-80.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="72.0" y="-80.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">TT109</text>
+      </g>
+    </g>
+    <g id="9e34af2a-663b-4e24-908b-cf0122aa073c" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(334.00,-80.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="334.0" y="-80.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">PT101C</text>
+      </g>
+    </g>
+    <g id="44f3c22c-e9ea-4b81-85f1-efff5a33f812" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(308.00,-26.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="308.0" y="-26.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">WPS104</text>
+      </g>
+    </g>
+    <g id="3af4ea38-e3b9-430d-934a-3e7e0dd36ef9" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="translate(328.00,-26.00)">
+            <polyline points="-3.0,-3.75 3.0,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M -3.00,-3.75 A 3.75,3.75 0.00 0,0 -3.00,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <polyline points="-3.0,3.75 3.0,3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+            <path d="M 3.00,3.75 A 3.75,3.75 0.00 0,0 3.00,-3.75" fill="none" stroke="rgb(0,127,0)" stroke-width="0.3" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="328.0" y="-26.0" text-anchor="middle" dy="0.5em" font-family="'Calibri', Arial" font-size="1.65" fill="rgb(0,0,0)">H104</text>
+      </g>
+    </g>
+  </g>
+</svg>
