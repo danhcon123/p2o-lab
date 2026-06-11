@@ -65,3 +65,5 @@ drawer.save_svg(
 )
 
 print(f"SVG exported successfully: {output_path.resolve()}")
+
+plant_graph.serialize("graph_output.ttl", format = "turtle")

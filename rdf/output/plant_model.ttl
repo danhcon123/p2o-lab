@@ -1,0 +1,3320 @@
+@prefix plant: <https://example.org/aem/plant/> .
+@prefix schema1: <https://example.org/aem/schema/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+plant:Check-R001 a schema1:SwingCheckValve ;
+    schema1:componentClass "SwingCheckValve" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS610424> ;
+    schema1:hasAttribute plant:Check-R001%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:Check-R001%2Fattribute%2FDexpiAttributes%2FInsulationThickness,
+        plant:Check-R001%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass,
+        plant:Check-R001%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:Check-R001%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass,
+        plant:Check-R001%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass,
+        plant:Check-R001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "Check-R001" ;
+    schema1:xmlElementType "PipingComponent" .
+
+plant:Check-R002 a schema1:SwingCheckValve ;
+    schema1:componentClass "SwingCheckValve" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS610424> ;
+    schema1:hasAttribute plant:Check-R002%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:Check-R002%2Fattribute%2FDexpiAttributes%2FInsulationThickness,
+        plant:Check-R002%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass,
+        plant:Check-R002%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:Check-R002%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass,
+        plant:Check-R002%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass,
+        plant:Check-R002%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "Check-R002" ;
+    schema1:xmlElementType "PipingComponent" .
+
+plant:Custom-A001 a schema1:CustomEquipment ;
+    schema1:componentClass "CustomEquipment" ;
+    schema1:componentClassURI <http://sandbox.dexpi.org/rdl/CustomEquipment> ;
+    schema1:hasAttribute plant:Custom-A001%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass,
+        plant:Custom-A001%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass,
+        plant:Custom-A001%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass,
+        plant:Custom-A001%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass,
+        plant:Custom-A001%2Fattribute%2FDexpiAttributes%2FTypeNameAssignmentClass,
+        plant:Custom-A001%2Fattribute%2FDexpiAttributes%2FTypeURIAssignmentClass,
+        plant:Custom-A001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus,
+        plant:Custom-A001%2Fattribute%2FDexpiCustomAttributes%2FRatedHydrogenProduction ;
+    schema1:id "Custom-A001" ;
+    schema1:xmlElementType "Equipment" .
+
+plant:Custom-F002 a schema1:CustomSeparator ;
+    schema1:componentClass "CustomSeparator" ;
+    schema1:componentClassURI <http://sandbox.dexpi.org/rdl/CustomSeparator> ;
+    schema1:hasAttribute plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FDesignPower,
+        plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FDesignRotationalSpeed,
+        plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FDesignVolumeFlowRate,
+        plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FEfficiency,
+        plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass,
+        plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass,
+        plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass,
+        plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass,
+        plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FTypeNameAssignmentClass,
+        plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FTypeURIAssignmentClass,
+        plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FUpperLimitAllowableDesignPressureDrop,
+        plant:Custom-F002%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus,
+        plant:Custom-F002%2Fattribute%2FDexpiCustomAttributes%2FSeparationEfficiencyTarget ;
+    schema1:id "Custom-F002" ;
+    schema1:xmlElementType "Equipment" .
+
+plant:Custom-K001 a schema1:CustomEquipment ;
+    schema1:componentClass "CustomEquipment" ;
+    schema1:componentClassURI <http://sandbox.dexpi.org/rdl/CustomEquipment> ;
+    schema1:hasAttribute plant:Custom-K001%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass,
+        plant:Custom-K001%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass,
+        plant:Custom-K001%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass,
+        plant:Custom-K001%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass,
+        plant:Custom-K001%2Fattribute%2FDexpiAttributes%2FTypeNameAssignmentClass,
+        plant:Custom-K001%2Fattribute%2FDexpiAttributes%2FTypeURIAssignmentClass,
+        plant:Custom-K001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus,
+        plant:Custom-K001%2Fattribute%2FDexpiCustomAttributes%2FRecombinationCapacity ;
+    schema1:id "Custom-K001" ;
+    schema1:xmlElementType "Equipment" .
+
+plant:Filter-F001 a schema1:Filter ;
+    schema1:componentClass "Filter" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS300689> ;
+    schema1:hasAttribute plant:Filter-F001%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass,
+        plant:Filter-F001%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass,
+        plant:Filter-F001%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass,
+        plant:Filter-F001%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass,
+        plant:Filter-F001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus,
+        plant:Filter-F001%2Fattribute%2FDexpiCustomAttributes%2FFilterRating ;
+    schema1:id "Filter-F001" ;
+    schema1:xmlElementType "Equipment" .
+
+plant:HX-W001 a schema1:PlateHeatExchanger ;
+    schema1:componentClass "PlateHeatExchanger" ;
+    schema1:componentClassURI <http://sandbox.dexpi.org/rdl/PlateHeatExchanger> ;
+    schema1:hasAttribute plant:HX-W001%2Fattribute%2FDexpiAttributes%2FDesignHeatFlowRate,
+        plant:HX-W001%2Fattribute%2FDexpiAttributes%2FDesignHeatTransferArea,
+        plant:HX-W001%2Fattribute%2FDexpiAttributes%2FDesignHeatTransferCoefficient,
+        plant:HX-W001%2Fattribute%2FDexpiAttributes%2FNumberOfPlates,
+        plant:HX-W001%2Fattribute%2FDexpiAttributes%2FPlateHeight,
+        plant:HX-W001%2Fattribute%2FDexpiAttributes%2FPlateWidth,
+        plant:HX-W001%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass,
+        plant:HX-W001%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass,
+        plant:HX-W001%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass,
+        plant:HX-W001%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass,
+        plant:HX-W001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "HX-W001" ;
+    schema1:xmlElementType "Equipment" .
+
+plant:HX-W002 a schema1:PlateHeatExchanger ;
+    schema1:componentClass "PlateHeatExchanger" ;
+    schema1:componentClassURI <http://sandbox.dexpi.org/rdl/PlateHeatExchanger> ;
+    schema1:hasAttribute plant:HX-W002%2Fattribute%2FDexpiAttributes%2FDesignHeatFlowRate,
+        plant:HX-W002%2Fattribute%2FDexpiAttributes%2FDesignHeatTransferArea,
+        plant:HX-W002%2Fattribute%2FDexpiAttributes%2FDesignHeatTransferCoefficient,
+        plant:HX-W002%2Fattribute%2FDexpiAttributes%2FNumberOfPlates,
+        plant:HX-W002%2Fattribute%2FDexpiAttributes%2FPlateHeight,
+        plant:HX-W002%2Fattribute%2FDexpiAttributes%2FPlateWidth,
+        plant:HX-W002%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass,
+        plant:HX-W002%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass,
+        plant:HX-W002%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass,
+        plant:HX-W002%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass,
+        plant:HX-W002%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "HX-W002" ;
+    schema1:xmlElementType "Equipment" .
+
+plant:Pump-P107 a schema1:CentrifugalPump ;
+    schema1:componentClass "CentrifugalPump" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS416834> ;
+    schema1:hasAttribute plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FDesignPressureHead,
+        plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FDesignRotationalSpeed,
+        plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FDesignShaftPower,
+        plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FDesignVolumeFlowRate,
+        plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FDifferentialPressure,
+        plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass,
+        plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass,
+        plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass,
+        plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass,
+        plant:Pump-P107%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "Pump-P107" ;
+    schema1:xmlElementType "Equipment" .
+
+plant:SEG-B001-A001-TOP-1 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-B001-A001-TOP-1" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-EL-1 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-EL-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-EL-1" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-EL-2 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-EL-2%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-EL-2" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-EL-3 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-EL-3%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-EL-3" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-EL-4 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-EL-4%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-EL-4" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2-H2O-FLUSH-1 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2-H2O-FLUSH-1" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2-OUT-1 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2-OUT-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2-OUT-1" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2-OUT-2 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2-OUT-2%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2-OUT-2" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2-OUT-3 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2-OUT-3%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2-OUT-3" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2-VENT-1 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2-VENT-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2-VENT-1" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2-VENT-2 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2-VENT-2%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2-VENT-2" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2-VENT-3 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2-VENT-3%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2-VENT-3" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2-VENT-4 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2-VENT-4%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2-VENT-4" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2-VENT-TO-V101 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2-VENT-TO-V101" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2-WET-1 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2-WET-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2-WET-1" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2-WET-2 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2-WET-2%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2-WET-2" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2O-1 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2O-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2O-1" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2O-2 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2O-2%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2O-2" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2O-3 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2O-3%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2O-3" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-H2O-4 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-H2O-4%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-H2O-4" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-O2-K001-1 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-O2-K001-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-O2-K001-1" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:SEG-O2-VENT-1 a schema1:PipingNetworkSegment ;
+    schema1:componentClass "PipingNetworkSegment" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS267704> ;
+    schema1:hasAttribute plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass,
+        plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass,
+        plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization,
+        plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass,
+        plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature,
+        plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass,
+        plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization,
+        plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass,
+        plant:SEG-O2-VENT-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "SEG-O2-VENT-1" ;
+    schema1:xmlElementType "PipingNetworkSegment" .
+
+plant:Strainer-S001 a schema1:Strainer ;
+    schema1:componentClass "Strainer" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS422504> ;
+    schema1:hasAttribute plant:Strainer-S001%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:Strainer-S001%2Fattribute%2FDexpiAttributes%2FInsulationThickness,
+        plant:Strainer-S001%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass,
+        plant:Strainer-S001%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:Strainer-S001%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass,
+        plant:Strainer-S001%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass,
+        plant:Strainer-S001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus,
+        plant:Strainer-S001%2Fattribute%2FDexpiCustomAttributes%2FMeshSizeSpecification ;
+    schema1:id "Strainer-S001" ;
+    schema1:xmlElementType "PipingComponent" .
+
+plant:Tank-B001 a schema1:Tank ;
+    schema1:componentClass "Tank" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS445139> ;
+    schema1:hasAttribute plant:Tank-B001%2Fattribute%2FDexpiAttributes%2FCylinderLength,
+        plant:Tank-B001%2Fattribute%2FDexpiAttributes%2FNominalCapacityVolume,
+        plant:Tank-B001%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass,
+        plant:Tank-B001%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass,
+        plant:Tank-B001%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass,
+        plant:Tank-B001%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass,
+        plant:Tank-B001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus,
+        plant:Tank-B001%2Fattribute%2FDexpiCustomAttributes%2FTankServiceSpecification ;
+    schema1:id "Tank-B001" ;
+    schema1:xmlElementType "Equipment" .
+
+plant:Tee-H2-J001 a schema1:PipeTee ;
+    schema1:componentClass "PipeTee" ;
+    schema1:componentClassURI <http://sandbox.dexpi.org/rdl/PipeTee> ;
+    schema1:hasAttribute plant:Tee-H2-J001%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:Tee-H2-J001%2Fattribute%2FDexpiAttributes%2FInsulationThickness,
+        plant:Tee-H2-J001%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass,
+        plant:Tee-H2-J001%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:Tee-H2-J001%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass,
+        plant:Tee-H2-J001%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass,
+        plant:Tee-H2-J001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "Tee-H2-J001" ;
+    schema1:xmlElementType "PipingComponent" .
+
+plant:Tee-H2O-J001 a schema1:PipeTee ;
+    schema1:componentClass "PipeTee" ;
+    schema1:componentClassURI <http://sandbox.dexpi.org/rdl/PipeTee> ;
+    schema1:hasAttribute plant:Tee-H2O-J001%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:Tee-H2O-J001%2Fattribute%2FDexpiAttributes%2FInsulationThickness,
+        plant:Tee-H2O-J001%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass,
+        plant:Tee-H2O-J001%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:Tee-H2O-J001%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass,
+        plant:Tee-H2O-J001%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass,
+        plant:Tee-H2O-J001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "Tee-H2O-J001" ;
+    schema1:xmlElementType "PipingComponent" .
+
+plant:Valve-V101 a schema1:CustomOperatedValve ;
+    schema1:componentClass "CustomOperatedValve" ;
+    schema1:componentClassURI <http://sandbox.dexpi.org/rdl/CustomOperatedValve> ;
+    schema1:hasAttribute plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FInsulationThickness,
+        plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass,
+        plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FNumberOfPortsSpecialization,
+        plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FOperationSpecialization,
+        plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass,
+        plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass,
+        plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FTypeNameAssignmentClass,
+        plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FTypeURIAssignmentClass,
+        plant:Valve-V101%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus,
+        plant:Valve-V101%2Fattribute%2FDexpiCustomAttributes%2FValveFunction ;
+    schema1:id "Valve-V101" ;
+    schema1:xmlElementType "PipingComponent" .
+
+plant:Valve-V105 a schema1:BallValve ;
+    schema1:componentClass "BallValve" ;
+    schema1:componentClassURI <http://data.posccaesar.org/rdl/RDS416654> ;
+    schema1:hasAttribute plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass,
+        plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FInsulationThickness,
+        plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass,
+        plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FNumberOfPortsSpecialization,
+        plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FOperationSpecialization,
+        plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass,
+        plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass,
+        plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass,
+        plant:Valve-V105%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus ;
+    schema1:id "Valve-V105" ;
+    schema1:xmlElementType "PipingComponent" .
+
+plant:Check-R001%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2" ;
+    schema1:valueFormat "string" .
+
+plant:Check-R001%2Fattribute%2FDexpiAttributes%2FInsulationThickness a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationThickness" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationThickness> ;
+    schema1:unit "Millimetre" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Millimetre> ;
+    schema1:value 0e+00 ;
+    schema1:valueFormat "double" .
+
+plant:Check-R001%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationTypeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationTypeAssignmentClass> ;
+    schema1:value "None" ;
+    schema1:valueFormat "string" .
+
+plant:Check-R001%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:Check-R001%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNameAssignmentClass> ;
+    schema1:value "R001" ;
+    schema1:valueFormat "string" .
+
+plant:Check-R001%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNumberAssignmentClass> ;
+    schema1:value "R001" ;
+    schema1:valueFormat "string" .
+
+plant:Check-R001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:Check-R002%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2-VENT" ;
+    schema1:valueFormat "string" .
+
+plant:Check-R002%2Fattribute%2FDexpiAttributes%2FInsulationThickness a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationThickness" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationThickness> ;
+    schema1:unit "Millimetre" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Millimetre> ;
+    schema1:value 0e+00 ;
+    schema1:valueFormat "double" .
+
+plant:Check-R002%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationTypeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationTypeAssignmentClass> ;
+    schema1:value "None" ;
+    schema1:valueFormat "string" .
+
+plant:Check-R002%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:Check-R002%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNameAssignmentClass> ;
+    schema1:value "R002" ;
+    schema1:valueFormat "string" .
+
+plant:Check-R002%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNumberAssignmentClass> ;
+    schema1:value "R002" ;
+    schema1:valueFormat "string" .
+
+plant:Check-R002%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-A001%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameAssignmentClass> ;
+    schema1:value "A001" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-A001%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNamePrefixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass> ;
+    schema1:value "A" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-A001%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSequenceNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass> ;
+    schema1:value "001" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-A001%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSuffixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSuffixAssignmentClass> ;
+    schema1:value "NONE" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-A001%2Fattribute%2FDexpiAttributes%2FTypeNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TypeNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TypeNameAssignmentClass> ;
+    schema1:value "AEMElectrolyserStack" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-A001%2Fattribute%2FDexpiAttributes%2FTypeURIAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TypeURIAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TypeURIAssignmentClass> ;
+    schema1:value "urn:aem:equipment:AEMElectrolyserStack" ;
+    schema1:valueFormat "anyURI" .
+
+plant:Custom-A001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-A001%2Fattribute%2FDexpiCustomAttributes%2FRatedHydrogenProduction a schema1:DexpiAttribute ;
+    schema1:attributeName "RatedHydrogenProduction" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:RatedHydrogenProduction> ;
+    schema1:value "1.00 Nm3/h H2; synthetic demonstration value" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FDesignPower a schema1:DexpiAttribute ;
+    schema1:attributeName "DesignPower" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DesignPower> ;
+    schema1:unit "Watt" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Watt> ;
+    schema1:value 0e+00 ;
+    schema1:valueFormat "double" .
+
+plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FDesignRotationalSpeed a schema1:DexpiAttribute ;
+    schema1:attributeName "DesignRotationalSpeed" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DesignRotationalSpeed> ;
+    schema1:unit "ReciprocalMinute" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/ReciprocalMinute> ;
+    schema1:value 0e+00 ;
+    schema1:valueFormat "double" .
+
+plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FDesignVolumeFlowRate a schema1:DexpiAttribute ;
+    schema1:attributeName "DesignVolumeFlowRate" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DesignVolumeFlowRate> ;
+    schema1:unit "MetreCubedPerHour" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/MetreCubedPerHour> ;
+    schema1:value 1.2e+00 ;
+    schema1:valueFormat "double" .
+
+plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FEfficiency a schema1:DexpiAttribute ;
+    schema1:attributeName "Efficiency" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/Efficiency> ;
+    schema1:unit "Percent" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Percent> ;
+    schema1:value 9.9e+01 ;
+    schema1:valueFormat "double" .
+
+plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameAssignmentClass> ;
+    schema1:value "F002" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNamePrefixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass> ;
+    schema1:value "F" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSequenceNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass> ;
+    schema1:value "002" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSuffixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSuffixAssignmentClass> ;
+    schema1:value "NONE" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FTypeNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TypeNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TypeNameAssignmentClass> ;
+    schema1:value "AEMH2H2OSeparator" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FTypeURIAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TypeURIAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TypeURIAssignmentClass> ;
+    schema1:value "urn:aem:equipment:AEMH2H2OSeparator" ;
+    schema1:valueFormat "anyURI" .
+
+plant:Custom-F002%2Fattribute%2FDexpiAttributes%2FUpperLimitAllowableDesignPressureDrop a schema1:DexpiAttribute ;
+    schema1:attributeName "UpperLimitAllowableDesignPressureDrop" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/UpperLimitAllowableDesignPressureDrop> ;
+    schema1:unit "Bar" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Bar> ;
+    schema1:value 1.5e-01 ;
+    schema1:valueFormat "double" .
+
+plant:Custom-F002%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-F002%2Fattribute%2FDexpiCustomAttributes%2FSeparationEfficiencyTarget a schema1:DexpiAttribute ;
+    schema1:attributeName "SeparationEfficiencyTarget" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:SeparationEfficiencyTarget> ;
+    schema1:value "99.0 percent; synthetic demonstration value" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-K001%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameAssignmentClass> ;
+    schema1:value "K001" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-K001%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNamePrefixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass> ;
+    schema1:value "K" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-K001%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSequenceNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass> ;
+    schema1:value "001" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-K001%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSuffixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSuffixAssignmentClass> ;
+    schema1:value "NONE" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-K001%2Fattribute%2FDexpiAttributes%2FTypeNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TypeNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TypeNameAssignmentClass> ;
+    schema1:value "AEMRecombiner" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-K001%2Fattribute%2FDexpiAttributes%2FTypeURIAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TypeURIAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TypeURIAssignmentClass> ;
+    schema1:value "urn:aem:equipment:AEMRecombiner" ;
+    schema1:valueFormat "anyURI" .
+
+plant:Custom-K001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:Custom-K001%2Fattribute%2FDexpiCustomAttributes%2FRecombinationCapacity a schema1:DexpiAttribute ;
+    schema1:attributeName "RecombinationCapacity" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:RecombinationCapacity> ;
+    schema1:value "0.80 Nm3/h O2; synthetic demonstration value" ;
+    schema1:valueFormat "string" .
+
+plant:Filter-F001%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameAssignmentClass> ;
+    schema1:value "F001" ;
+    schema1:valueFormat "string" .
+
+plant:Filter-F001%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNamePrefixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass> ;
+    schema1:value "F" ;
+    schema1:valueFormat "string" .
+
+plant:Filter-F001%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSequenceNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass> ;
+    schema1:value "001" ;
+    schema1:valueFormat "string" .
+
+plant:Filter-F001%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSuffixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSuffixAssignmentClass> ;
+    schema1:value "NONE" ;
+    schema1:valueFormat "string" .
+
+plant:Filter-F001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:Filter-F001%2Fattribute%2FDexpiCustomAttributes%2FFilterRating a schema1:DexpiAttribute ;
+    schema1:attributeName "FilterRating" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:FilterRating> ;
+    schema1:value "25 micrometre nominal; synthetic demonstration value" ;
+    schema1:valueFormat "string" .
+
+plant:HX-W001%2Fattribute%2FDexpiAttributes%2FDesignHeatFlowRate a schema1:DexpiAttribute ;
+    schema1:attributeName "DesignHeatFlowRate" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DesignHeatFlowRate> ;
+    schema1:unit "Kilowatt" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Kilowatt> ;
+    schema1:value 6e+00 ;
+    schema1:valueFormat "double" .
+
+plant:HX-W001%2Fattribute%2FDexpiAttributes%2FDesignHeatTransferArea a schema1:DexpiAttribute ;
+    schema1:attributeName "DesignHeatTransferArea" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DesignHeatTransferArea> ;
+    schema1:unit "MetreSquared" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/MetreSquared> ;
+    schema1:value 1.6e+00 ;
+    schema1:valueFormat "double" .
+
+plant:HX-W001%2Fattribute%2FDexpiAttributes%2FDesignHeatTransferCoefficient a schema1:DexpiAttribute ;
+    schema1:attributeName "DesignHeatTransferCoefficient" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DesignHeatTransferCoefficient> ;
+    schema1:unit "KilowattPerMetreSquaredKelvin" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/KilowattPerMetreSquaredKelvin> ;
+    schema1:value 8.5e-01 ;
+    schema1:valueFormat "double" .
+
+plant:HX-W001%2Fattribute%2FDexpiAttributes%2FNumberOfPlates a schema1:DexpiAttribute ;
+    schema1:attributeName "NumberOfPlates" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://data.posccaesar.org/rdl/RDS364229> ;
+    schema1:value 22 ;
+    schema1:valueFormat "integer" .
+
+plant:HX-W001%2Fattribute%2FDexpiAttributes%2FPlateHeight a schema1:DexpiAttribute ;
+    schema1:attributeName "PlateHeight" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PlateHeight> ;
+    schema1:unit "Metre" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Metre> ;
+    schema1:value 4.5e-01 ;
+    schema1:valueFormat "double" .
+
+plant:HX-W001%2Fattribute%2FDexpiAttributes%2FPlateWidth a schema1:DexpiAttribute ;
+    schema1:attributeName "PlateWidth" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PlateWidth> ;
+    schema1:unit "Metre" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Metre> ;
+    schema1:value 1.8e-01 ;
+    schema1:valueFormat "double" .
+
+plant:HX-W001%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameAssignmentClass> ;
+    schema1:value "W001" ;
+    schema1:valueFormat "string" .
+
+plant:HX-W001%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNamePrefixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass> ;
+    schema1:value "W" ;
+    schema1:valueFormat "string" .
+
+plant:HX-W001%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSequenceNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass> ;
+    schema1:value "001" ;
+    schema1:valueFormat "string" .
+
+plant:HX-W001%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSuffixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSuffixAssignmentClass> ;
+    schema1:value "NONE" ;
+    schema1:valueFormat "string" .
+
+plant:HX-W001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:HX-W002%2Fattribute%2FDexpiAttributes%2FDesignHeatFlowRate a schema1:DexpiAttribute ;
+    schema1:attributeName "DesignHeatFlowRate" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DesignHeatFlowRate> ;
+    schema1:unit "Kilowatt" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Kilowatt> ;
+    schema1:value 2.5e+00 ;
+    schema1:valueFormat "double" .
+
+plant:HX-W002%2Fattribute%2FDexpiAttributes%2FDesignHeatTransferArea a schema1:DexpiAttribute ;
+    schema1:attributeName "DesignHeatTransferArea" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DesignHeatTransferArea> ;
+    schema1:unit "MetreSquared" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/MetreSquared> ;
+    schema1:value 8e-01 ;
+    schema1:valueFormat "double" .
+
+plant:HX-W002%2Fattribute%2FDexpiAttributes%2FDesignHeatTransferCoefficient a schema1:DexpiAttribute ;
+    schema1:attributeName "DesignHeatTransferCoefficient" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DesignHeatTransferCoefficient> ;
+    schema1:unit "KilowattPerMetreSquaredKelvin" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/KilowattPerMetreSquaredKelvin> ;
+    schema1:value 6.5e-01 ;
+    schema1:valueFormat "double" .
+
+plant:HX-W002%2Fattribute%2FDexpiAttributes%2FNumberOfPlates a schema1:DexpiAttribute ;
+    schema1:attributeName "NumberOfPlates" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://data.posccaesar.org/rdl/RDS364229> ;
+    schema1:value 14 ;
+    schema1:valueFormat "integer" .
+
+plant:HX-W002%2Fattribute%2FDexpiAttributes%2FPlateHeight a schema1:DexpiAttribute ;
+    schema1:attributeName "PlateHeight" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PlateHeight> ;
+    schema1:unit "Metre" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Metre> ;
+    schema1:value 3.5e-01 ;
+    schema1:valueFormat "double" .
+
+plant:HX-W002%2Fattribute%2FDexpiAttributes%2FPlateWidth a schema1:DexpiAttribute ;
+    schema1:attributeName "PlateWidth" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PlateWidth> ;
+    schema1:unit "Metre" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Metre> ;
+    schema1:value 1.4e-01 ;
+    schema1:valueFormat "double" .
+
+plant:HX-W002%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameAssignmentClass> ;
+    schema1:value "W002" ;
+    schema1:valueFormat "string" .
+
+plant:HX-W002%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNamePrefixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass> ;
+    schema1:value "W" ;
+    schema1:valueFormat "string" .
+
+plant:HX-W002%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSequenceNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass> ;
+    schema1:value "002" ;
+    schema1:valueFormat "string" .
+
+plant:HX-W002%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSuffixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSuffixAssignmentClass> ;
+    schema1:value "NONE" ;
+    schema1:valueFormat "string" .
+
+plant:HX-W002%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FDesignPressureHead a schema1:DexpiAttribute ;
+    schema1:attributeName "DesignPressureHead" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DesignPressureHead> ;
+    schema1:unit "Metre" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Metre> ;
+    schema1:value 2e+01 ;
+    schema1:valueFormat "double" .
+
+plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FDesignRotationalSpeed a schema1:DexpiAttribute ;
+    schema1:attributeName "DesignRotationalSpeed" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DesignRotationalSpeed> ;
+    schema1:unit "ReciprocalMinute" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/ReciprocalMinute> ;
+    schema1:value 2.9e+03 ;
+    schema1:valueFormat "double" .
+
+plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FDesignShaftPower a schema1:DexpiAttribute ;
+    schema1:attributeName "DesignShaftPower" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DesignShaftPower> ;
+    schema1:unit "Kilowatt" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Kilowatt> ;
+    schema1:value 7.5e-01 ;
+    schema1:valueFormat "double" .
+
+plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FDesignVolumeFlowRate a schema1:DexpiAttribute ;
+    schema1:attributeName "DesignVolumeFlowRate" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DesignVolumeFlowRate> ;
+    schema1:unit "MetreCubedPerHour" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/MetreCubedPerHour> ;
+    schema1:value 4.5e+00 ;
+    schema1:valueFormat "double" .
+
+plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FDifferentialPressure a schema1:DexpiAttribute ;
+    schema1:attributeName "DifferentialPressure" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/DifferentialPressure> ;
+    schema1:unit "Bar" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Bar> ;
+    schema1:value 2e+00 ;
+    schema1:valueFormat "double" .
+
+plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameAssignmentClass> ;
+    schema1:value "P107" ;
+    schema1:valueFormat "string" .
+
+plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNamePrefixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass> ;
+    schema1:value "P" ;
+    schema1:valueFormat "string" .
+
+plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSequenceNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass> ;
+    schema1:value "107" ;
+    schema1:valueFormat "string" .
+
+plant:Pump-P107%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSuffixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSuffixAssignmentClass> ;
+    schema1:value "NONE" ;
+    schema1:valueFormat "string" .
+
+plant:Pump-P107%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "ELECTROLYTE-RETURN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "25" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 25" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn25" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 6e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-EL-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S1" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-B001-A001-TOP-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "ELECTROLYTE" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "25" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 25" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn25" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 5.5e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-EL-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-EL-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S1" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "ELECTROLYTE" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "25" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 25" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn25" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 5.5e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-EL-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-EL-2%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S2" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-2%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "ELECTROLYTE" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "25" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 25" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn25" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 5.5e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-EL-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-EL-3%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S3" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-3%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "ELECTROLYTE" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "25" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 25" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn25" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 5e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-EL-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-EL-4%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S4" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-EL-4%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2-H2O-FLUSH" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 3e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S1" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-H2O-FLUSH-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 3e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-OUT-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S1" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 3e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-OUT-2%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S2" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-2%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 3e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-OUT-3%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S3" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-OUT-3%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2-VENT" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 3e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-VENT-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S1" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2-VENT" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 3e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-VENT-2%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S2" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-2%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2-VENT" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 3e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-VENT-3%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S3" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-3%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2-VENT" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 3e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-VENT-4%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S4" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-4%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2-VENT" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 3e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S5" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-VENT-TO-V101%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2-WET" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 5e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-WET-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S1" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2-WET" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 3.8e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2-WET-2%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S2" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2-WET-2%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2O" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 2e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2O-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2O-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S1" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2O" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 2e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2O-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2O-2%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S2" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-2%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2O" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 2e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2O-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2O-3%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S3" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-3%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2O" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 2.5e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-H2O-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-H2O-4%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S4" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-H2O-4%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "O2" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 4.5e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-O2-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-O2-K001-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S1" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-K001-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "O2" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterNumericalValueRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterNumericalValueRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass> ;
+    schema1:value "15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass> ;
+    schema1:value "DN 15" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterStandardSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterStandardSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization> ;
+    schema1:value "Din2448ObjectDn15" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FNominalDiameterTypeRepresentationAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalDiameterTypeRepresentationAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass> ;
+    schema1:value "DN" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FOperatingTemperature a schema1:DexpiAttribute ;
+    schema1:attributeName "OperatingTemperature" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperatingTemperature> ;
+    schema1:unit "DegreeCelsius" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/DegreeCelsius> ;
+    schema1:value 3.5e+01 ;
+    schema1:valueFormat "double" .
+
+plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FPressureTestCircuitNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PressureTestCircuitNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PressureTestCircuitNumberAssignmentClass> ;
+    schema1:value "PTC-O2-01" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FPrimarySecondaryPipingNetworkSegmentSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "PrimarySecondaryPipingNetworkSegmentSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PrimarySecondaryPipingNetworkSegmentSpecialization> ;
+    schema1:value "PrimaryPipingNetworkSegment" ;
+    schema1:valueFormat "anyURI" .
+
+plant:SEG-O2-VENT-1%2Fattribute%2FDexpiAttributes%2FSegmentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "SegmentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass> ;
+    schema1:value "S1" ;
+    schema1:valueFormat "string" .
+
+plant:SEG-O2-VENT-1%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:Strainer-S001%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2-VENT" ;
+    schema1:valueFormat "string" .
+
+plant:Strainer-S001%2Fattribute%2FDexpiAttributes%2FInsulationThickness a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationThickness" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationThickness> ;
+    schema1:unit "Millimetre" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Millimetre> ;
+    schema1:value 0e+00 ;
+    schema1:valueFormat "double" .
+
+plant:Strainer-S001%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationTypeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationTypeAssignmentClass> ;
+    schema1:value "None" ;
+    schema1:valueFormat "string" .
+
+plant:Strainer-S001%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:Strainer-S001%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNameAssignmentClass> ;
+    schema1:value "S001" ;
+    schema1:valueFormat "string" .
+
+plant:Strainer-S001%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNumberAssignmentClass> ;
+    schema1:value "S001" ;
+    schema1:valueFormat "string" .
+
+plant:Strainer-S001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:Strainer-S001%2Fattribute%2FDexpiCustomAttributes%2FMeshSizeSpecification a schema1:DexpiAttribute ;
+    schema1:attributeName "MeshSizeSpecification" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:MeshSizeSpecification> ;
+    schema1:value "100 micrometre nominal; synthetic demonstration value" ;
+    schema1:valueFormat "string" .
+
+plant:Tank-B001%2Fattribute%2FDexpiAttributes%2FCylinderLength a schema1:DexpiAttribute ;
+    schema1:attributeName "CylinderLength" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/CylinderLength> ;
+    schema1:unit "Metre" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Metre> ;
+    schema1:value 4.5e-01 ;
+    schema1:valueFormat "double" .
+
+plant:Tank-B001%2Fattribute%2FDexpiAttributes%2FNominalCapacityVolume a schema1:DexpiAttribute ;
+    schema1:attributeName "NominalCapacityVolume" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NominalCapacityVolume> ;
+    schema1:unit "MetreCubed" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/MetreCubed> ;
+    schema1:value 5e-02 ;
+    schema1:valueFormat "double" .
+
+plant:Tank-B001%2Fattribute%2FDexpiAttributes%2FTagNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameAssignmentClass> ;
+    schema1:value "B001" ;
+    schema1:valueFormat "string" .
+
+plant:Tank-B001%2Fattribute%2FDexpiAttributes%2FTagNamePrefixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNamePrefixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass> ;
+    schema1:value "B" ;
+    schema1:valueFormat "string" .
+
+plant:Tank-B001%2Fattribute%2FDexpiAttributes%2FTagNameSequenceNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSequenceNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass> ;
+    schema1:value "001" ;
+    schema1:valueFormat "string" .
+
+plant:Tank-B001%2Fattribute%2FDexpiAttributes%2FTagNameSuffixAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TagNameSuffixAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TagNameSuffixAssignmentClass> ;
+    schema1:value "NONE" ;
+    schema1:valueFormat "string" .
+
+plant:Tank-B001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:Tank-B001%2Fattribute%2FDexpiCustomAttributes%2FTankServiceSpecification a schema1:DexpiAttribute ;
+    schema1:attributeName "TankServiceSpecification" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:TankServiceSpecification> ;
+    schema1:value "50 L electrolyte buffer tank; synthetic demonstration value" ;
+    schema1:valueFormat "string" .
+
+plant:Tee-H2-J001%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2-VENT" ;
+    schema1:valueFormat "string" .
+
+plant:Tee-H2-J001%2Fattribute%2FDexpiAttributes%2FInsulationThickness a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationThickness" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationThickness> ;
+    schema1:unit "Millimetre" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Millimetre> ;
+    schema1:value 0e+00 ;
+    schema1:valueFormat "double" .
+
+plant:Tee-H2-J001%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationTypeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationTypeAssignmentClass> ;
+    schema1:value "None" ;
+    schema1:valueFormat "string" .
+
+plant:Tee-H2-J001%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:Tee-H2-J001%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNameAssignmentClass> ;
+    schema1:value "H2-J001" ;
+    schema1:valueFormat "string" .
+
+plant:Tee-H2-J001%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNumberAssignmentClass> ;
+    schema1:value "H2-J001" ;
+    schema1:valueFormat "string" .
+
+plant:Tee-H2-J001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:Tee-H2O-J001%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2O" ;
+    schema1:valueFormat "string" .
+
+plant:Tee-H2O-J001%2Fattribute%2FDexpiAttributes%2FInsulationThickness a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationThickness" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationThickness> ;
+    schema1:unit "Millimetre" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Millimetre> ;
+    schema1:value 0e+00 ;
+    schema1:valueFormat "double" .
+
+plant:Tee-H2O-J001%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationTypeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationTypeAssignmentClass> ;
+    schema1:value "None" ;
+    schema1:valueFormat "string" .
+
+plant:Tee-H2O-J001%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:Tee-H2O-J001%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNameAssignmentClass> ;
+    schema1:value "H2O-J001" ;
+    schema1:valueFormat "string" .
+
+plant:Tee-H2O-J001%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNumberAssignmentClass> ;
+    schema1:value "H2O-J001" ;
+    schema1:valueFormat "string" .
+
+plant:Tee-H2O-J001%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FInsulationThickness a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationThickness" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationThickness> ;
+    schema1:unit "Millimetre" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Millimetre> ;
+    schema1:value 0e+00 ;
+    schema1:valueFormat "double" .
+
+plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationTypeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationTypeAssignmentClass> ;
+    schema1:value "None" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FNumberOfPortsSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NumberOfPortsSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NumberOfPortsSpecialization> ;
+    schema1:value "FourPortValve" ;
+    schema1:valueFormat "anyURI" .
+
+plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FOperationSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "OperationSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperationSpecialization> ;
+    schema1:value "IntermittentOperation" ;
+    schema1:valueFormat "anyURI" .
+
+plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNameAssignmentClass> ;
+    schema1:value "V101" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNumberAssignmentClass> ;
+    schema1:value "V101" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FTypeNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TypeNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TypeNameAssignmentClass> ;
+    schema1:value "FourWayMultiportValve" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V101%2Fattribute%2FDexpiAttributes%2FTypeURIAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "TypeURIAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/TypeURIAssignmentClass> ;
+    schema1:value "urn:aem:piping:FourWayMultiportValve" ;
+    schema1:valueFormat "anyURI" .
+
+plant:Valve-V101%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V101%2Fattribute%2FDexpiCustomAttributes%2FValveFunction a schema1:DexpiAttribute ;
+    schema1:attributeName "ValveFunction" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:ValveFunction> ;
+    schema1:value "Four-way routing valve for H2 vent, H2 outlet and H2/H2O flush branches" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FFluidCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "FluidCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass> ;
+    schema1:value "H2O" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FInsulationThickness a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationThickness" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationThickness> ;
+    schema1:unit "Millimetre" ;
+    schema1:unitURI <http://sandbox.dexpi.org/rdl/Millimetre> ;
+    schema1:value 0e+00 ;
+    schema1:valueFormat "double" .
+
+plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FInsulationTypeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "InsulationTypeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/InsulationTypeAssignmentClass> ;
+    schema1:value "None" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FNumberOfPortsSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "NumberOfPortsSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/NumberOfPortsSpecialization> ;
+    schema1:value "TwoPortValve" ;
+    schema1:valueFormat "anyURI" .
+
+plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FOperationSpecialization a schema1:DexpiAttribute ;
+    schema1:attributeName "OperationSpecialization" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/OperationSpecialization> ;
+    schema1:value "IntermittentOperation" ;
+    schema1:valueFormat "anyURI" .
+
+plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FPipingClassCodeAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingClassCodeAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass> ;
+    schema1:value "AEM-PN10-SS316L" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FPipingComponentNameAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNameAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNameAssignmentClass> ;
+    schema1:value "V105" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V105%2Fattribute%2FDexpiAttributes%2FPipingComponentNumberAssignmentClass a schema1:DexpiAttribute ;
+    schema1:attributeName "PipingComponentNumberAssignmentClass" ;
+    schema1:attributeSet "DexpiAttributes" ;
+    schema1:attributeURI <http://sandbox.dexpi.org/rdl/PipingComponentNumberAssignmentClass> ;
+    schema1:value "V105" ;
+    schema1:valueFormat "string" .
+
+plant:Valve-V105%2Fattribute%2FDexpiCustomAttributes%2FEngineeringDataStatus a schema1:DexpiAttribute ;
+    schema1:attributeName "EngineeringDataStatus" ;
+    schema1:attributeSet "DexpiCustomAttributes" ;
+    schema1:attributeURI <urn:aem:dexpi:custom:EngineeringDataStatus> ;
+    schema1:value "SYNTHETIC_DEMO_VALUES_NOT_ENGINEERING_APPROVED" ;
+    schema1:valueFormat "string" .
+
