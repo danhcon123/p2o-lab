@@ -9,10 +9,10 @@ from pydexpi.loaders.svg_loader import DrawDiagram
 
 # Path relative to dexpi_export.py
 # xml_path = Path("tests/dexpi/C01V04-VER.EX01.xml")
-xml_path = Path("tests/dexpi_1/AEM_DEXPI_full_visual_v6_attributes.xml")
+xml_path = Path("tests/dexpi_1/ExampleSensingLocation.xml")
 
 # SVG will be written here
-output_path = Path("output/AEM_DEXPI_full_visual_v6_attributes.svg")
+output_path = Path("output/ExampleSensingLocation.svg")
 
 if not xml_path.exists():
     raise FileNotFoundError(f"XML file not found: {xml_path.resolve()}")
