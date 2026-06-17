@@ -4,7 +4,7 @@ from pydexpi.loaders import GraphAbstractor, GraphLoader, ProteusSerializer
 
 # Path relative to dexpi_export.py
 # xml_path = Path("tests/dexpi/C01V04-VER.EX01.xml")
-xml_path = Path("tests/dexpi_1/AEM_DEXPI_proteus.xml")
+xml_path = Path("tests/dexpi_1/ExampleSensingLocation.xml")
 if not xml_path.exists():
     raise FileNotFoundError(f"XML file not found: {xml_path.resolve()}")
 

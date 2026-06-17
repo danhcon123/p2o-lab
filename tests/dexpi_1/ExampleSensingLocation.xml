@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PlantModel>
+    <PlantInformation Application="Dexpi" ApplicationVersion="1.3.1" Date="2026-06-12" Discipline="PID" Is3D="no" OriginatingSystem="CAE-PA" OriginatingSystemVendor="P2O-Lab Dresden" OriginatingSystemVersion="1.1.0" SchemaVersion="4.1.1" Time="20:30:49.613611" Units="mm">
+      <UnitsOfMeasure/>
+    </PlantInformation> 
+
+<!-- Tank T001 (Equipment E001) hat eine Füllstandsüberwachung LSLL001.01 -->
+  <Equipment ID="E001" ComponentClass="Tank" ComponentClassURI="http://sandbox.dexpi.org/rdl/Tank">
+      <GenericAttributes Set="DexpiAttributes" Number="2">
+          <GenericAttribute Name="NominalCapacityVolume" AttributeURI="http://sandbox.dexpi.org/rdl/NominalCapacity(Volume)" Value="26" Format="double" Units="MetreCubed" UnitsURI="http://data.posccaesar.org/rdl/RDS1349099"/>
+          <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="T001"/>
+      </GenericAttributes>
+      <Nozzle ID="E001.N001" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214" ComponentName="NOZZLE_SHAPE">
+          <Association Type="is the location of" ItemID="PSGF001"/>
+      </Nozzle>
+  </Equipment>
+
+  <ProcessInstrumentationFunction ID="PIF001" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="INSTRUMENTATION_BUBBLE_SHAPE_CENTRAL">
+      <GenericAttributes Set="DexpiAttributes" Number="3">
+          <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="L"/>
+          <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="001.01"/>
+          <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="SLL"/>
+      </GenericAttributes>
+      <Association Type="is logical end of" ItemID="MLF001"/>
+      <Association Type="is associated with" ItemID="E001"/>
+
+    <InformationFlow ID="MLF001" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+      <Association Type="has logical start" ItemID="PSGF001"/>
+      <Association Type="has logical end" ItemID="PIF001"/>
+      <Connection FromID="E001.N001" ToID="PIF001"/>
+    </InformationFlow>
+
+    <ProcessSignalGeneratingFunction ID="PSGF001" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+      <GenericAttributes Set="DexpiAttributes" Number="1">
+        <GenericAttribute Name="ProcessSignalGeneratingFunctionNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunctionNumberAssignmentClass" Format="string" Value="TT001.01"/>
+        </GenericAttributes>
+      <Association Type="is located in" ItemID="E001.N001"/>
+      <Association Type="is logical start of" ItemID="MLF001"/>
+    </ProcessSignalGeneratingFunction>
+  </ProcessInstrumentationFunction>
+
+</PlantModel>
