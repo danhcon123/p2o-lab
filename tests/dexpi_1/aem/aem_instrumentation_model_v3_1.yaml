@@ -1,0 +1,628 @@
+model:
+  name: AEM_instrumentation_model
+  version: 3
+  status: concept_confirmed_before_xml_generation
+  purpose: 'Machine-readable source of truth for generating DEXPI/Proteus XML instrumentation structures using a three-layer
+    model: physical location, instrumentation hierarchy, and DEXPI relations.'
+  notes:
+  - Only entries under relations should generate DEXPI XML Association elements.
+  - Entries under non_xml_relations are concept-level only and must not generate XML unless confirmed later.
+  - physical_location.mode controls whether a physical sensing object is created, reused, or replaced by an existing object.
+  - Unknown engineering values must remain empty until verified from source documents.
+relation_templates:
+  location:
+    forward_type: is the location of
+    reverse_type: is located in
+  logical_start:
+    forward_type: is logical start of
+    reverse_type: has logical start
+  logical_end:
+    forward_type: is logical end of
+    reverse_type: has logical end
+  association:
+    forward_type: is associated with
+    reverse_type: null
+physical_location_modes:
+  create_child:
+    meaning: Create this sensing object as a child of the parent object.
+  reuse_existing:
+    meaning: Do not create a new object. Reuse an already-created sensing object.
+  use_existing_object:
+    meaning: Use the existing equipment/pipe object itself as the physical location.
+instruments:
+- tag: TE106
+  measurement_type: Temperature
+  confirmed_path: B001 → TE106 → A001_TOP_LEFT
+  physical_meaning: Temperature measurement on the pipe between B001 and the top-left port of A001.
+  status: confirmed
+  physical_location:
+    id: SensingLocation_TE106
+    kind: SensingLocation
+    mode: create_child
+    parent: Pipe_B001_A001_TOP_LEFT
+  instrumentation_hierarchy:
+    pif: PIF_TE106
+    mlf: MLF_TE106
+    psgf: PSGF_TE106
+  relations:
+  - key: location
+    forward:
+      from: SensingLocation_TE106
+      to: PSGF_TE106
+    reverse:
+      from: PSGF_TE106
+      to: SensingLocation_TE106
+  - key: logical_start
+    forward:
+      from: PSGF_TE106
+      to: MLF_TE106
+    reverse:
+      from: MLF_TE106
+      to: PSGF_TE106
+  - key: logical_end
+    forward:
+      from: PIF_TE106
+      to: MLF_TE106
+    reverse:
+      from: MLF_TE106
+      to: PIF_TE106
+  - key: association
+    forward:
+      from: PIF_TE106
+      to: Pipe_B001_A001_TOP_LEFT
+  non_xml_relations: []
+  connection:
+    from: SensingLocation_TE106
+    to: PIF_TE106
+  associated_object: Pipe_B001_A001_TOP_LEFT
+- tag: PT105A
+  measurement_type: Pressure
+  confirmed_path: H2O_IN → PT105A → V105
+  physical_meaning: Pressure measurement on the H2O inlet pipe before valve V105.
+  status: confirmed
+  physical_location:
+    id: SensingNozzle_PT105A
+    kind: SensingNozzle
+    mode: create_child
+    parent: Pipe_H2O_IN_V105
+  instrumentation_hierarchy:
+    pif: PIF_PT105A
+    mlf: MLF_PT105A
+    psgf: PSGF_PT105A
+  relations:
+  - key: location
+    forward:
+      from: SensingNozzle_PT105A
+      to: PSGF_PT105A
+    reverse:
+      from: PSGF_PT105A
+      to: SensingNozzle_PT105A
+  - key: logical_start
+    forward:
+      from: PSGF_PT105A
+      to: MLF_PT105A
+    reverse:
+      from: MLF_PT105A
+      to: PSGF_PT105A
+  - key: logical_end
+    forward:
+      from: PIF_PT105A
+      to: MLF_PT105A
+    reverse:
+      from: MLF_PT105A
+      to: PIF_PT105A
+  - key: association
+    forward:
+      from: PIF_PT105A
+      to: Pipe_H2O_IN_V105
+  non_xml_relations: []
+  connection:
+    from: SensingNozzle_PT105A
+    to: PIF_PT105A
+  associated_object: Pipe_H2O_IN_V105
+- tag: PT101C
+  measurement_type: Pressure
+  confirmed_path: V101 → PT101C → H2_OUT
+  physical_meaning: Pressure measurement on the H2 outlet pipe after multiport valve V101 and before the external H2 outlet.
+  status: confirmed
+  physical_location:
+    id: SensingNozzle_PT101C
+    kind: SensingNozzle
+    mode: create_child
+    parent: Pipe_V101_H2_OUT
+  instrumentation_hierarchy:
+    pif: PIF_PT101C
+    mlf: MLF_PT101C
+    psgf: PSGF_PT101C
+  relations:
+  - key: location
+    forward:
+      from: SensingNozzle_PT101C
+      to: PSGF_PT101C
+    reverse:
+      from: PSGF_PT101C
+      to: SensingNozzle_PT101C
+  - key: logical_start
+    forward:
+      from: PSGF_PT101C
+      to: MLF_PT101C
+    reverse:
+      from: MLF_PT101C
+      to: PSGF_PT101C
+  - key: logical_end
+    forward:
+      from: PIF_PT101C
+      to: MLF_PT101C
+    reverse:
+      from: MLF_PT101C
+      to: PIF_PT101C
+  - key: association
+    forward:
+      from: PIF_PT101C
+      to: Pipe_V101_H2_OUT
+  non_xml_relations: []
+  connection:
+    from: SensingNozzle_PT101C
+    to: PIF_PT101C
+  associated_object: Pipe_V101_H2_OUT
+- tag: FM106
+  measurement_type: Flow
+  confirmed_path: W001 → FM106 → A001_BOTTOM
+  physical_meaning: Flow measurement on the pipe between W001 and the bottom port of A001.
+  status: confirmed
+  physical_location:
+    id: SensingLocation_FM106
+    kind: SensingLocation
+    mode: create_child
+    parent: Pipe_W001_A001_BOTTOM
+  instrumentation_hierarchy:
+    pif: PIF_FM106
+    mlf: MLF_FM106
+    psgf: PSGF_FM106
+  relations:
+  - key: location
+    forward:
+      from: SensingLocation_FM106
+      to: PSGF_FM106
+    reverse:
+      from: PSGF_FM106
+      to: SensingLocation_FM106
+  - key: logical_start
+    forward:
+      from: PSGF_FM106
+      to: MLF_FM106
+    reverse:
+      from: MLF_FM106
+      to: PSGF_FM106
+  - key: logical_end
+    forward:
+      from: PIF_FM106
+      to: MLF_FM106
+    reverse:
+      from: MLF_FM106
+      to: PIF_FM106
+  - key: association
+    forward:
+      from: PIF_FM106
+      to: Pipe_W001_A001_BOTTOM
+  non_xml_relations: []
+  connection:
+    from: SensingLocation_FM106
+    to: PIF_FM106
+  associated_object: Pipe_W001_A001_BOTTOM
+- tag: PT101A
+  measurement_type: Pressure
+  confirmed_path: A001_TOP_RIGHT → PT101A → W002
+  physical_meaning: Pressure measurement on the pipe between the top-right port of A001 and W002.
+  status: confirmed
+  physical_location:
+    id: SensingLocation_PT101A
+    kind: SensingLocation
+    mode: create_child
+    parent: Pipe_A001_TOP_RIGHT_W002
+  instrumentation_hierarchy:
+    pif: PIF_PT101A
+    mlf: MLF_PT101A
+    psgf: PSGF_PT101A
+  relations:
+  - key: location
+    forward:
+      from: SensingLocation_PT101A
+      to: PSGF_PT101A
+    reverse:
+      from: PSGF_PT101A
+      to: SensingLocation_PT101A
+  - key: logical_start
+    forward:
+      from: PSGF_PT101A
+      to: MLF_PT101A
+    reverse:
+      from: MLF_PT101A
+      to: PSGF_PT101A
+  - key: logical_end
+    forward:
+      from: PIF_PT101A
+      to: MLF_PT101A
+    reverse:
+      from: MLF_PT101A
+      to: PIF_PT101A
+  - key: association
+    forward:
+      from: PIF_PT101A
+      to: Pipe_A001_TOP_RIGHT_W002
+  non_xml_relations: []
+  connection:
+    from: SensingLocation_PT101A
+    to: PIF_PT101A
+  associated_object: Pipe_A001_TOP_RIGHT_W002
+- tag: LSHH102A
+  measurement_type: Level
+  confirmed_path: associated with B001
+  physical_meaning: High-high level switch / high-high level monitoring function on tank B001.
+  status: confirmed
+  physical_location:
+    id: SensingNozzle_LSHH102A
+    kind: SensingNozzle
+    mode: create_child
+    parent: B001
+  instrumentation_hierarchy:
+    pif: PIF_LSHH102A
+    mlf: MLF_LSHH102A
+    psgf: PSGF_LSHH102A
+  relations:
+  - key: location
+    forward:
+      from: SensingNozzle_LSHH102A
+      to: PSGF_LSHH102A
+    reverse:
+      from: PSGF_LSHH102A
+      to: SensingNozzle_LSHH102A
+  - key: logical_start
+    forward:
+      from: PSGF_LSHH102A
+      to: MLF_LSHH102A
+    reverse:
+      from: MLF_LSHH102A
+      to: PSGF_LSHH102A
+  - key: logical_end
+    forward:
+      from: PIF_LSHH102A
+      to: MLF_LSHH102A
+    reverse:
+      from: MLF_LSHH102A
+      to: PIF_LSHH102A
+  - key: association
+    forward:
+      from: PIF_LSHH102A
+      to: B001
+  non_xml_relations: []
+  connection:
+    from: SensingNozzle_LSHH102A
+    to: PIF_LSHH102A
+  associated_object: B001
+- tag: LSL102D
+  measurement_type: Level
+  confirmed_path: associated with B001
+  physical_meaning: Low-level switch / low-level monitoring function on tank B001.
+  status: confirmed
+  physical_location:
+    id: SensingNozzle_LSL102D
+    kind: SensingNozzle
+    mode: create_child
+    parent: B001
+  instrumentation_hierarchy:
+    pif: PIF_LSL102D
+    mlf: MLF_LSL102D
+    psgf: PSGF_LSL102D
+  relations:
+  - key: location
+    forward:
+      from: SensingNozzle_LSL102D
+      to: PSGF_LSL102D
+    reverse:
+      from: PSGF_LSL102D
+      to: SensingNozzle_LSL102D
+  - key: logical_start
+    forward:
+      from: PSGF_LSL102D
+      to: MLF_LSL102D
+    reverse:
+      from: MLF_LSL102D
+      to: PSGF_LSL102D
+  - key: logical_end
+    forward:
+      from: PIF_LSL102D
+      to: MLF_LSL102D
+    reverse:
+      from: MLF_LSL102D
+      to: PIF_LSL102D
+  - key: association
+    forward:
+      from: PIF_LSL102D
+      to: B001
+  non_xml_relations: []
+  connection:
+    from: SensingNozzle_LSL102D
+    to: PIF_LSL102D
+  associated_object: B001
+- tag: LSM102C
+  measurement_type: Level
+  confirmed_path: associated with B001
+  physical_meaning: Medium-level switch / middle-level monitoring function on tank B001.
+  status: confirmed
+  physical_location:
+    id: SensingNozzle_LSM102C
+    kind: SensingNozzle
+    mode: create_child
+    parent: B001
+  instrumentation_hierarchy:
+    pif: PIF_LSM102C
+    mlf: MLF_LSM102C
+    psgf: PSGF_LSM102C
+  relations:
+  - key: location
+    forward:
+      from: SensingNozzle_LSM102C
+      to: PSGF_LSM102C
+    reverse:
+      from: PSGF_LSM102C
+      to: SensingNozzle_LSM102C
+  - key: logical_start
+    forward:
+      from: PSGF_LSM102C
+      to: MLF_LSM102C
+    reverse:
+      from: MLF_LSM102C
+      to: PSGF_LSM102C
+  - key: logical_end
+    forward:
+      from: PIF_LSM102C
+      to: MLF_LSM102C
+    reverse:
+      from: MLF_LSM102C
+      to: PIF_LSM102C
+  - key: association
+    forward:
+      from: PIF_LSM102C
+      to: B001
+  non_xml_relations: []
+  connection:
+    from: SensingNozzle_LSM102C
+    to: PIF_LSM102C
+  associated_object: B001
+- tag: TE102
+  measurement_type: Temperature
+  confirmed_path: associated with B001
+  physical_meaning: Temperature sensing element / temperature monitoring point on tank B001.
+  status: confirmed
+  physical_location:
+    id: SensingNozzle_TE102
+    kind: SensingNozzle
+    mode: create_child
+    parent: B001
+  instrumentation_hierarchy:
+    pif: PIF_TE102
+    mlf: MLF_TE102
+    psgf: PSGF_TE102
+  relations:
+  - key: location
+    forward:
+      from: SensingNozzle_TE102
+      to: PSGF_TE102
+    reverse:
+      from: PSGF_TE102
+      to: SensingNozzle_TE102
+  - key: logical_start
+    forward:
+      from: PSGF_TE102
+      to: MLF_TE102
+    reverse:
+      from: MLF_TE102
+      to: PSGF_TE102
+  - key: logical_end
+    forward:
+      from: PIF_TE102
+      to: MLF_TE102
+    reverse:
+      from: MLF_TE102
+      to: PIF_TE102
+  - key: association
+    forward:
+      from: PIF_TE102
+      to: B001
+  non_xml_relations: []
+  connection:
+    from: SensingNozzle_TE102
+    to: PIF_TE102
+  associated_object: B001
+- tag: TT102A
+  measurement_type: Temperature
+  confirmed_path: associated with B001; functionally related to TE102
+  physical_meaning: Temperature transmitter / temperature measurement function associated with tank B001. No separate physical
+    nozzle is visible; likely uses the TE102 sensing nozzle.
+  status: draft-confirmed; no separate TT102A nozzle visible
+  physical_location:
+    id: SensingNozzle_TE102
+    kind: SensingNozzle
+    mode: reuse_existing
+    note: TT102A reuses the TE102 sensing nozzle. Do not create SensingNozzle_TT102A.
+  instrumentation_hierarchy:
+    pif: PIF_TT102A
+    mlf: MLF_TT102A
+    psgf: PSGF_TT102A
+  relations:
+  - key: location
+    forward:
+      from: SensingNozzle_TE102
+      to: PSGF_TT102A
+    reverse:
+      from: PSGF_TT102A
+      to: SensingNozzle_TE102
+  - key: logical_start
+    forward:
+      from: PSGF_TT102A
+      to: MLF_TT102A
+    reverse:
+      from: MLF_TT102A
+      to: PSGF_TT102A
+  - key: logical_end
+    forward:
+      from: PIF_TT102A
+      to: MLF_TT102A
+    reverse:
+      from: MLF_TT102A
+      to: PIF_TT102A
+  - key: association
+    forward:
+      from: PIF_TT102A
+      to: B001
+  non_xml_relations:
+  - key: functional_relation
+    from: PIF_TT102A
+    to: PIF_TE102
+    note: Concept-level relation only. Do not generate XML Association unless confirmed.
+  connection:
+    from: SensingNozzle_TE102
+    to: PIF_TT102A
+  associated_object: B001
+- tag: PSH102
+  measurement_type: Pressure
+  confirmed_path: associated with B001
+  physical_meaning: High-pressure switch / pressure monitoring function on tank B001.
+  status: confirmed
+  physical_location:
+    id: SensingNozzle_PSH102
+    kind: SensingNozzle
+    mode: create_child
+    parent: B001
+  instrumentation_hierarchy:
+    pif: PIF_PSH102
+    mlf: MLF_PSH102
+    psgf: PSGF_PSH102
+  relations:
+  - key: location
+    forward:
+      from: SensingNozzle_PSH102
+      to: PSGF_PSH102
+    reverse:
+      from: PSGF_PSH102
+      to: SensingNozzle_PSH102
+  - key: logical_start
+    forward:
+      from: PSGF_PSH102
+      to: MLF_PSH102
+    reverse:
+      from: MLF_PSH102
+      to: PSGF_PSH102
+  - key: logical_end
+    forward:
+      from: PIF_PSH102
+      to: MLF_PSH102
+    reverse:
+      from: MLF_PSH102
+      to: PIF_PSH102
+  - key: association
+    forward:
+      from: PIF_PSH102
+      to: B001
+  non_xml_relations: []
+  connection:
+    from: SensingNozzle_PSH102
+    to: PIF_PSH102
+  associated_object: B001
+- tag: TE109
+  measurement_type: Temperature
+  confirmed_path: associated with K001
+  physical_meaning: Temperature sensing element / temperature monitoring point associated with vessel K001. No dedicated sensing
+    nozzle is visible in the P&ID.
+  status: confirmed; no dedicated TE109 sensing nozzle visible
+  physical_location:
+    id: K001
+    kind: Equipment
+    mode: use_existing_object
+    note: Use K001 itself as the physical location. Do not create SensingNozzle_TE109.
+  instrumentation_hierarchy:
+    pif: PIF_TE109
+    mlf: MLF_TE109
+    psgf: PSGF_TE109
+  relations:
+  - key: location
+    forward:
+      from: K001
+      to: PSGF_TE109
+    reverse:
+      from: PSGF_TE109
+      to: K001
+  - key: logical_start
+    forward:
+      from: PSGF_TE109
+      to: MLF_TE109
+    reverse:
+      from: MLF_TE109
+      to: PSGF_TE109
+  - key: logical_end
+    forward:
+      from: PIF_TE109
+      to: MLF_TE109
+    reverse:
+      from: MLF_TE109
+      to: PIF_TE109
+  - key: association
+    forward:
+      from: PIF_TE109
+      to: K001
+  non_xml_relations: []
+  connection:
+    from: K001
+    to: PIF_TE109
+  associated_object: K001
+- tag: TT109
+  measurement_type: Temperature
+  confirmed_path: associated with K001; likely functionally related to TE109
+  physical_meaning: Temperature transmitter / temperature measurement function associated with vessel K001. No dedicated sensing
+    nozzle is visible in the P&ID.
+  status: confirmed; no dedicated TT109 sensing nozzle visible
+  physical_location:
+    id: K001
+    kind: Equipment
+    mode: use_existing_object
+    note: Use K001 itself as the physical location. Do not create SensingNozzle_TT109.
+  instrumentation_hierarchy:
+    pif: PIF_TT109
+    mlf: MLF_TT109
+    psgf: PSGF_TT109
+  relations:
+  - key: location
+    forward:
+      from: K001
+      to: PSGF_TT109
+    reverse:
+      from: PSGF_TT109
+      to: K001
+  - key: logical_start
+    forward:
+      from: PSGF_TT109
+      to: MLF_TT109
+    reverse:
+      from: MLF_TT109
+      to: PSGF_TT109
+  - key: logical_end
+    forward:
+      from: PIF_TT109
+      to: MLF_TT109
+    reverse:
+      from: MLF_TT109
+      to: PIF_TT109
+  - key: association
+    forward:
+      from: PIF_TT109
+      to: K001
+  non_xml_relations:
+  - key: functional_relation
+    from: PIF_TT109
+    to: PIF_TE109
+    note: Concept-level relation only. Do not generate XML Association unless confirmed.
+  connection:
+    from: K001
+    to: PIF_TT109
+  associated_object: K001

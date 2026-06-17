@@ -1,0 +1,2172 @@
+model:
+  name: AEM_physical_components_v1
+  version: '1.0'
+  status: draft_validated_with_warnings
+  created: '2026-06-17T12:50:23'
+  purpose: pyDEXPI-first physical component and piping topology model before XML generation.
+schema_enums:
+  physical_location_mode:
+  - create_child
+  - reuse_existing
+  - use_existing_object
+  class_status:
+  - confirmed_from_v5_xml
+  - confirmed_from_pid_symbol
+  - confirmed_from_user
+  - confirmed_base_class
+  - provisional
+  - unresolved
+  flow_direction_status:
+  - confirmed_toward_target
+  - confirmed_into_component
+  - confirmed_out_of_component
+  - confirmed_into_model
+  - confirmed_out_of_model
+  - topology_confirmed_direction_unverified
+  - unknown
+physical_components:
+- id: B001
+  pydexpi_class: Tank
+  semantic_role: water_tank_or_process_liquid_buffer
+  status: confirmed_topology
+  classification:
+    selected_class: Tank
+    class_status: provisional
+    reason: B001 is modeled as Tank. Change class_status to confirmed_from_v5_xml if the v5 XML confirms Tank.
+  fields:
+    equipmentDescription:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    nominalCapacityVolume:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    cylinderLength:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  chambers: []
+  chamber_policy:
+    create_chamber_now: false
+    reason: No chamber-specific values are confirmed.
+  nozzles:
+  - id: Nozzle_B001_H2O_IN
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_J_H2O_AFTER_V105_B001
+    connection_role: water_inlet
+    status: confirmed_topology
+  - id: Nozzle_B001_to_K001
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_B001_K001
+    connection_role: vessel_connection
+    status: confirmed_topology
+  - id: Nozzle_B001_to_A001_TOP_LEFT
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_B001_A001_TOP_LEFT
+    connection_role: process_line_to_stack_top_left
+    status: confirmed_topology
+  - id: Nozzle_B001_to_P107
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_B001_P107
+    connection_role: pump_feed
+    status: confirmed_topology
+  - id: SensingNozzle_LSHH102A
+    pydexpi_class: Nozzle
+    nozzle_role: instrument_nozzle
+    connected_to: B001
+    connection_role: level_high_high_switch_location
+    status: confirmed_topology
+    used_by: LSHH102A
+    measurement_type: Level
+  - id: SensingNozzle_LSL102D
+    pydexpi_class: Nozzle
+    nozzle_role: instrument_nozzle
+    connected_to: B001
+    connection_role: level_low_switch_location
+    status: confirmed_topology
+    used_by: LSL102D
+    measurement_type: Level
+  - id: SensingNozzle_LSM102C
+    pydexpi_class: Nozzle
+    nozzle_role: instrument_nozzle
+    connected_to: B001
+    connection_role: level_medium_switch_location
+    status: confirmed_topology
+    used_by: LSM102C
+    measurement_type: Level
+  - id: SensingNozzle_TE102
+    pydexpi_class: Nozzle
+    nozzle_role: instrument_nozzle
+    connected_to: B001
+    connection_role: temperature_element_location
+    status: confirmed_topology
+    used_by:
+    - TE102
+    - TT102A
+    measurement_type: Temperature
+  - id: SensingNozzle_PSH102
+    pydexpi_class: Nozzle
+    nozzle_role: instrument_nozzle
+    connected_to: B001
+    connection_role: pressure_high_switch_location
+    status: confirmed_topology
+    used_by: PSH102
+    measurement_type: Pressure
+  confirmed_connections:
+  - from: J_H2O_AFTER_V105
+    to: B001
+    via_nozzle: Nozzle_B001_H2O_IN
+    connection_role: water_inlet
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_J_H2O_AFTER_V105_B001
+  - from: B001
+    to: K001
+    via_nozzle: Nozzle_B001_to_K001
+    connection_role: vessel_connection
+    topology_status: confirmed
+    flow_direction_status: topology_confirmed_direction_unverified
+    linked_pipe: Pipe_B001_K001
+  - from: B001
+    to: A001
+    via_nozzle: Nozzle_B001_to_A001_TOP_LEFT
+    connection_role: process_line_with_TE106
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_B001_A001_TOP_LEFT
+  - from: B001
+    to: P107
+    via_nozzle: Nozzle_B001_to_P107
+    connection_role: pump_feed
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_B001_P107
+  linked_instrumentation_model:
+  - tag: LSHH102A
+    physical_location_id: SensingNozzle_LSHH102A
+    physical_location_mode: create_child
+    associated_object: B001
+    pif: PIF_LSHH102A
+    mlf: MLF_LSHH102A
+    psgf: PSGF_LSHH102A
+    physical_location_parent: B001
+  - tag: LSL102D
+    physical_location_id: SensingNozzle_LSL102D
+    physical_location_mode: create_child
+    associated_object: B001
+    pif: PIF_LSL102D
+    mlf: MLF_LSL102D
+    psgf: PSGF_LSL102D
+    physical_location_parent: B001
+  - tag: LSM102C
+    physical_location_id: SensingNozzle_LSM102C
+    physical_location_mode: create_child
+    associated_object: B001
+    pif: PIF_LSM102C
+    mlf: MLF_LSM102C
+    psgf: PSGF_LSM102C
+    physical_location_parent: B001
+  - tag: TE102
+    physical_location_id: SensingNozzle_TE102
+    physical_location_mode: create_child
+    associated_object: B001
+    pif: PIF_TE102
+    mlf: MLF_TE102
+    psgf: PSGF_TE102
+    physical_location_parent: B001
+  - tag: TT102A
+    physical_location_id: SensingNozzle_TE102
+    physical_location_mode: reuse_existing
+    associated_object: B001
+    pif: PIF_TT102A
+    mlf: MLF_TT102A
+    psgf: PSGF_TT102A
+  - tag: PSH102
+    physical_location_id: SensingNozzle_PSH102
+    physical_location_mode: create_child
+    associated_object: B001
+    pif: PIF_PSH102
+    mlf: MLF_PSH102
+    psgf: PSGF_PSH102
+    physical_location_parent: B001
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: Tank
+    attach_nozzles_to_field: nozzles
+    create_chamber_now: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Confirm Tank class from v5 XML if available.
+  - Engineering values are unknown.
+- id: K001
+  pydexpi_class: Vessel
+  semantic_role: vessel_like_component_connected_to_b001_and_o2_vent
+  status: provisional_class_confirmed_topology
+  classification:
+    selected_class: Vessel
+    class_status: provisional
+    reason: K001 is vessel-like, but final semantic subtype is unresolved.
+  fields:
+    equipmentDescription:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    nominalCapacityVolume:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  chambers: []
+  chamber_policy:
+    create_chamber_now: false
+    reason: No chamber-specific values are confirmed.
+  nozzles:
+  - id: Nozzle_K001_Bottom_to_B001
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_B001_K001
+    connection_role: bottom_connection_to_B001
+    status: confirmed_topology
+  - id: Nozzle_K001_Top_to_O2_VENT
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_K001_O2_VENT
+    connection_role: top_oxygen_vent
+    status: confirmed_topology
+  confirmed_connections:
+  - from: B001
+    to: K001
+    via_nozzle: Nozzle_K001_Bottom_to_B001
+    connection_role: vessel_connection
+    topology_status: confirmed
+    flow_direction_status: topology_confirmed_direction_unverified
+    linked_pipe: Pipe_B001_K001
+  - from: K001
+    to: O2_VENT
+    via_nozzle: Nozzle_K001_Top_to_O2_VENT
+    connection_role: oxygen_vent
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_K001_O2_VENT
+  linked_instrumentation_model:
+  - tag: TE109
+    physical_location_id: K001
+    physical_location_mode: use_existing_object
+    associated_object: K001
+    pif: PIF_TE109
+    mlf: MLF_TE109
+    psgf: PSGF_TE109
+  - tag: TT109
+    physical_location_id: K001
+    physical_location_mode: use_existing_object
+    associated_object: K001
+    pif: PIF_TT109
+    mlf: MLF_TT109
+    psgf: PSGF_TT109
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: Vessel
+    attach_nozzles_to_field: nozzles
+    create_chamber_now: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Confirm final K001 semantic class.
+- id: P107
+  pydexpi_class: Pump
+  semantic_role: process_liquid_pump
+  status: confirmed_topology
+  classification:
+    selected_class: Pump
+    class_status: confirmed_from_pid_symbol
+    reason: P107 is modeled as Pump from topology/PID symbol.
+  fields:
+    equipmentDescription:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    designPressureHead:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    designVolumeFlowRate:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    differentialPressure:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  chambers: []
+  chamber_policy:
+    create_chamber_now: false
+    reason: No chamber-specific values are confirmed.
+  nozzles:
+  - id: Nozzle_P107_Inlet_from_B001
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_B001_P107
+    connection_role: pump_inlet
+    status: confirmed_topology
+  - id: Nozzle_P107_Outlet_to_F001
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_P107_F001
+    connection_role: pump_outlet
+    status: confirmed_topology
+  confirmed_connections:
+  - from: B001
+    to: P107
+    via_nozzle: Nozzle_P107_Inlet_from_B001
+    connection_role: pump_feed
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_B001_P107
+  - from: P107
+    to: F001
+    via_nozzle: Nozzle_P107_Outlet_to_F001
+    connection_role: pump_discharge_to_filter
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_P107_F001
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: Pump
+    attach_nozzles_to_field: nozzles
+    create_chamber_now: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Engineering values are unknown.
+  - Exact geometry and coordinates are not defined.
+- id: F001
+  pydexpi_class: Filter
+  semantic_role: process_filter
+  status: confirmed_topology
+  classification:
+    selected_class: Filter
+    class_status: confirmed_from_pid_symbol
+    reason: F001 is modeled as Filter from topology/PID symbol.
+  fields:
+    equipmentDescription:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  chambers: []
+  chamber_policy:
+    create_chamber_now: false
+    reason: No chamber-specific values are confirmed.
+  nozzles:
+  - id: Nozzle_F001_Inlet_from_P107
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_P107_F001
+    connection_role: filter_inlet
+    status: confirmed_topology
+  - id: Nozzle_F001_Outlet_to_W001
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_F001_W001
+    connection_role: filter_outlet
+    status: confirmed_topology
+  confirmed_connections:
+  - from: P107
+    to: F001
+    via_nozzle: Nozzle_F001_Inlet_from_P107
+    connection_role: pump_discharge_to_filter
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_P107_F001
+  - from: F001
+    to: W001
+    via_nozzle: Nozzle_F001_Outlet_to_W001
+    connection_role: filter_to_heat_exchanger
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_F001_W001
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: Filter
+    attach_nozzles_to_field: nozzles
+    create_chamber_now: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Engineering values are unknown.
+  - Exact geometry and coordinates are not defined.
+- id: W001
+  pydexpi_class: HeatExchanger
+  semantic_role: process_heat_exchanger_between_filter_and_stack_bottom
+  status: confirmed_topology
+  classification:
+    selected_class: HeatExchanger
+    class_status: confirmed_from_pid_symbol
+    reason: W001 is modeled as HeatExchanger from topology/PID symbol.
+  fields:
+    equipmentDescription:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    designHeatFlowRate: &id001
+      value: null
+      status: unknown
+      emit_to_xml: false
+    designHeatTransferArea: &id002
+      value: null
+      status: unknown
+      emit_to_xml: false
+    designHeatTransferCoefficient: &id003
+      value: null
+      status: unknown
+      emit_to_xml: false
+  chambers: []
+  chamber_policy:
+    create_chamber_now: false
+    reason: No chamber-specific values are confirmed.
+  nozzles:
+  - id: Nozzle_W001_Inlet_from_F001
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_F001_W001
+    connection_role: heat_exchanger_inlet
+    status: confirmed_topology
+  - id: Nozzle_W001_Outlet_to_A001_BOTTOM
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_W001_A001_BOTTOM
+    connection_role: heat_exchanger_outlet_to_stack_bottom
+    status: confirmed_topology
+  confirmed_connections:
+  - from: F001
+    to: W001
+    via_nozzle: Nozzle_W001_Inlet_from_F001
+    connection_role: filter_to_heat_exchanger
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_F001_W001
+  - from: W001
+    to: A001
+    via_nozzle: Nozzle_W001_Outlet_to_A001_BOTTOM
+    connection_role: bottom_process_connection_with_FM106
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_W001_A001_BOTTOM
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: HeatExchanger
+    attach_nozzles_to_field: nozzles
+    create_chamber_now: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Engineering values are unknown.
+  - Exact geometry and coordinates are not defined.
+- id: W002
+  pydexpi_class: HeatExchanger
+  semantic_role: process_heat_exchanger_between_stack_top_right_and_separator
+  status: confirmed_topology
+  classification:
+    selected_class: HeatExchanger
+    class_status: confirmed_from_pid_symbol
+    reason: W002 is modeled as HeatExchanger from topology/PID symbol.
+  fields:
+    equipmentDescription:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    designHeatFlowRate: *id001
+    designHeatTransferArea: *id002
+    designHeatTransferCoefficient: *id003
+  chambers: []
+  chamber_policy:
+    create_chamber_now: false
+    reason: No chamber-specific values are confirmed.
+  nozzles:
+  - id: Nozzle_W002_Inlet_from_A001_TOP_RIGHT
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_A001_TOP_RIGHT_W002
+    connection_role: heat_exchanger_inlet_from_stack
+    status: confirmed_topology
+  - id: Nozzle_W002_Outlet_to_F002
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_W002_F002
+    connection_role: heat_exchanger_outlet_to_separator
+    status: confirmed_topology
+  confirmed_connections:
+  - from: A001
+    to: W002
+    via_nozzle: Nozzle_W002_Inlet_from_A001_TOP_RIGHT
+    connection_role: top_right_process_connection_with_PT101A
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_A001_TOP_RIGHT_W002
+  - from: W002
+    to: F002
+    via_nozzle: Nozzle_W002_Outlet_to_F002
+    connection_role: heat_exchanger_to_separator
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_W002_F002
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: HeatExchanger
+    attach_nozzles_to_field: nozzles
+    create_chamber_now: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Engineering values are unknown.
+  - Exact geometry and coordinates are not defined.
+- id: A001
+  pydexpi_class: CustomEquipment
+  semantic_role: electrolyser_stack
+  status: confirmed_topology
+  classification:
+    selected_class: CustomEquipment
+    class_status: provisional
+    reason: A001 is modeled as CustomEquipment from topology/PID symbol.
+  fields:
+    equipmentDescription:
+      value: Electrolyser stack
+      status: generated_description
+      emit_to_xml: true
+  chambers: []
+  chamber_policy:
+    create_chamber_now: false
+    reason: No chamber-specific values are confirmed.
+  nozzles:
+  - id: Nozzle_A001_TOP_LEFT_from_B001
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_B001_A001_TOP_LEFT
+    connection_role: top_left_process_connection_from_B001
+    status: confirmed_topology
+  - id: Nozzle_A001_TOP_RIGHT_to_W002
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_A001_TOP_RIGHT_W002
+    connection_role: top_right_process_connection_to_W002
+    status: confirmed_topology
+  - id: Nozzle_A001_BOTTOM_from_W001
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_W001_A001_BOTTOM
+    connection_role: bottom_process_connection_from_W001
+    status: confirmed_topology
+  confirmed_connections:
+  - from: B001
+    to: A001
+    via_nozzle: Nozzle_A001_TOP_LEFT_from_B001
+    connection_role: top_left_process_connection_with_TE106
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_B001_A001_TOP_LEFT
+  - from: A001
+    to: W002
+    via_nozzle: Nozzle_A001_TOP_RIGHT_to_W002
+    connection_role: top_right_process_connection_with_PT101A
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_A001_TOP_RIGHT_W002
+  - from: W001
+    to: A001
+    via_nozzle: Nozzle_A001_BOTTOM_from_W001
+    connection_role: bottom_process_connection_with_FM106
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_W001_A001_BOTTOM
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: CustomEquipment
+    attach_nozzles_to_field: nozzles
+    create_chamber_now: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Engineering values are unknown.
+  - Exact geometry and coordinates are not defined.
+- id: F002
+  pydexpi_class: Separator
+  semantic_role: hydrogen_water_separator_or_process_separator
+  status: confirmed_topology
+  classification:
+    selected_class: Separator
+    class_status: confirmed_from_pid_symbol
+    reason: F002 is modeled as Separator from topology/PID symbol.
+  fields:
+    equipmentDescription:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    designVolumeFlowRate:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    efficiency:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    upperLimitAllowableDesignPressureDrop:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  chambers: []
+  chamber_policy:
+    create_chamber_now: false
+    reason: No chamber-specific values are confirmed.
+  nozzles:
+  - id: Nozzle_F002_Inlet_from_W002
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_W002_F002
+    connection_role: separator_inlet_from_heat_exchanger
+    status: confirmed_topology
+  - id: Nozzle_F002_Top_to_S001
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_F002_TOP_S001
+    connection_role: upper_separator_outlet_to_s001
+    status: confirmed_topology
+  - id: Nozzle_F002_Right_to_R001
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_F002_RIGHT_R001
+    connection_role: main_h2_outlet_to_r001
+    status: confirmed_topology
+  - id: Nozzle_F002_Bottom_to_V101
+    pydexpi_class: Nozzle
+    nozzle_role: process_nozzle
+    connected_to: Pipe_F002_BOTTOM_V101
+    connection_role: h2_h2o_flush_line_to_v101
+    status: confirmed_topology
+  confirmed_connections:
+  - from: W002
+    to: F002
+    via_nozzle: Nozzle_F002_Inlet_from_W002
+    connection_role: heat_exchanger_to_separator
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_W002_F002
+  - from: F002
+    to: S001
+    via_nozzle: Nozzle_F002_Top_to_S001
+    connection_role: upper_separator_branch
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_F002_TOP_S001
+  - from: F002
+    to: R001
+    via_nozzle: Nozzle_F002_Right_to_R001
+    connection_role: main_h2_outlet_branch
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_F002_RIGHT_R001
+  - from: F002
+    to: V101
+    via_nozzle: Nozzle_F002_Bottom_to_V101
+    connection_role: h2_h2o_flush_line
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_F002_BOTTOM_V101
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: Separator
+    attach_nozzles_to_field: nozzles
+    create_chamber_now: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Engineering values are unknown.
+  - Exact geometry and coordinates are not defined.
+- id: S001
+  pydexpi_class: Strainer
+  semantic_role: upper_separator_branch_strainer
+  status: provisional_class_confirmed_topology
+  classification:
+    selected_class: Strainer
+    class_status: provisional
+    reason: S001 is modeled as Strainer.
+  fields:
+    pipingComponentName:
+      value: Strainer
+      status: generated_label
+      emit_to_xml: true
+    pipingComponentNumber:
+      value: S001
+      status: from_pid_tag
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pressureTestCircuitNumber:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    heatTracingType:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    heatTracingTypeRepresentation:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    insulationThickness:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    insulationType:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    lowerLimitHeatTracingTemperature:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    onHold:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  nodes:
+  - id: Node_S001_Inlet_from_F002_TOP
+    node_role: inlet
+    connected_to: Pipe_F002_TOP_S001
+    connection_role: strainer_inlet_from_separator_top
+    status: confirmed_topology
+  - id: Node_S001_Outlet_to_R002
+    node_role: outlet
+    connected_to: Pipe_S001_R002
+    connection_role: strainer_outlet_to_check_valve
+    status: confirmed_topology
+  confirmed_connections:
+  - from: F002
+    to: S001
+    via_node: Node_S001_Inlet_from_F002_TOP
+    connection_role: upper_separator_branch_to_strainer
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_F002_TOP_S001
+  - from: S001
+    to: R002
+    via_node: Node_S001_Outlet_to_R002
+    connection_role: strainer_to_check_valve
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_S001_R002
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: Strainer
+    attach_nodes_to_field: nodes
+    create_nozzles: false
+    create_chambers: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Engineering/piping class values are unknown.
+  - Exact geometry and coordinates are not defined.
+- id: R001
+  pydexpi_class: CheckValve
+  semantic_role: main_h2_outlet_check_valve
+  status: confirmed_topology
+  classification:
+    selected_class: CheckValve
+    class_status: confirmed_from_pid_symbol
+    reason: R001 is modeled as CheckValve.
+  fields:
+    pipingComponentName:
+      value: CheckValve
+      status: generated_label
+      emit_to_xml: true
+    pipingComponentNumber:
+      value: R001
+      status: from_pid_tag
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pressureTestCircuitNumber:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    heatTracingType:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    heatTracingTypeRepresentation:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    insulationThickness:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    insulationType:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    lowerLimitHeatTracingTemperature:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    onHold:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  nodes:
+  - id: Node_R001_Inlet_from_F002_RIGHT
+    node_role: inlet
+    connected_to: Pipe_F002_RIGHT_R001
+    connection_role: check_valve_inlet_from_separator_right_outlet
+    status: confirmed_topology
+  - id: Node_R001_Outlet_to_V101
+    node_role: outlet
+    connected_to: Pipe_R001_V101
+    connection_role: check_valve_outlet_to_v101
+    status: confirmed_topology
+  confirmed_connections:
+  - from: F002
+    to: R001
+    via_node: Node_R001_Inlet_from_F002_RIGHT
+    connection_role: main_h2_outlet_branch
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_F002_RIGHT_R001
+  - from: R001
+    to: V101
+    via_node: Node_R001_Outlet_to_V101
+    connection_role: check_valve_to_h2_outlet_routing_segment
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_R001_V101
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: CheckValve
+    attach_nodes_to_field: nodes
+    create_nozzles: false
+    create_chambers: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Engineering/piping class values are unknown.
+  - Exact geometry and coordinates are not defined.
+- id: R002
+  pydexpi_class: CheckValve
+  semantic_role: upper_separator_branch_check_valve
+  status: confirmed_topology
+  classification:
+    selected_class: CheckValve
+    class_status: confirmed_from_pid_symbol
+    reason: R002 is modeled as CheckValve.
+  fields:
+    pipingComponentName:
+      value: CheckValve
+      status: generated_label
+      emit_to_xml: true
+    pipingComponentNumber:
+      value: R002
+      status: from_pid_tag
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pressureTestCircuitNumber:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    heatTracingType:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    heatTracingTypeRepresentation:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    insulationThickness:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    insulationType:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    lowerLimitHeatTracingTemperature:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    onHold:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  nodes:
+  - id: Node_R002_Inlet_from_S001
+    node_role: inlet
+    connected_to: Pipe_S001_R002
+    connection_role: check_valve_inlet_from_strainer
+    status: confirmed_topology
+  - id: Node_R002_Outlet_to_J_H2_VENT_BRANCH
+    node_role: outlet
+    connected_to: Pipe_R002_J_H2_VENT_BRANCH
+    connection_role: check_valve_outlet_to_h2_vent_branch_junction
+    status: confirmed_topology
+  confirmed_connections:
+  - from: S001
+    to: R002
+    via_node: Node_R002_Inlet_from_S001
+    connection_role: strainer_to_check_valve
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_S001_R002
+  - from: R002
+    to: J_H2_VENT_BRANCH
+    via_node: Node_R002_Outlet_to_J_H2_VENT_BRANCH
+    connection_role: check_valve_to_h2_vent_branch_junction
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_R002_J_H2_VENT_BRANCH
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: CheckValve
+    attach_nodes_to_field: nodes
+    create_nozzles: false
+    create_chambers: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Engineering/piping class values are unknown.
+  - Exact geometry and coordinates are not defined.
+- id: V105
+  pydexpi_class: BallValve
+  semantic_role: h2o_inlet_ball_valve_before_tank_branch
+  status: confirmed_topology
+  classification:
+    selected_class: BallValve
+    class_status: confirmed_from_user
+    reason: V105 is modeled as BallValve.
+  fields:
+    pipingComponentName:
+      value: BallValve
+      status: generated_label
+      emit_to_xml: true
+    pipingComponentNumber:
+      value: V105
+      status: from_pid_tag
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pressureTestCircuitNumber:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    heatTracingType:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    heatTracingTypeRepresentation:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    insulationThickness:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    insulationType:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    lowerLimitHeatTracingTemperature:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    onHold:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    numberOfPorts:
+      value: 2
+      status: assumed_from_standard_two_port_ball_valve
+      emit_to_xml: false
+    operation:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  nodes:
+  - id: Node_V105_Inlet_from_H2O_IN
+    node_role: inlet
+    connected_to: Pipe_H2O_IN_V105
+    connection_role: ball_valve_inlet_after_pt105a
+    status: confirmed_topology
+  - id: Node_V105_Outlet_to_J_H2O_AFTER_V105
+    node_role: outlet
+    connected_to: Pipe_V105_J_H2O_AFTER_V105
+    connection_role: ball_valve_outlet_to_tank_or_drain_branch
+    status: confirmed_topology
+  confirmed_connections:
+  - from: H2O_IN
+    to: V105
+    via_node: Node_V105_Inlet_from_H2O_IN
+    connection_role: inlet_after_pt105a
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_H2O_IN_V105
+  - from: V105
+    to: J_H2O_AFTER_V105
+    via_node: Node_V105_Outlet_to_J_H2O_AFTER_V105
+    connection_role: outlet_to_branch_tank_or_drain
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_V105_J_H2O_AFTER_V105
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: BallValve
+    attach_nodes_to_field: nodes
+    create_nozzles: false
+    create_chambers: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Engineering/piping class values are unknown.
+  - Exact geometry and coordinates are not defined.
+- id: V101
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: h2_outlet_routing_segment
+  status: confirmed_from_v5_xml
+  classification:
+    selected_class: PipingNetworkSegment
+    class_status: confirmed_from_v5_xml
+    reason: Existing v5 XML classifies V101 as PipingNetworkSegment.
+  fields:
+    segmentNumber:
+      value: V101
+      status: from_existing_v5_xml_or_pid_tag
+      emit_to_xml: true
+    fluidCode:
+      value: H2
+      status: inferred_from_h2_outlet_path
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  interface_points:
+  - id: SegmentPort_V101_From_J_H2_VENT_BRANCH
+    connected_to: Pipe_J_H2_VENT_BRANCH_V101
+    status: metadata_only_reuse_existing_v5_object
+  - id: SegmentPort_V101_From_R001
+    connected_to: Pipe_R001_V101
+    status: metadata_only_reuse_existing_v5_object
+  - id: SegmentPort_V101_From_F002_BOTTOM
+    connected_to: Pipe_F002_BOTTOM_V101
+    status: metadata_only_reuse_existing_v5_object
+  - id: SegmentPort_V101_To_H2_OUT
+    connected_to: Pipe_V101_H2_OUT
+    status: metadata_only_reuse_existing_v5_object
+  connected_paths:
+  - from: J_H2_VENT_BRANCH
+    to: V101
+    connection_role: branch_from_upper_separator_path
+    topology_status: confirmed
+  - from: R001
+    to: V101
+    connection_role: branch_from_main_h2_outlet
+    topology_status: confirmed
+  - from: F002
+    to: V101
+    connection_role: h2_h2o_flush_line_from_f002_bottom
+    topology_status: confirmed
+  - from: V101
+    to: H2_OUT
+    connection_role: outlet_via_pt101c
+    topology_status: confirmed
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: false
+    reuse_existing_v5_object: true
+    pydexpi_object_type: PipingNetworkSegment
+    create_valve_object: false
+    create_nozzles: false
+    create_chambers: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Inspect existing v5 XML for V101.items/connections/sourceItem/sourceNode/targetItem/targetNode before final XML merge.
+- id: J_H2O_AFTER_V105
+  pydexpi_class: PipeTee
+  semantic_role: h2o_inlet_branch_to_tank_and_drain
+  status: confirmed_topology
+  classification:
+    selected_class: PipeTee
+    class_status: confirmed_base_class
+    reason: J_H2O_AFTER_V105 is modeled as PipeTee.
+  fields:
+    pipingComponentName:
+      value: PipeTee
+      status: generated_label
+      emit_to_xml: true
+    pipingComponentNumber:
+      value: J_H2O_AFTER_V105
+      status: from_pid_tag
+      emit_to_xml: true
+    fluidCode:
+      value: H2O
+      status: inferred_from_h2o_path
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pressureTestCircuitNumber:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    heatTracingType:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    heatTracingTypeRepresentation:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    insulationThickness:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    insulationType:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    lowerLimitHeatTracingTemperature:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    onHold:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  nodes:
+  - id: Node_J_H2O_AFTER_V105_Inlet_from_V105
+    node_role: inlet
+    connected_to: Pipe_V105_J_H2O_AFTER_V105
+    connection_role: inlet_from_ball_valve
+    status: confirmed_topology
+  - id: Node_J_H2O_AFTER_V105_Outlet_to_B001
+    node_role: outlet
+    connected_to: Pipe_J_H2O_AFTER_V105_B001
+    connection_role: outlet_to_tank
+    status: confirmed_topology
+  - id: Node_J_H2O_AFTER_V105_Outlet_to_H2O_DRAIN
+    node_role: outlet
+    connected_to: Pipe_J_H2O_AFTER_V105_H2O_DRAIN
+    connection_role: outlet_to_drain
+    status: confirmed_topology
+  confirmed_connections:
+  - from: V105
+    to: J_H2O_AFTER_V105
+    via_node: Node_J_H2O_AFTER_V105_Inlet_from_V105
+    connection_role: inlet_from_ball_valve
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_V105_J_H2O_AFTER_V105
+  - from: J_H2O_AFTER_V105
+    to: B001
+    via_node: Node_J_H2O_AFTER_V105_Outlet_to_B001
+    connection_role: branch_to_tank
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_J_H2O_AFTER_V105_B001
+  - from: J_H2O_AFTER_V105
+    to: H2O_DRAIN
+    via_node: Node_J_H2O_AFTER_V105_Outlet_to_H2O_DRAIN
+    connection_role: branch_to_drain
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_J_H2O_AFTER_V105_H2O_DRAIN
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipeTee
+    attach_nodes_to_field: nodes
+    create_nozzles: false
+    create_chambers: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Engineering/piping class values are unknown.
+  - Exact geometry and coordinates are not defined.
+- id: J_H2_VENT_BRANCH
+  pydexpi_class: PipeTee
+  semantic_role: h2_vent_branch_to_vent_and_v101
+  status: confirmed_topology
+  classification:
+    selected_class: PipeTee
+    class_status: confirmed_base_class
+    reason: J_H2_VENT_BRANCH is modeled as PipeTee.
+  fields:
+    pipingComponentName:
+      value: PipeTee
+      status: generated_label
+      emit_to_xml: true
+    pipingComponentNumber:
+      value: J_H2_VENT_BRANCH
+      status: from_pid_tag
+      emit_to_xml: true
+    fluidCode:
+      value: H2
+      status: inferred_from_h2_path
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pressureTestCircuitNumber:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    heatTracingType:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    heatTracingTypeRepresentation:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    insulationThickness:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    insulationType:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    lowerLimitHeatTracingTemperature:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    onHold:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  nodes:
+  - id: Node_J_H2_VENT_BRANCH_Inlet_from_R002
+    node_role: inlet
+    connected_to: Pipe_R002_J_H2_VENT_BRANCH
+    connection_role: inlet_from_check_valve
+    status: confirmed_topology
+  - id: Node_J_H2_VENT_BRANCH_Outlet_to_H2_VENT
+    node_role: outlet
+    connected_to: Pipe_J_H2_VENT_BRANCH_H2_VENT
+    connection_role: outlet_to_h2_vent
+    status: confirmed_topology
+  - id: Node_J_H2_VENT_BRANCH_Outlet_to_V101
+    node_role: outlet
+    connected_to: Pipe_J_H2_VENT_BRANCH_V101
+    connection_role: outlet_to_v101
+    status: confirmed_topology
+  confirmed_connections:
+  - from: R002
+    to: J_H2_VENT_BRANCH
+    via_node: Node_J_H2_VENT_BRANCH_Inlet_from_R002
+    connection_role: check_valve_to_h2_vent_branch
+    topology_status: confirmed
+    flow_direction_status: confirmed_into_component
+    linked_pipe: Pipe_R002_J_H2_VENT_BRANCH
+  - from: J_H2_VENT_BRANCH
+    to: H2_VENT
+    via_node: Node_J_H2_VENT_BRANCH_Outlet_to_H2_VENT
+    connection_role: branch_to_h2_vent
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_J_H2_VENT_BRANCH_H2_VENT
+  - from: J_H2_VENT_BRANCH
+    to: V101
+    via_node: Node_J_H2_VENT_BRANCH_Outlet_to_V101
+    connection_role: branch_to_v101
+    topology_status: confirmed
+    flow_direction_status: confirmed_out_of_component
+    linked_pipe: Pipe_J_H2_VENT_BRANCH_V101
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipeTee
+    attach_nodes_to_field: nodes
+    create_nozzles: false
+    create_chambers: false
+    create_pif_mlf_psgf_here: false
+  unresolved_items:
+  - Engineering/piping class values are unknown.
+  - Exact geometry and coordinates are not defined.
+external_connectors:
+- id: H2O_IN
+  pydexpi_class: FlowInPipeOffPageConnector
+  semantic_role: external_h2o_inlet
+  status: confirmed_topology
+  fields:
+    connectorReference:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  nodes:
+  - id: Node_H2O_IN_Outlet
+    node_role: outlet
+    connected_to: Pipe_H2O_IN_V105
+    connection_role: external_h2o_inlet_outlet
+    status: confirmed_topology
+  connected_to: Pipe_H2O_IN_V105
+  flow_direction_status: confirmed_into_model
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: FlowInPipeOffPageConnector
+    attach_nodes_to_field: nodes
+- id: H2O_DRAIN
+  pydexpi_class: FlowOutPipeOffPageConnector
+  semantic_role: external_h2o_drain_outlet
+  status: confirmed_topology
+  fields:
+    connectorReference:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  nodes:
+  - id: Node_H2O_DRAIN_Inlet
+    node_role: inlet
+    connected_to: Pipe_J_H2O_AFTER_V105_H2O_DRAIN
+    connection_role: external_h2o_drain_inlet
+    status: confirmed_topology
+  connected_to: Pipe_J_H2O_AFTER_V105_H2O_DRAIN
+  flow_direction_status: confirmed_out_of_model
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: FlowOutPipeOffPageConnector
+    attach_nodes_to_field: nodes
+- id: O2_VENT
+  pydexpi_class: FlowOutPipeOffPageConnector
+  semantic_role: external_o2_vent_outlet
+  status: confirmed_topology
+  fields:
+    connectorReference:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  nodes:
+  - id: Node_O2_VENT_Inlet
+    node_role: inlet
+    connected_to: Pipe_K001_O2_VENT
+    connection_role: external_o2_vent_inlet
+    status: confirmed_topology
+  connected_to: Pipe_K001_O2_VENT
+  flow_direction_status: confirmed_out_of_model
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: FlowOutPipeOffPageConnector
+    attach_nodes_to_field: nodes
+- id: H2_VENT
+  pydexpi_class: FlowOutPipeOffPageConnector
+  semantic_role: external_h2_vent_outlet
+  status: confirmed_topology
+  fields:
+    connectorReference:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  nodes:
+  - id: Node_H2_VENT_Inlet
+    node_role: inlet
+    connected_to: Pipe_J_H2_VENT_BRANCH_H2_VENT
+    connection_role: external_h2_vent_inlet
+    status: confirmed_topology
+  connected_to: Pipe_J_H2_VENT_BRANCH_H2_VENT
+  flow_direction_status: confirmed_out_of_model
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: FlowOutPipeOffPageConnector
+    attach_nodes_to_field: nodes
+- id: H2_OUT
+  pydexpi_class: FlowOutPipeOffPageConnector
+  semantic_role: external_h2_product_outlet
+  status: confirmed_topology
+  fields:
+    connectorReference:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  nodes:
+  - id: Node_H2_OUT_Inlet
+    node_role: inlet
+    connected_to: Pipe_V101_H2_OUT
+    connection_role: external_h2_product_outlet_inlet
+    status: confirmed_topology
+  connected_to: Pipe_V101_H2_OUT
+  flow_direction_status: confirmed_out_of_model
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: FlowOutPipeOffPageConnector
+    attach_nodes_to_field: nodes
+piping_network_segments:
+- id: Pipe_H2O_IN_V105
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: h2o_inlet_pipe_before_v105
+  status: confirmed_topology
+  source: H2O_IN
+  target: V105
+  source_node: Node_H2O_IN_Outlet
+  target_node: Node_V105_Inlet_from_H2O_IN
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_H2O_IN_V105
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations:
+  - id: SensingNozzle_PT105A
+    role: instrument_nozzle
+    used_by: PT105A
+    status: confirmed_topology
+  linked_instrumentation_model:
+  - tag: PT105A
+    physical_location_id: SensingNozzle_PT105A
+    physical_location_mode: create_child
+    associated_object: Pipe_H2O_IN_V105
+    pif: PIF_PT105A
+    mlf: MLF_PT105A
+    psgf: PSGF_PT105A
+    physical_location_parent: Pipe_H2O_IN_V105
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_V105_J_H2O_AFTER_V105
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: pipe_after_v105_to_h2o_branch
+  status: confirmed_topology
+  source: V105
+  target: J_H2O_AFTER_V105
+  source_node: Node_V105_Outlet_to_J_H2O_AFTER_V105
+  target_node: Node_J_H2O_AFTER_V105_Inlet_from_V105
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_V105_J_H2O_AFTER_V105
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_J_H2O_AFTER_V105_B001
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: h2o_branch_to_b001
+  status: confirmed_topology
+  source: J_H2O_AFTER_V105
+  target: B001
+  source_node: Node_J_H2O_AFTER_V105_Outlet_to_B001
+  target_node: Nozzle_B001_H2O_IN
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_J_H2O_AFTER_V105_B001
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_J_H2O_AFTER_V105_H2O_DRAIN
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: h2o_drain_branch
+  status: confirmed_topology
+  source: J_H2O_AFTER_V105
+  target: H2O_DRAIN
+  source_node: Node_J_H2O_AFTER_V105_Outlet_to_H2O_DRAIN
+  target_node: Node_H2O_DRAIN_Inlet
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_J_H2O_AFTER_V105_H2O_DRAIN
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_B001_K001
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: b001_to_k001_connection
+  status: confirmed_topology
+  source: B001
+  target: K001
+  source_node: Nozzle_B001_to_K001
+  target_node: Nozzle_K001_Bottom_to_B001
+  flow_direction_status: topology_confirmed_direction_unverified
+  fields:
+    segmentNumber:
+      value: Pipe_B001_K001
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_B001_A001_TOP_LEFT
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: b001_to_a001_top_left_process_pipe
+  status: confirmed_topology
+  source: B001
+  target: A001
+  source_node: Nozzle_B001_to_A001_TOP_LEFT
+  target_node: Nozzle_A001_TOP_LEFT_from_B001
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_B001_A001_TOP_LEFT
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations:
+  - id: SensingLocation_TE106
+    role: pipe_sensing_location
+    used_by: TE106
+    status: confirmed_topology
+  linked_instrumentation_model:
+  - tag: TE106
+    physical_location_id: SensingLocation_TE106
+    physical_location_mode: create_child
+    associated_object: Pipe_B001_A001_TOP_LEFT
+    pif: PIF_TE106
+    mlf: MLF_TE106
+    psgf: PSGF_TE106
+    physical_location_parent: Pipe_B001_A001_TOP_LEFT
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_B001_P107
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: b001_to_p107_pump_feed
+  status: confirmed_topology
+  source: B001
+  target: P107
+  source_node: Nozzle_B001_to_P107
+  target_node: Nozzle_P107_Inlet_from_B001
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_B001_P107
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_P107_F001
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: pump_discharge_to_filter
+  status: confirmed_topology
+  source: P107
+  target: F001
+  source_node: Nozzle_P107_Outlet_to_F001
+  target_node: Nozzle_F001_Inlet_from_P107
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_P107_F001
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_F001_W001
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: filter_to_heat_exchanger_w001
+  status: confirmed_topology
+  source: F001
+  target: W001
+  source_node: Nozzle_F001_Outlet_to_W001
+  target_node: Nozzle_W001_Inlet_from_F001
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_F001_W001
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_W001_A001_BOTTOM
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: w001_to_a001_bottom_process_pipe
+  status: confirmed_topology
+  source: W001
+  target: A001
+  source_node: Nozzle_W001_Outlet_to_A001_BOTTOM
+  target_node: Nozzle_A001_BOTTOM_from_W001
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_W001_A001_BOTTOM
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations:
+  - id: SensingLocation_FM106
+    role: pipe_sensing_location
+    used_by: FM106
+    status: confirmed_topology
+  linked_instrumentation_model:
+  - tag: FM106
+    physical_location_id: SensingLocation_FM106
+    physical_location_mode: create_child
+    associated_object: Pipe_W001_A001_BOTTOM
+    pif: PIF_FM106
+    mlf: MLF_FM106
+    psgf: PSGF_FM106
+    physical_location_parent: Pipe_W001_A001_BOTTOM
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_A001_TOP_RIGHT_W002
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: a001_top_right_to_w002_process_pipe
+  status: confirmed_topology
+  source: A001
+  target: W002
+  source_node: Nozzle_A001_TOP_RIGHT_to_W002
+  target_node: Nozzle_W002_Inlet_from_A001_TOP_RIGHT
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_A001_TOP_RIGHT_W002
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations:
+  - id: SensingLocation_PT101A
+    role: pipe_sensing_location
+    used_by: PT101A
+    status: confirmed_topology
+  linked_instrumentation_model:
+  - tag: PT101A
+    physical_location_id: SensingLocation_PT101A
+    physical_location_mode: create_child
+    associated_object: Pipe_A001_TOP_RIGHT_W002
+    pif: PIF_PT101A
+    mlf: MLF_PT101A
+    psgf: PSGF_PT101A
+    physical_location_parent: Pipe_A001_TOP_RIGHT_W002
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_W002_F002
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: w002_to_f002_separator_inlet
+  status: confirmed_topology
+  source: W002
+  target: F002
+  source_node: Nozzle_W002_Outlet_to_F002
+  target_node: Nozzle_F002_Inlet_from_W002
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_W002_F002
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_F002_TOP_S001
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: f002_top_outlet_to_s001
+  status: confirmed_topology
+  source: F002
+  target: S001
+  source_node: Nozzle_F002_Top_to_S001
+  target_node: Node_S001_Inlet_from_F002_TOP
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_F002_TOP_S001
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_S001_R002
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: s001_to_r002_upper_branch
+  status: confirmed_topology
+  source: S001
+  target: R002
+  source_node: Node_S001_Outlet_to_R002
+  target_node: Node_R002_Inlet_from_S001
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_S001_R002
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_R002_J_H2_VENT_BRANCH
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: r002_to_h2_vent_branch_junction
+  status: confirmed_topology
+  source: R002
+  target: J_H2_VENT_BRANCH
+  source_node: Node_R002_Outlet_to_J_H2_VENT_BRANCH
+  target_node: Node_J_H2_VENT_BRANCH_Inlet_from_R002
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_R002_J_H2_VENT_BRANCH
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_J_H2_VENT_BRANCH_H2_VENT
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: h2_vent_branch_to_external_h2_vent
+  status: confirmed_topology
+  source: J_H2_VENT_BRANCH
+  target: H2_VENT
+  source_node: Node_J_H2_VENT_BRANCH_Outlet_to_H2_VENT
+  target_node: Node_H2_VENT_Inlet
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_J_H2_VENT_BRANCH_H2_VENT
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_J_H2_VENT_BRANCH_V101
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: h2_vent_branch_to_v101
+  status: confirmed_topology
+  source: J_H2_VENT_BRANCH
+  target: V101
+  source_node: Node_J_H2_VENT_BRANCH_Outlet_to_V101
+  target_node: SegmentPort_V101_From_J_H2_VENT_BRANCH
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_J_H2_VENT_BRANCH_V101
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_F002_RIGHT_R001
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: f002_right_outlet_to_r001
+  status: confirmed_topology
+  source: F002
+  target: R001
+  source_node: Nozzle_F002_Right_to_R001
+  target_node: Node_R001_Inlet_from_F002_RIGHT
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_F002_RIGHT_R001
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_R001_V101
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: r001_to_v101_h2_outlet_routing
+  status: confirmed_topology
+  source: R001
+  target: V101
+  source_node: Node_R001_Outlet_to_V101
+  target_node: SegmentPort_V101_From_R001
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_R001_V101
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_F002_BOTTOM_V101
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: f002_bottom_flush_line_to_v101
+  status: confirmed_topology
+  source: F002
+  target: V101
+  source_node: Nozzle_F002_Bottom_to_V101
+  target_node: SegmentPort_V101_From_F002_BOTTOM
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_F002_BOTTOM_V101
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_V101_H2_OUT
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: v101_to_external_h2_outlet
+  status: confirmed_topology
+  source: V101
+  target: H2_OUT
+  source_node: SegmentPort_V101_To_H2_OUT
+  target_node: Node_H2_OUT_Inlet
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_V101_H2_OUT
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations:
+  - id: SensingNozzle_PT101C
+    role: instrument_nozzle
+    used_by: PT101C
+    status: confirmed_topology
+  linked_instrumentation_model:
+  - tag: PT101C
+    physical_location_id: SensingNozzle_PT101C
+    physical_location_mode: create_child
+    associated_object: Pipe_V101_H2_OUT
+    pif: PIF_PT101C
+    mlf: MLF_PT101C
+    psgf: PSGF_PT101C
+    physical_location_parent: Pipe_V101_H2_OUT
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
+- id: Pipe_K001_O2_VENT
+  pydexpi_class: PipingNetworkSegment
+  semantic_role: k001_to_external_o2_vent
+  status: confirmed_topology
+  source: K001
+  target: O2_VENT
+  source_node: Nozzle_K001_Top_to_O2_VENT
+  target_node: Node_O2_VENT_Inlet
+  flow_direction_status: confirmed_toward_target
+  fields:
+    segmentNumber:
+      value: Pipe_K001_O2_VENT
+      status: generated_from_topology_id
+      emit_to_xml: true
+    fluidCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    flowDirection:
+      value: null
+      status: unknown
+      emit_to_xml: false
+    pipingClassCode:
+      value: null
+      status: unknown
+      emit_to_xml: false
+  contains_physical_locations: []
+  linked_instrumentation_model: []
+  xml_generation_rules:
+    create_pydexpi_object: true
+    pydexpi_object_type: PipingNetworkSegment
