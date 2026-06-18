@@ -1,951 +1,803 @@
 @prefix : <http://www.dexpi.org#> .
-@prefix dexpi: <http://www.dexpi.org#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<http://www.dexpi.org>
-        a                 owl:Ontology ;
-        rdfs:isDefinedBy  "DEXPI Specification 1.3" ;
-        rdfs:label        "DEXPI" ;
-        rdfs:comment "removed all double Class/ObjectProperty assignments which would require OWL Full" ; 
-        rdfs:comment "started to rename composites like Nozzles, ProcessSignalGeneratingFunctions to hasNozzle" ; 
-        rdfs:comment "started to add some logic for  genericAttributes" ; 
-        rdfs:comment "removed all the AssignmentClass postfixes" ; 
-        rdfs:comment "removed topDataProperty references (implicit in OWL2)" ; 
-        owl:versionInfo   "0.0.1" .
+<http://www.dexpi.org> a owl:Ontology ;
+        rdfs:isDefinedBy "DEXPI Specification 1.3" ;
+        rdfs:label "DEXPI" ;
+        rdfs:comment "removed all double Class/ObjectProperty assignments which would require OWL Full" ;
+        rdfs:comment "started to rename composites like Nozzles, ProcessSignalGeneratingFunctions to hasNozzle" ;
+        rdfs:comment "started to add some logic for  genericAttributes" ;
+        rdfs:comment "removed all the AssignmentClass postfixes" ;
+        rdfs:comment "removed topDataProperty references (implicit in OWL2)" ;
+        rdfs:comment "all properties start lower case, all classes upper case" ;
+        owl:versionInfo "0.0.1" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+:label_description rdf:type owl:AnnotationProperty ;
+        rdfs:comment "annotation on the Class or Property by pydexpi" .
+
+:labels rdf:type owl:AnnotationProperty ;
+        rdfs:comment "annotation on the Class Hierarchy by pydexpi" .
 
-:ConceptualModel  a       owl:Class ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS7151797"^^xsd:anyURI .
-:TaggedPlantItem  a  owl:Class ;
-        rdfs:label   "TaggedPlantItem of a conceptual model"@en .
-:hasTaggedPlantItem  a  owl:ObjectProperty ;
-        rdfs:domain  :ConceptualModel ;
-        rdfs:range   :TaggedPlantItem .
-:ProcessInstrumentationFunction
-        a                 owl:Class ;
-        rdfs:comment      "A requirement for instrumentation and/or control structures relating to Process Engineering."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction"^^xsd:anyURI ;
-        rdfs:label        "ProcessInstrumentationFunction"@en ;
-        rdfs:subClassOf   :SignalConveyingFunctionSource , :SignalConveyingFunctionTarget , :TechnicalItem .
-:hasProcessInstrumentationFunction
-        a            owl:ObjectProperty ;
-        rdfs:domain  :ConceptualModel , :InstrumentationLoopFunction ;
-        rdfs:range   :ProcessInstrumentationFunction .
-
-:ActuatingFunctionNumber
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "An identifier for the ActuatingFunction. It usually contains the identifier of the ProcessInstrumentationFunction that includes the ActuatingFunction (see ProcessInstrumentationFunctionNumberAssign-\nmentClass)."@en ;
-        rdfs:domain       :ActuatingFunction ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/ActuatingFunctionNumber"^^xsd:anyURI ;
-        rdfs:label        "ActuatingFunctionNumber"@en ;
-        rdfs:range        xsd:string .
-
-:ActuatingSystemNumber
-        a                   owl:DatatypeProperty ;
-        rdfs:comment        "The number of the ActuatingSystem"@en ;
-        rdfs:domain         :ActuatingSystem ;
-        rdfs:isDefinedBy    "http://sandbox.dexpi.org/rdl/ActuatingSystemNumber"^^xsd:anyURI ;
-        rdfs:label          "ActuatingSystemNumber"@en ;
-        rdfs:range          xsd:string .
-
-:hasActuatingSystem  a            owl:ObjectProperty ;
-        rdfs:comment            "same as \"Systems\" for ActuatingFunction"@en ;
-        rdfs:domain             :ConceptualModel ;
-        rdfs:label              "has ActuatingSystems"@en ;
-        rdfs:range              :ActuatingSystem ;
-        owl:equivalentProperty  :Systems .
-
-:Chamber  a               owl:Class ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS903151421"^^xsd:anyURI ;
-        rdfs:label        "Chamber"@en .
-
-:ControlledActuator  a    owl:Class ;
-        rdfs:comment      "A transducer that is intended to convert energy (electric, mechanical, pneumatic or hydraulic) from an external source into kinetic energy (motion) in response to a signal or or power input."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/ControlledActuator"^^xsd:anyURI ;
-        rdfs:label        "ControlledActuator"@en .
-
-:InstrumentationLoopFunctionNumber
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The identification number of the InstrumentationLoopFunction."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/InstrumentationLoopFunctionNumber"^^xsd:anyURI ;
-        rdfs:label        "InstrumentationLoopFunctionNumber"@en .
-
-:hasItem  a            owl:ObjectProperty ;
-        rdfs:domain  :PipingNetworkSegment ;
-        rdfs:label   "has Item"@en ;
-        rdfs:range   :PipingNetworkSegmentItem .
-
-:LocationSpecialization
-        a                 owl:Class ;
-        rdfs:comment      "A specialization indicating the location of the ProcessInstrumentationFunction."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/LocationSpecialization"^^xsd:anyURI ;
-        rdfs:label        "LocationSpecialization"@en ;
-        rdfs:subClassOf   :AttributeType .
-
-:hasNode  a            owl:ObjectProperty ;
-        rdfs:domain  :Nozzle , :PipingNodeOwner ;
-        rdfs:label   "has Node"@en ;
-        rdfs:range   :PipingNode .
-
-:hasNozzle  a          owl:ObjectProperty ;
-        rdfs:domain  :NozzleOwner ;
-        rdfs:label   "has Nozzle"@en ;
-        rdfs:range   :Nozzle .
-
-:PipingClassCode
-        a            owl:DatatypeProperty ;
-        rdfs:domain  :PipingNetworkSystem , :ShutOffValve ;
-        rdfs:label   "PipingClassCode"@en ;
-        rdfs:range   xsd:string .
-
-:PipingComponentName
-        a            owl:DatatypeProperty ;
-        rdfs:domain  :ShutOffValve ;
-        rdfs:label   "PipingComponentName"@en ;
-        rdfs:range   xsd:string .
-
-:PipingComponentNumber
-        a            owl:DatatypeProperty ;
-        rdfs:domain  :ShutOffValve ;
-        rdfs:label   "PipingComponentNumber"@en ;
-        rdfs:range   xsd:string .
-
-:hasPipingNetworkSystem
-        a            owl:ObjectProperty ;
-        rdfs:domain  :ConceptualModel ;
-        rdfs:label   "has PipingNetworkSystem"@en ;
-        rdfs:range   :PipingNetworkSystem .
-
-:ProcessInstrumentationFunctionCategory
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The function category of the ProcessInstrumentationFunction. The value is a string, typically one or two letters. Recent standards for PIDs normally enforce a single letter from a fixed list. However, there are no formal DEXPI restrictions for valid strings."@en ;
-        :partOfGroup :GenericAttributes ; 
-        rdfs:domain       :ProcessInstrumentationFunction ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategory"^^xsd:anyURI ;
-        rdfs:label        "ProcessInstrumentationFunctionCategory"@en ;
-        rdfs:range        xsd:string .
-
-:ProcessInstrumentationFunctionNumber
-        a                   owl:DatatypeProperty ;
-        rdfs:comment        "A unique identifier for the ProcessInstrumentationFunction. If the ProcessInstrumentationFunction is part of a InstrumentationLoopFunction, the identifier of the ProcessInstrumentationFunction usually contains the identifier of the InstrumentationLoopFunction (see InstrumentationLoopFunctionNumber)."@en ;
-        :partOfGroup :GenericAttributes ; 
-        rdfs:domain         :ProcessInstrumentationFunction ;
-        rdfs:isDefinedBy    "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumber"^^xsd:anyURI ;
-        rdfs:label          "ProcessInstrumentationFunctionNumber"@en ;
-        rdfs:range          xsd:string .
-
-:ProcessInstrumentationFunctions
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "Additional functions of the ProcessInstrumentationFunction (i.e., in addition to the function category, see ProcessInstrumentationFunctionCategory)."@en ;
-        rdfs:domain       :ProcessInstrumentationFunction ;
-        :partOfGroup :GenericAttributes ; 
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctions"^^xsd:anyURI ;
-        rdfs:label        "ProcessInstrumentationFunctions"@en ;
-        rdfs:range        xsd:string .
-
-:ProcessSignalGeneratingFunctionNumber
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "An identifier for the ProcessSignalGeneratingFunction. It usually contains the identifier of the ProcessInstrumentationFunction that includes the ProcessSignalGeneratingFunction (see ProcessInstrumentationFunctionNumber)."@en ;
-        rdfs:domain       :ProcessSignalGeneratingFunction ;
-        :partOfGroup :GenericAttributes ; 
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunctionNumber"^^xsd:anyURI ;
-        rdfs:label        "ProcessSignalGeneratingFunctionNumber"@en ;
-        rdfs:range        xsd:string .
-
-:PropertyBreaks  a   owl:ObjectProperty ;
-        rdfs:domain  :PipingNetworkSystem ;
-        rdfs:label   "PropertyBreaks"@en ;
-        rdfs:range   :PropertyBreak .
-
-:SegmentNumber
-        a                 owl:DatatypeProperty ;
-        rdfs:domain       :PipingNetworkSegment ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/SegmentNumber"^^xsd:anyURI ;
-        rdfs:label        "SegmentNumber"@en ;
-        rdfs:range        xsd:string .
-
-:hasSegment  a         owl:ObjectProperty ;
-        rdfs:domain  :PipingNetworkSystem ;
-        rdfs:label   "has Segement"@en ;
-        rdfs:range   :PipingNetworkSegment .
-
-:SensingLocation  a  owl:Class ;
-        rdfs:label  "SensingLocation"@en .
-
-        
-:hasSignalConveyingFunction
-        a            owl:ObjectProperty ;
-        rdfs:domain  :ProcessInstrumentationFunction ;
-        rdfs:label   "has SignalConveyingFunction"@en ;
-        rdfs:range   :SignalConveyingFunction .
-
-:hasSource  a           owl:ObjectProperty ;
-        rdfs:domain  :SignalConveyingFunction ;
-        rdfs:label   "has Source"@en ;
-        rdfs:range   :SignalConveyingFunctionSource .
-
-:hasSourceItem  a       owl:ObjectProperty ;
-        rdfs:domain  :PipingNetworkSegment , :PipingConnection ;
-        rdfs:label   "has SourceItem"@en ;
-        rdfs:range   :PipingSourceItem .
-
-:hasSourceNode  a       owl:ObjectProperty ;
-        rdfs:domain  :PipingNetworkSegment , :PipingConnection ;
-        rdfs:label   "has SourceNode"@en ;
-        rdfs:range   :PipingNode .
-
-:SubTagName
-        a            owl:DatatypeProperty ;
-        rdfs:domain  :Nozzle ;
-        rdfs:label   "SubTagName"@en ;
-        rdfs:range   xsd:string .
-
-:TagName
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The tag number of the TaggedPlantItem. See also TagNamePrefix, TagNameSequenceNumber, and TagNameSuffix."@en ;
-        rdfs:domain       :TechnicalItem ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/TagName"^^xsd:anyURI ;
-        rdfs:label        "TagName"@en ;
-        rdfs:range        xsd:string .
-
-:TagNamePrefix
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The prefix part of the tag number of the TaggedPlantItem. For example, the prefix of the tag number ”P4714-A” is ”P”. The prefix often indicates the type of the equipment item, e.g., ”P” can indicate a pump. See also TagName."@en ;
-        rdfs:domain       :TechnicalItem ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/TagNamePrefix"^^xsd:anyURI ;
-        rdfs:label        "TagNamePrefix"@en ;
-        rdfs:range        xsd:string .
-
-:TagNameSequenceNumber
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The sequence number part of the tag number of the TaggedPlantItem. For example, the sequence number of the tag number ”P4714-A” is ”4714”."@en ;
-        rdfs:domain       :TechnicalItem ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/TagNameSequenceNumber"^^xsd:anyURI ;
-        rdfs:label        "TagNameSequenceNumber"@en ;
-        rdfs:range        xsd:string .
-
-:TagNameSuffix
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The suffix part of the tag number of an TaggedPlantItem item. For example, the suffix of the tag number ”P4714-A” is ”A”."@en ;
-        rdfs:domain       :TechnicalItem ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/TagNameSuffix"^^xsd:anyURI ;
-        rdfs:label        "TagNameSuffix"@en ;
-        rdfs:range        xsd:string .
-
-
-
-:hasTarget  a           owl:ObjectProperty ;
-        rdfs:domain  :SignalConveyingFunction ;
-        rdfs:label   "has Target"@en ;
-        rdfs:range   :SignalConveyingFunctionTarget .
-
-:hasTargetItem  a       owl:ObjectProperty ;
-        rdfs:domain  :PipingNetworkSegment , :PipingConnection ;
-        rdfs:label   "has TargetItem"@en ;
-        rdfs:range   :PipingTargetItem .
-
-:hasTargetNode  a       owl:ObjectProperty ;
-        rdfs:domain  :PipingNetworkSegment , :PipingConnection ;
-        rdfs:label   "has TargetNode"@en ;
-        rdfs:range   :PipingNode .
-
-:hasValve  a            owl:ObjectProperty ;
-        rdfs:domain  :hasShutOffValveReference ;
-        rdfs:label   "has Valve"@en ;
-        rdfs:range   :ShutOffValve .
-
-:ActuatingFunction  a    owl:Class ;
-        rdfs:label       "ActuatingFunction"@en ;
-        rdfs:subClassOf  :SignalConveyingFunctionSource , :SignalConveyingFunctionTarget , :TechnicalItem .
-
-:ActuatingSystem  a       owl:Class ;
-        rdfs:isDefinedBy  "An assembly of artefacts that is designed to fulfill an ActuatingFunction."@en , "http://sandbox.dexpi.org/rdl/ActuatingSystem"^^xsd:anyURI ;
-        rdfs:label        "ActuatingSystem"@en ;
-        rdfs:subClassOf   :TechnicalItem .
-
-:BallValve  a             owl:Class ;
-        rdfs:comment      "A rotary valve that has a ball closure member"@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS416654"^^xsd:anyURI ;
-        rdfs:label        "BallValve"@en ;
-        rdfs:subClassOf   :ShutOffValve .
-
-:BlindFlange  a           owl:Class ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS414719"^^xsd:anyURI ;
-        rdfs:label        "BlindFlange"@en ;
-        rdfs:subClassOf   :PipeFitting .
-
-:ButterflyValve  a        owl:Class ;
-        rdfs:comment      "A rotary valve that has a closure member of a disc type with a shaft parallel, or near parallel, to the plane of the disc, with an axis of rotation transverse to the flow direction"@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS416609"^^xsd:anyURI ;
-        rdfs:label        "ButterflyValve"@en ;
-        rdfs:subClassOf   :ShutOffValve .
-
-:CentrifugalPump  a       owl:Class ;
-        rdfs:comment      "A dynamic pump utilizing impellers provided with vanes generating centrifugal force to achieve the required pressure head"@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS416834"^^xsd:anyURI ;
-        rdfs:label        "CentrifugalPump"@en ;
-        rdfs:subClassOf   :Pump .
-
-:DirectPipingConnection
-        a                owl:Class ;
-        rdfs:comment     "A direct connection between two piping items, i.e. a connection that is not realized by a pipe."@en ;
-        rdfs:label       "DirectPipingConnection"@en ;
-        rdfs:subClassOf  :PipingConnection .
-
-:GlobeValve  a            owl:Class ;
-        rdfs:comment      "A valve that is a valve where the closure member is a disc or piston operating with linear motion normal to the flat or shaped seat"@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS416204"^^xsd:anyURI ;
-        rdfs:label        "GlobeValve"@en ;
-        rdfs:subClassOf   :ShutOffValve .
-
-:InstrumentationLoopFunction
-        a                 owl:Class ;
-        rdfs:comment      "An identified collection of related ProcessInstrumentationFunctions that interact for a known purpose."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/InstrumentationLoopFunction"^^xsd:anyURI ;
-        rdfs:label        "InstrumentationLoopFunction"@en ;
-        rdfs:subClassOf   :TechnicalItem .
-
-:MeasuringLineFunction
-        a                 owl:Class ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/MeasuringLineFunction"^^xsd:anyURI ;
-        rdfs:label        "MeasuringLineFunction"@en ;
-        rdfs:subClassOf   :SignalConveyingFunction .
-
-:Nozzle  a                owl:Class ;
-        rdfs:comment      "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)."@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS415214"^^xsd:anyURI ;
-        rdfs:label        "Nozzle"@en .
-
-:Pipe   a                 owl:Class ;
-        rdfs:comment      "An elementary piece of piping, i.e., not interrupted by any item."@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS421199"^^xsd:anyURI ;
-        rdfs:label        "Pipe"@en ;
-        rdfs:subClassOf   :PipingConnection .
-
-:PipeReducer  a           owl:Class ;
-        rdfs:comment      "An ’artefact’ that has different nominal pipe size at the two ends, intended to connect pipes or piping components"@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS416294"^^xsd:anyURI ;
-        rdfs:label        "PipeReducer"@en ;
-        rdfs:subClassOf   :PipeFitting .
-
-:PipeTee  a               owl:Class ;
-        rdfs:comment      "An ’artefact’ that has three piping ends in T-shape, including a branch at 90 degrees"@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS427724"^^xsd:anyURI ;
-        rdfs:label        "PipeTee"@en ;
-        rdfs:subClassOf   :PipeFitting .
-
-:PipingNetworkSegment
-        a                 owl:Class ;
-        rdfs:comment      "The piping limited by a Node and a Break, Node and Connector, two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)."@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS267704"^^xsd:anyURI ;
-        rdfs:label        "PipingNetworkSegment"@en ;
-        rdfs:subClassOf   :SensingLocation .
-
-:PipingNetworkSystem  a   owl:Class ;
-        rdfs:comment      "A fluid system of interconnected piping network branches limited by Unit Operation Inlet/Out-let and Piping Network Terminators. In this context Piping includes e.g. plumbing and tubing (from\nhttp://data.posccaesar.org/rdl/RDS270359)."@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS270359"^^xsd:anyURI ;
-        rdfs:label        "PipingNetworkSystem"@en ;
-        rdfs:subClassOf   :TechnicalItem .
-
-:PipingNode  a        owl:Class ;
-        rdfs:comment  "A possible connection point for a PipingConnection."@en ;
-        rdfs:label    "PipingNode"@en .
-
-:PlantModel  a      owl:Class ;
-        rdfs:label  "PlantModel"@en .
-
-:PlateAndShellHeatExchanger
-        a                 owl:Class ;
-        rdfs:comment      "A corrugated plate heat exchanger that has a corrugated plate pack inside a shell"@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS441719"^^xsd:anyURI ;
-        rdfs:label        "PlateAndShellHeatExchanger"@en ;
-        rdfs:subClassOf   :HeatExchanger .
-
-
-:ProcessSignalGeneratingFunction
-        a                owl:Class ;
-        rdfs:label       "ProcessSignalGeneratingFunction"@en ;
-        rdfs:subClassOf  :SignalConveyingFunctionSource , :TechnicalItem .
-
-:PropertyBreak  a         owl:Class ;
-        rdfs:comment      "A symbol indicating a change in the piping properties."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/PropertyBreak"^^xsd:anyURI ;
-        rdfs:label        "PropertyBreak"@en ;
-        rdfs:subClassOf   :PipingNodeOwner , :PipingSourceItem , :PipingTargetItem .
-
-:ReciprocatingPump  a     owl:Class ;
-        rdfs:comment      "a positive displacement pump which contains a displacing element intended to be moved in a reciprocating movement to exert pressure on a fluid, typically moving within a cylindrical space"@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS416969"^^xsd:anyURI ;
-        rdfs:label        "ReciprocatingPump"@en ;
-        rdfs:subClassOf   :Pump .
-
-:ShellAndTubeHeatExchanger
-        a                 owl:Class ;
-        rdfs:comment      "A tubular heat exchanger in which a tube bundle is surrounded by a shell"@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS419084"^^xsd:anyURI ;
-        rdfs:label        "ShellAndTubeHeatExchanger"@en ;
-        rdfs:subClassOf   :HeatExchanger .
-
-:SignalConveyingFunction
-        a                 owl:Class ;
-        rdfs:comment      "A function for conveying a signal."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/SignalConveyingFunction"^^xsd:anyURI ;
-        rdfs:label        "SignalConveyingFunction"@en .
-
-:SpringLoadedGlobeSafetyValve
-        a                 owl:Class ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/SpringLoadedGlobeSafetyValve"^^xsd:anyURI ;
-        rdfs:label        "A spring-loaded globe safety valve."@en , "SpringLoadedGlobeSafetyValve"@en ;
-        rdfs:subClassOf   :SafetyValveOrFitting .
-
-:SwingCheckValve  a       owl:Class ;
-        rdfs:comment      "A check valve that is a check valve where the closure member is a disc which swings freely on a hinge and which opens automatically when flow is established and closes automatically when flow ceases or is reversed"@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS610424"^^xsd:anyURI ;
-        rdfs:label        "SwingCheckValve"@en ;
-        rdfs:subClassOf   :CheckValve .
-
-:Tank   a                 owl:Class ;
-        rdfs:comment      "A vessel intended to contain fluid for storage. Typically a receiving or collecting function for further distribution. Typically with a vertical and cylindrical or square shape and a flat or conical bottom (from http://data.posccaesar.org/rdl/RDS445139)."@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS445139"^^xsd:anyURI ;
-        rdfs:label        "Tank"@en ;
-        rdfs:subClassOf   :Vessel .
-
-:Field  a                 owl:NamedIndividual , :LocationSpecialization ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS409545541"^^xsd:anyURI ;
-        rdfs:label        "field"@en .
-
-:CentralLocation  a       owl:NamedIndividual , :LocationSpecialization ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/CentralLocation"^^xsd:anyURI ;
-        rdfs:label        "central"@en .
-
-:hasSystem  a           owl:ObjectProperty ;
-        rdfs:comment  "same as ActuatingSystems for Plant"@en ;
-        rdfs:domain   :ActuatingFunction ;
-        rdfs:label    "has System"@en ;
-        rdfs:range    :ActuatingSystem .
-
-:PipingNetworkSegmentItem
-        a           owl:Class ;
-        rdfs:label  "PipingNetworkSegmentItem"@en .
-
-:PipingNodeOwner  a   owl:Class ;
-        rdfs:comment  "An object that can have PipingNodes."@en ;
-        rdfs:label    "PipingNodeOwner"@en .
-
-:Equipment  a            owl:Class ;
-        rdfs:comment     "A piece of equipment."@en ;
-        rdfs:label       "Equipment"@en ;
-        rdfs:subClassOf  :TaggedPlantItem , :ChamberOwner , :TechnicalItem , :NozzleOwner .
-
-:SignalConveyingFunctionSource
-        a           owl:Class ;
-        rdfs:label  "SignalConveyingFunctionSource"@en .
-
-:PipingConnection  a     owl:Class ;
-        rdfs:comment     "An elementary connection between two piping items."@en ;
-        rdfs:label       "PipingConnection"@en ;
-        rdfs:subClassOf  :SensingLocation , :PipingNetworkSegmentItem , :PipingNodeOwner , :PipingSourceItem , :PipingTargetItem .
-
-:PipingSourceItem  a  owl:Class ;
-        rdfs:label  "PipingSourceItem"@en .
-
-:SignalConveyingFunctionTarget
-        a           owl:Class ;
-        rdfs:label  "SignalConveyingFunctionTarget"@en .
-
-:PipingTargetItem  a  owl:Class ;
-        rdfs:label  "PipingTargetItem"@en .
-
-:ShutOffValve  a         owl:Class ;
-        rdfs:label       "ShutOffValve"@en ;
-        rdfs:subClassOf  :PipingComponent .
-
-:hasActuatingFunction
-        a            owl:ObjectProperty ;
-        rdfs:domain  :ProcessInstrumentationFunction ;
-        rdfs:label   "has ActuatingFunction"@en ;
-        rdfs:range   :ActuatingFunction .
-
-:hasActuatingLocation
-        a            owl:ObjectProperty ;
-        rdfs:domain  :ActuatingFunction ;
-        rdfs:label   "has ActuatingLocation"@en ;
-        rdfs:range   :PipingNetworkSegment .
-
-:hasAgitator  a      owl:ObjectProperty ;
-        rdfs:domain  :Vessel ;
-        rdfs:label   "has Agitator"@en ;
-        rdfs:range   :Agitator .
-
-:Vessel  a                owl:Class ;
-        rdfs:comment      "A container intended for storage and/or processing of fluids (from http://data.posccaesar.org/rdl/RDS414674)."@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS414674"^^xsd:anyURI ;
-        rdfs:label        "Vessel"@en ;
-        rdfs:subClassOf   :Equipment .
-
-:Agitator  a             owl:Class ;
-        rdfs:label       "Agitator"@en ;
-        rdfs:subClassOf  :Equipment .
-
-:hasAttributeType  a      owl:ObjectProperty ;
-        rdfs:isDefinedBy  "jmr"@en ;
-        rdfs:label        "has AttributeType"@en .
-
-:hasChamber  a       owl:ObjectProperty ;
-        rdfs:domain  :Nozzle , :AgitatorRotor , :ChamberOwner ;
-        rdfs:label   "has Chambers"@en ;
-        rdfs:range   :Chamber .
-
-:AgitatorRotor  a         owl:Class ;
-        rdfs:comment      "An agitator rotor."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/AgitatorRotor"^^xsd:anyURI ;
-        rdfs:label        "AgitatorRotor"@en .
-
-:ChamberOwner  a    owl:Class ;
-        rdfs:label  "ChamberOwner"@en .
-
-:hasConnection  a    owl:ObjectProperty ;
-        rdfs:domain  :PipingNetworkSegment ;
-        rdfs:label   "has Connection"@en ;
-        rdfs:range   :PipingConnection .
-
-:hasGmpRelevanceSpecialization
-        a                   owl:ObjectProperty ;
-        rdfs:comment        "A classification indicating if the ProcessInstrumentationFunction is relevant for GMP (good manufacturing practise)."@en ;
-        rdfs:domain         :ProcessInstrumentationFunction ;
-        rdfs:isDefinedBy    "http://sandbox.dexpi.org/rdl/GmpRelevanceSpecialization"^^xsd:anyURI ;
-        rdfs:label          "has GmpRelevanceSpecialization"@en ;
-        rdfs:range          :GmpRelevanceClassification ;
-        rdfs:subPropertyOf  :hasAttributeType .
-
-:GmpRelevanceClassification
-        a                owl:Class ;
-        rdfs:label       "GmpRelevanceClassification"@en ;
-        rdfs:subClassOf  :AttributeType .
-
-:hasGuaranteedSupplyFunctionClassification
-        a                   owl:ObjectProperty ;
-        rdfs:domain         :ProcessInstrumentationFunction ;
-        rdfs:label          "has GuaranteedSupplyFunctionClassification"@en ;
-        rdfs:range          :GuaranteedSupplyFunctionSpecialization ;
-        rdfs:subPropertyOf  :hasAttributeType .
-
-:GuaranteedSupplyFunctionSpecialization
-        a                 owl:Class ;
-        rdfs:comment      "A classification indicating if the ProcessInstrumentationFunction is a guaranteed supply function."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/GuaranteedSupplyFunctionSpecialization"^^xsd:anyURI ;
-        rdfs:label        "GuaranteedSupplyFunctionSpecialization"@en ;
-        rdfs:subClassOf   :AttributeType .
-
-:hasInstrumentationLoopFunction
-        a            owl:ObjectProperty ;
-        rdfs:domain  :Plant ;
-        rdfs:label   "has InstrumentationLoopFunction"@en ;
-        rdfs:range   :InstrumentationLoopFunction .
-
-:hasLocationClassification
-        a                   owl:ObjectProperty ;
-        rdfs:domain         :ProcessInstrumentationFunction ;
-        rdfs:label          "has LocationClassification"@en ;
-        rdfs:range          :LocationSpecialization ;
-        rdfs:subPropertyOf  :hasAttributeType .
-
-:hasMetaData  a     owl:ObjectProperty ;
-        rdfs:label  "has MetaData"@en ;
-        rdfs:range  :MetaData .
-
-:MetaData  a              owl:Class ;
-        rdfs:comment      "A container for meta data about a PlantModel."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/MetaData"^^xsd:anyURI ;
-        rdfs:label        "MetaData"@en .
-
-:hasPortStatusClassification
-        a                   owl:ObjectProperty ;
-        rdfs:domain         :SignalConveyingFunction ;
-        rdfs:label          "has PortStatusClassification"@en ;
-        rdfs:range          :PortStatusSpecialization ;
-        rdfs:subPropertyOf  :hasAttributeType .
-
-:PortStatusSpecialization
-        a                 owl:Class ;
-        rdfs:comment      "A classification indicating the port status of the SignalConveyingFunction."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/PortStatusSpecialization"^^xsd:anyURI ;
-        rdfs:label        "PortStatusSpecialization"@en ;
-        rdfs:subClassOf   :AttributeType .
-
-:hasPrimaryElement  a  owl:ObjectProperty ;
-        rdfs:domain  :ProcessSignalGeneratingSystem ;
-        rdfs:label   "PrimaryElement"@en ;
-        rdfs:range   :PrimaryElement .
-
-:ProcessSignalGeneratingSystem
-        a                 owl:Class ;
-        rdfs:comment      "An assembly of artefacts that is designed to fulfill one or more ProcessSignalGeneratingFunctions."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingSystem"^^xsd:anyURI ;
-        rdfs:label        "ProcessSignalGeneratingSystem"@en ;
-        rdfs:subClassOf   :TechnicalItem .
-
-:PrimaryElement  a  owl:Class ;
-        rdfs:label  "PrimaryElement"@en .
-
-:hasProcessSignalGeneratingFunction
-        a            owl:ObjectProperty ;
-        rdfs:domain  :ProcessInstrumentationFunction ;
-        rdfs:label   "has ProcessSignalGeneratingFunction"@en ;
-        rdfs:range   :ProcessSignalGeneratingFunction .
-
-:hasProcessSignalGeneratingSystem
-        a             owl:ObjectProperty ;
-        rdfs:comment  "same as \"Systems\" for ProcessSignalGeneratingFunction"@en ;
-        rdfs:domain   :Plant , :ProcessSignalGeneratingFunction ;
-        rdfs:label    "has ProcessSignalGeneratingSystem"@en ;
-        rdfs:range    :ProcessSignalGeneratingSystem .
-
-:hasQualityRelevanceClassification
-        a                   owl:ObjectProperty ;
-        rdfs:domain         :ProcessInstrumentationFunction ;
-        rdfs:label          "has QualityRelevanceClassification"@en ;
-        rdfs:range          :QualityRelevanceSpecialization ;
-        rdfs:subPropertyOf  :hasAttributeType .
-
-:QualityRelevanceSpecialization
-        a                 owl:Class ;
-        rdfs:comment      "A classification indicating if the ProcessInstrumentationFunction is quality relevant."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/QualityRelevanceSpecialization"^^xsd:anyURI ;
-        rdfs:label        "QualityRelevanceSpecialization"@en ;
-        rdfs:subClassOf   :AttributeType .
-
-:hasRotor  a         owl:ObjectProperty ;
-        rdfs:domain  :Agitator ;
-        rdfs:label   "has Rotor"@en ;
-        rdfs:range   :AgitatorRotor .
-
-:hasSensingLocation  a  owl:ObjectProperty ;
-        rdfs:domain  :ProcessSignalGeneratingFunction ;
-        rdfs:label   "has SensingLocation"@en ;
-        rdfs:range   :SensingLocation .
-
-:hasSignalConveyingTypeClassification
-        a                   owl:ObjectProperty ;
-        rdfs:domain         :SignalConveyingFunction ;
-        rdfs:label          "has SignalConveyingTypeClassification"@en ;
-        rdfs:range          :SignalConveyingTypeSpecialization ;
-        rdfs:subPropertyOf  :hasAttributeType .
-
-:SignalConveyingTypeSpecialization
-        a                 owl:Class ;
-        rdfs:comment      "A classification indicating the signal conveying type of the SignalConveyingFunction."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/SignalConveyingTypeSpecialization"^^xsd:anyURI ;
-        rdfs:label        "SignalConveyingTypeSpecialization"@en ;
-        rdfs:subClassOf   :AttributeType .
-
-:hasStructureItem  a  owl:ObjectProperty ;
-        rdfs:label  "has StructureItems"@en ;
-        rdfs:range  :PlantStructureItem .
-
-:PlantStructureItem  a  owl:Class ;
-        rdfs:label  "PlantStructureItem"@en .
-
-:hasTransmitter  a   owl:ObjectProperty ;
-        rdfs:domain  :ProcessSignalGeneratingSystem ;
-        rdfs:label   "has Transmitter"@en ;
-        rdfs:range   :Transmitter .
-
-:Transmitter  a           owl:Class ;
-        rdfs:comment      "A detecting instrument that generates a process variable signal and converts it into an output signal."@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS267929"^^xsd:anyURI ;
-        rdfs:label        "Transmitter"@en .
-
-:DeviceInformation
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "Device information the ProcessInstrumentationFunction, e.g., for a detector."@en ;
-        rdfs:domain       :ProcessInstrumentationFunction ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/DeviceInformation"^^xsd:anyURI ;
-        rdfs:label        "DeviceInformation"@en ;
-        rdfs:range        xsd:string .
-
-:EquipmentDescription
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "A short desciption of the Equipment in natural language. So far, there is no support for descriptions in different languages."@en ;
-        rdfs:domain       :Equipment ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS2181987301"^^xsd:anyURI ;
-        rdfs:label        "EquipmentDescription"@en ;
-        rdfs:range        xsd:string .
-
-:HeatTracingType
-        a            owl:DatatypeProperty ;
-        rdfs:domain  :ShutOffValve ;
-        rdfs:label   "HeatTracingType"@en ;
-        rdfs:range   xsd:string .
-
-:PanelIdentificationCode
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The panel identification code of the ProcessInstrumentationFunction."@en ;
-        rdfs:domain       :ProcessInstrumentationFunction ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/PanelIdentificationCode"^^xsd:anyURI ;
-        rdfs:label        "PanelIdentificationCode"@en ;
-        rdfs:range        xsd:string .
-
-:ProcessInstrumentationFunctionModifier
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The modifier of the ProcessInstrumentationFunction. The value is a string, typically a single letter, e.g., D for difference. So far, there are no formal DEXPI restrictions for valid strings."@en ;
-        rdfs:domain       :ProcessInstrumentationFunction ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifier"^^xsd:anyURI ;
-        rdfs:label        "ProcessInstrumentationFunctionModifier"@en ;
-        rdfs:range        xsd:string .
-
-:ProcessSignalGeneratingSystemNumber
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The number of the ProcessSignalGeneratingSystem"@en ;
-        rdfs:domain       :ProcessSignalGeneratingSystem ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingSystemNumber"^^xsd:anyURI ;
-        rdfs:label        "ProcessSignalGeneratingSystemNumber"@en ;
-        rdfs:range        xsd:string .
-
-:SafetyRelevanceClass
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The safety relevance class the ProcessInstrumentationFunction."@en ;
-        rdfs:domain       :ProcessInstrumentationFunction ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/SafetyRelevanceClass"^^xsd:anyURI ;
-        rdfs:label        "SafetyRelevanceClass"@en ;
-        rdfs:range        xsd:string .
-
-:SensorType
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The sensor type of the ProcessSignalGeneratingFunction."@en ;
-        rdfs:domain       :ProcessSignalGeneratingFunction ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/SensorType"^^xsd:anyURI ;
-        rdfs:label        "SensorType"@en ;
-        rdfs:range        xsd:string .
-
-:SignalPointNumber
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The signal point number of the SignalConveyingFunction. Typical values are 1 to 6."@en ;
-        rdfs:domain       :ProcessSignalGeneratingSystem ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/SignalPointNumber"^^xsd:anyURI ;
-        rdfs:label        "SignalPointNumber"@en ;
-        rdfs:range        xsd:string .
-
-:SignalProcessControlFunctions
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The process control functions of the SignalConveyingFunction. Values are combinations of characters."@en ;
-        rdfs:domain       :ProcessSignalGeneratingSystem ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/SignalProcessControlFunctions"^^xsd:anyURI ;
-        rdfs:label        "SignalProcessControlFunctions"@en ;
-        rdfs:range        xsd:string .
-
-:TechnicalItem  a   owl:Class ;
-        rdfs:label  "TechnicalItem"@en .
-
-:TypicalInformation
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "Typical information about a TechnicalItem."@en ;
-        rdfs:domain       :ActuatingSystem , :ProcessInstrumentationFunction , :ProcessSignalGeneratingSystem ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/TypicalInformation"^^xsd:anyURI ;
-        rdfs:label        "TypicalInformation"@en ;
-        rdfs:range        xsd:string .
-
-:VendorCompanyName
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "The vendor company name the ProcessInstrumentationFunction."@en ;
-        rdfs:domain       :ProcessInstrumentationFunction ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/VendorCompanyName"^^xsd:anyURI ;
-        rdfs:label        "VendorCompanyName"@en ;
-        rdfs:range        xsd:string .
-
-:VotingSystemRepresentation
-        a                 owl:DatatypeProperty ;
-        rdfs:comment      "A representation of the voting system of the ProcessInstrumentationFunction."@en ;
-        rdfs:domain       :ProcessInstrumentationFunction ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/VotingSystemRepresentation"^^xsd:anyURI ;
-        rdfs:label        "VotingSystemRepresentation"@en ;
-        rdfs:range        xsd:string .
-
-:AngleBallValve  a        owl:Class ;
-        rdfs:comment      "An angle ball valve."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/AngleBallValve"^^xsd:anyURI ;
-        rdfs:label        "AngleBallValve"@en ;
-        rdfs:subClassOf   :ShutOffValve .
-
-:AttributeType  a         owl:Class ;
-        rdfs:isDefinedBy  "jmr"@en ;
-        rdfs:label        "AttributeType"@en .
-
-:Pump   a                 owl:Class ;
-        rdfs:comment      "A physical object that is a driven piece of equipment in which energy is either constantly or periodically added to an amount of pumped liquid in order to increase the pressure required for the process\nin which the pump is in operation (from http://data.posccaesar.org/rdl/RDS327239)."@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS327239"^^xsd:anyURI ;
-        rdfs:label        "Pump"@en ;
-        rdfs:subClassOf   :Equipment .
-
-:NozzleOwner  a       owl:Class ;
-        rdfs:comment  "An object that can have nozzles."@en ;
-        rdfs:label    "NozzleOwner"@en .
-
-:HeatExchanger  a         owl:Class ;
-        rdfs:comment      "An artefact that is intended to transfer heat from one object to another"@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS304199"^^xsd:anyURI ;
-        rdfs:label        "HeatExchanger"@en ;
-        rdfs:subClassOf   :Equipment .
-
-:Mixer  a                owl:Class ;
-        rdfs:label       "Mixer"@en ;
-        rdfs:subClassOf  :Equipment .
-
-:MixingElementAssembly
-        a       owl:Class .
-
-:PipingComponent  a      owl:Class ;
-        rdfs:label       "PipingComponent"@en ;
-        rdfs:subClassOf  :SensingLocation , :PipingNetworkSegmentItem , :PipingNodeOwner , :PipingSourceItem , :PipingTargetItem .
-
-:Positioner  a            owl:Class ;
-        rdfs:comment      "A positioner."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/Positioner"^^xsd:anyURI ;
-        rdfs:label        "Positioner"@en .
-
-:ProcessControlFunction
-        a                 owl:Class ;
-        rdfs:comment      "A requirement for control structures relating to Process Engineering."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/ProcessControlFunction"^^xsd:anyURI ;
-        rdfs:label        "ProcessControlFunction"@en ;
-        rdfs:subClassOf   :ProcessInstrumentationFunction .
-
-:RotaryMixer  a           owl:Class ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/RotaryMixer"^^xsd:anyURI ;
-        rdfs:label        "RotaryMixer"@en ;
-        rdfs:subClassOf   :Mixer .
-
-:SignalLineFunction  a    owl:Class ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/SignalLineFunction"^^xsd:anyURI ;
-        rdfs:label        "SignalLineFunction"@en ;
-        rdfs:subClassOf   :SignalConveyingFunction .
-
-:CapillarySignalConveying
-        a                 owl:NamedIndividual , :SignalConveyingTypeSpecialization ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/CapillarySignalConveying"^^xsd:anyURI ;
-        rdfs:label        "capillary"@en .
-
-:ConductedRadiationSignalConveying
-        a                 owl:NamedIndividual , :SignalConveyingTypeSpecialization ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/ConductedRadiationSignalConveying"^^xsd:anyURI ;
-        rdfs:label        "conducted radiation"@en .
-
-:ControlPanel  a          owl:NamedIndividual , :LocationSpecialization ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS874124"^^xsd:anyURI ;
-        rdfs:label        "panel"@en .
-
-:ElectricalSignalConveying
-        a                 owl:NamedIndividual , :SignalConveyingTypeSpecialization ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/ElectricalSignalConveying"^^xsd:anyURI ;
-        rdfs:label        "electrical"@en .
-
-:GmpRelevantFunction  a   owl:NamedIndividual , :GmpRelevanceClassification ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/GmpRelevantFunction"^^xsd:anyURI ;
-        rdfs:label        "GMP relevant"@en .
-
-:GuaranteedSupplyFunction
-        a                 owl:NamedIndividual , :GuaranteedSupplyFunctionSpecialization ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/NonGuaranteedSupplyFunction"^^xsd:anyURI ;
-        rdfs:label        "no guaranteed supply"@en .
-
-:HydraulicSignalConveying
-        a                 owl:NamedIndividual , :SignalConveyingTypeSpecialization ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/HydraulicSignalConveying"^^xsd:anyURI ;
-        rdfs:label        "hydraulic"@en .
-
-:NonGmpRelevantFunction
-        a                 owl:NamedIndividual , :GmpRelevanceClassification ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/NonGmpRelevantFunction"^^xsd:anyURI ;
-        rdfs:label        "not GMP relevant"@en .
-
-:NonGuaranteedSupplyFunction
-        a                 owl:NamedIndividual , :GuaranteedSupplyFunctionSpecialization ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/GuaranteedSupplyFunction"^^xsd:anyURI ;
-        rdfs:label        "guaranteed supply"@en .
-
-:NonQualityRelevantFunction
-        a                 owl:NamedIndividual , :QualityRelevanceSpecialization ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/NonQualityRelevantFunction"^^xsd:anyURI ;
-        rdfs:label        "not quality relevant"@en .
-
-:PneumaticSignalConveying
-        a                 owl:NamedIndividual , :SignalConveyingTypeSpecialization ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/PneumaticSignalConveying"^^xsd:anyURI ;
-        rdfs:label        "pneumatic"@en .
-
-:QualityRelevantFunction
-        a                 owl:NamedIndividual , :QualityRelevanceSpecialization ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/QualityRelevantFunction"^^xsd:anyURI ;
-        rdfs:label        "quality relevant"@en .
-
-:StatusHighHighHighPort
-        a                 owl:NamedIndividual , :PortStatusSpecialization ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/StatusHighHighHighPort"^^xsd:anyURI ;
-        rdfs:label        "HHH"@en .
-
-:StatusHighHighPort  a    owl:NamedIndividual , :PortStatusSpecialization ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS323099"^^xsd:anyURI ;
-        rdfs:label        "HH"@en .
-
-:StatusHighPort  a        owl:NamedIndividual , :PortStatusSpecialization ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS323144"^^xsd:anyURI ;
-        rdfs:label        "H"@en .
-
-:StatusLowLowLowPort  a   owl:NamedIndividual , :PortStatusSpecialization ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/StatusLowLowLowPort"^^xsd:anyURI ;
-        rdfs:label        "LLL"@en .
-
-:StatusLowLowPort  a      owl:NamedIndividual , :PortStatusSpecialization ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS323189"^^xsd:anyURI ;
-        rdfs:label        "LL"@en .
-
-:StatusLowPort  a         owl:NamedIndividual , :PortStatusSpecialization ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS323234"^^xsd:anyURI ;
-        rdfs:label        "L"@en .
-
-:hasShutOffValveReference
-        a                 owl:ObjectProperty ;
-        rdfs:domain       :ActuatingSystem ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/ShutOffValveReference"^^xsd:anyURI ;
-        rdfs:label        "has ShutOffValveReference"@en ;
-        rdfs:range        :hasShutOffValveReference .
-
-:hasControlledActuator
-        a            owl:ObjectProperty ;
-        rdfs:domain  :ActuatingSystem ;
-        rdfs:label   "has ControlledActuator"@en ;
-        rdfs:range   :ControlledActuator .
-
-:PipeFitting  a           owl:Class ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/PipeFitting"^^xsd:anyURI ;
-        rdfs:label        "PipeFitting"@en ;
-        rdfs:subClassOf   :PipingComponent .
-
-:SafetyValveOrFitting
-        a                 owl:Class ;
-        rdfs:comment      "A safety valve or fitting."@en ;
-        rdfs:isDefinedBy  "http://sandbox.dexpi.org/rdl/SafetyValveOrFitting"^^xsd:anyURI ;
-        rdfs:label        "SafetyValveOrFitting"@en ;
-        rdfs:subClassOf   :PipingComponent .
-
-:CheckValve  a            owl:Class ;
-        rdfs:comment      "A valve that permits fluid to flow in one direction only"@en ;
-        rdfs:isDefinedBy  "http://data.posccaesar.org/rdl/RDS292229"^^xsd:anyURI ;
-        rdfs:label        "CheckValve"@en ;
-        rdfs:subClassOf   :PipingComponent .
 :partOfGroup rdf:type owl:AnnotationProperty ;
         rdfs:label "Part of Group"@en ;
         rdfs:comment "An annotation property to group related properties."@en .
-:GenericAttributes a owl:Class .
+
+:GenericAttributes rdf:type owl:Class ;
         rdfs:label "GenericAttributes"@en ;
         rdfs:comment "A group of properties related to the generic attributes collection."@en .
-:nominalCapacityVolume a owl:ObjectProperty ;
-        :partOfGroup :GenericAttributes ; 
-        rdfs:isDefinedBy "" .
-:tagName a owl:ObjectProperty ;
-        :partOfGroup :GenericAttributes ; 
-        rdfs:isDefinedBy "" .      
- 
+
+:ConceptualModel a owl:Class ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS7151797"^^xsd:anyURI .
+
+:TaggedPlantItem a owl:Class ;
+        rdfs:label "TaggedPlantItem of a conceptual model"@en .
+
+:hasTaggedPlantItem a owl:ObjectProperty ;
+        rdfs:label "TaggedPlantItems"@en ;
+        rdfs:domain :ConceptualModel ;
+        rdfs:range :TaggedPlantItem .
+
+:ProcessInstrumentationFunction a owl:Class ;
+        rdfs:comment "A requirement for instrumentation and/or control structures relating to Process Engineering."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction"^^xsd:anyURI ;
+        rdfs:label "ProcessInstrumentationFunction"@en ;
+        rdfs:subClassOf :SignalConveyingFunctionSource, :SignalConveyingFunctionTarget, :TechnicalItem .
+
+:hasProcessInstrumentationFunction a owl:ObjectProperty ;
+        rdfs:label "ProcessInstrumentationFunctions"@en ;
+        rdfs:domain :ConceptualModel, :InstrumentationLoopFunction ;
+        rdfs:range :ProcessInstrumentationFunction .
+
+:actuatingFunctionNumber a owl:DatatypeProperty ;
+        rdfs:comment "An identifier for the ActuatingFunction. It usually contains the identifier of the ProcessInstrumentationFunction that includes the ActuatingFunction (see ProcessInstrumentationFunctionNumberAssign-\nmentClass)."@en ;
+        rdfs:domain :ActuatingFunction ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/ActuatingFunctionNumber"^^xsd:anyURI ;
+        rdfs:label "ActuatingFunctionNumber"@en ;
+        rdfs:range xsd:string .
+
+:actuatingSystemNumber a owl:DatatypeProperty ;
+        rdfs:comment "The number of the ActuatingSystem"@en ;
+        rdfs:domain :ActuatingSystem ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/ActuatingSystemNumber"^^xsd:anyURI ;
+        rdfs:label "ActuatingSystemNumber"@en ;
+        rdfs:range xsd:string .
+
+:hasActuatingSystem a owl:ObjectProperty ;
+        rdfs:comment "same as \"Systems\" for ActuatingFunction"@en ;
+        rdfs:domain :ConceptualModel ;
+        rdfs:label "ActuatingSystems"@en ;
+        rdfs:range :ActuatingSystem ;
+        owl:equivalentProperty :Systems .
+
+:Chamber a owl:Class ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS903151421"^^xsd:anyURI ;
+        rdfs:label "Chamber"@en .
+
+:ControlledActuator a owl:Class ;
+        rdfs:comment "A transducer that is intended to convert energy (electric, mechanical, pneumatic or hydraulic) from an external source into kinetic energy (motion) in response to a signal or or power input."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/ControlledActuator"^^xsd:anyURI ;
+        rdfs:label "ControlledActuator"@en .
+
+:instrumentationLoopFunctionNumber a owl:DatatypeProperty ;
+        rdfs:comment "The identification number of the InstrumentationLoopFunction."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/InstrumentationLoopFunctionNumber"^^xsd:anyURI ;
+        rdfs:label "InstrumentationLoopFunctionNumber"@en .
+
+:hasItem a owl:ObjectProperty ;
+        rdfs:domain :PipingNetworkSegment ;
+        rdfs:label "has Item"@en ;
+        rdfs:range :PipingNetworkSegmentItem .
+
+:LocationSpecialization a owl:Class ;
+        rdfs:comment "A specialization indicating the location of the ProcessInstrumentationFunction."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/LocationSpecialization"^^xsd:anyURI ;
+        rdfs:label "LocationSpecialization"@en ;
+        rdfs:subClassOf :AttributeType .
+
+:hasNode a owl:ObjectProperty ;
+        rdfs:domain :Nozzle, :PipingNodeOwner ;
+        rdfs:label "has Node"@en ;
+        rdfs:range :PipingNode .
+
+:hasNozzle a owl:ObjectProperty ;
+        rdfs:domain :NozzleOwner ;
+        rdfs:label "has Nozzle"@en ;
+        rdfs:range :Nozzle .
+
+:pipingClassCode a owl:DatatypeProperty ;
+        rdfs:domain :PipingNetworkSystem, :ShutOffValve ;
+        rdfs:label "PipingClassCode"@en ;
+        rdfs:range xsd:string .
+
+:pipingComponentName a owl:DatatypeProperty ;
+        rdfs:domain :ShutOffValve ;
+        rdfs:label "PipingComponentName"@en ;
+        rdfs:range xsd:string .
+
+:pipingComponentNumber a owl:DatatypeProperty ;
+        rdfs:domain :ShutOffValve ;
+        rdfs:label "PipingComponentNumber"@en ;
+        rdfs:range xsd:string .
+
+:hasPipingNetworkSystem a owl:ObjectProperty ;
+        rdfs:domain :ConceptualModel ;
+        rdfs:label "has PipingNetworkSystem"@en ;
+        rdfs:range :PipingNetworkSystem .
+
+:processInstrumentationFunctionCategory a owl:DatatypeProperty ;
+        rdfs:comment "The function category of the ProcessInstrumentationFunction. The value is a string, typically one or two letters. Recent standards for PIDs normally enforce a single letter from a fixed list. However, there are no formal DEXPI restrictions for valid strings."@en ;
+        :partOfGroup :GenericAttributes ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategory"^^xsd:anyURI ;
+        rdfs:label "ProcessInstrumentationFunctionCategory"@en ;
+        rdfs:range xsd:string .
+
+:processInstrumentationFunctionNumber a owl:DatatypeProperty ;
+        rdfs:comment "A unique identifier for the ProcessInstrumentationFunction. If the ProcessInstrumentationFunction is part of a InstrumentationLoopFunction, the identifier of the ProcessInstrumentationFunction usually contains the identifier of the InstrumentationLoopFunction (see InstrumentationLoopFunctionNumber)."@en ;
+        :partOfGroup :GenericAttributes ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumber"^^xsd:anyURI ;
+        rdfs:label "ProcessInstrumentationFunctionNumber"@en ;
+        rdfs:range xsd:string .
+
+:processInstrumentationFunctions a owl:DatatypeProperty ;
+        rdfs:comment "Additional functions of the ProcessInstrumentationFunction (i.e., in addition to the function category, see ProcessInstrumentationFunctionCategory)."@en ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        :partOfGroup :GenericAttributes ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctions"^^xsd:anyURI ;
+        rdfs:label "ProcessInstrumentationFunctions"@en ;
+        rdfs:range xsd:string .
+
+:processSignalGeneratingFunctionNumber a owl:DatatypeProperty ;
+        rdfs:comment "An identifier for the ProcessSignalGeneratingFunction. It usually contains the identifier of the ProcessInstrumentationFunction that includes the ProcessSignalGeneratingFunction (see ProcessInstrumentationFunctionNumber)."@en ;
+        rdfs:domain :ProcessSignalGeneratingFunction ;
+        :partOfGroup :GenericAttributes ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunctionNumber"^^xsd:anyURI ;
+        rdfs:label "ProcessSignalGeneratingFunctionNumber"@en ;
+        rdfs:range xsd:string .
+
+:hasPropertyBreak a owl:ObjectProperty ;
+        rdfs:domain :PipingNetworkSystem ;
+        rdfs:label "PropertyBreaks"@en ;
+        rdfs:range :PropertyBreak .
+
+:segmentNumber a owl:DatatypeProperty ;
+        rdfs:domain :PipingNetworkSegment ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/SegmentNumber"^^xsd:anyURI ;
+        rdfs:label "SegmentNumber"@en ;
+        rdfs:range xsd:string .
+
+:hasSegment a owl:ObjectProperty ;
+        rdfs:domain :PipingNetworkSystem ;
+        rdfs:label "has Segement"@en ;
+        rdfs:range :PipingNetworkSegment .
+
+:SensingLocation a owl:Class ;
+        rdfs:label "SensingLocation"@en .
+
+:hasSignalConveyingFunction a owl:ObjectProperty ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:label "has SignalConveyingFunction"@en ;
+        rdfs:range :SignalConveyingFunction .
+
+:hasSource a owl:ObjectProperty ;
+        rdfs:domain :SignalConveyingFunction ;
+        rdfs:label "has Source"@en ;
+        rdfs:range :SignalConveyingFunctionSource .
+
+:hasSourceItem a owl:ObjectProperty ;
+        rdfs:domain :PipingNetworkSegment, :PipingConnection ;
+        rdfs:label "has SourceItem"@en ;
+        rdfs:range :PipingSourceItem .
+
+:hasSourceNode a owl:ObjectProperty ;
+        rdfs:domain :PipingNetworkSegment, :PipingConnection ;
+        rdfs:label "has SourceNode"@en ;
+        rdfs:range :PipingNode .
+
+:subTagName a owl:DatatypeProperty ;
+        rdfs:domain :Nozzle ;
+        rdfs:label "SubTagName"@en ;
+        rdfs:range xsd:string .
+
+:tagName a owl:DatatypeProperty ;
+        rdfs:comment "The tag number of the TaggedPlantItem. See also TagNamePrefix, TagNameSequenceNumber, and TagNameSuffix."@en ;
+        :partOfGroup :GenericAttributes ;
+        rdfs:domain :TechnicalItem ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/TagName"^^xsd:anyURI ;
+        rdfs:label "TagName"@en ;
+        rdfs:range xsd:string .
+
+:tagNamePrefix a owl:DatatypeProperty ;
+        rdfs:comment "The prefix part of the tag number of the TaggedPlantItem. For example, the prefix of the tag number ”P4714-A” is ”P”. The prefix often indicates the type of the equipment item, e.g., ”P” can indicate a pump. See also TagName."@en ;
+        rdfs:domain :TechnicalItem ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/TagNamePrefix"^^xsd:anyURI ;
+        rdfs:label "TagNamePrefix"@en ;
+        rdfs:range xsd:string .
+
+:tagNameSequenceNumber a owl:DatatypeProperty ;
+        rdfs:comment "The sequence number part of the tag number of the TaggedPlantItem. For example, the sequence number of the tag number ”P4714-A” is ”4714”."@en ;
+        rdfs:domain :TechnicalItem ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/TagNameSequenceNumber"^^xsd:anyURI ;
+        rdfs:label "TagNameSequenceNumber"@en ;
+        rdfs:range xsd:string .
+
+:tagNameSuffix a owl:DatatypeProperty ;
+        rdfs:comment "The suffix part of the tag number of an TaggedPlantItem item. For example, the suffix of the tag number ”P4714-A” is ”A”."@en ;
+        rdfs:domain :TechnicalItem ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/TagNameSuffix"^^xsd:anyURI ;
+        rdfs:label "TagNameSuffix"@en ;
+        rdfs:range xsd:string .
+
+:hasTarget a owl:ObjectProperty ;
+        rdfs:domain :SignalConveyingFunction ;
+        rdfs:label "has Target"@en ;
+        rdfs:range :SignalConveyingFunctionTarget .
+
+:hasTargetItem a owl:ObjectProperty ;
+        rdfs:domain :PipingNetworkSegment, :PipingConnection ;
+        rdfs:label "has TargetItem"@en ;
+        rdfs:range :PipingTargetItem .
+
+:hasTargetNode a owl:ObjectProperty ;
+        rdfs:domain :PipingNetworkSegment, :PipingConnection ;
+        rdfs:label "has TargetNode"@en ;
+        rdfs:range :PipingNode .
+
+:hasValve a owl:ObjectProperty ;
+        rdfs:domain :hasShutOffValveReference ;
+        rdfs:label "has Valve"@en ;
+        rdfs:range :ShutOffValve .
+
+:ActuatingFunction a owl:Class ;
+        rdfs:label "ActuatingFunction"@en ;
+        rdfs:subClassOf :SignalConveyingFunctionSource, :SignalConveyingFunctionTarget, :TechnicalItem .
+
+:ActuatingSystem a owl:Class ;
+        rdfs:isDefinedBy "An assembly of artefacts that is designed to fulfill an ActuatingFunction."@en, "http://sandbox.dexpi.org/rdl/ActuatingSystem"^^xsd:anyURI ;
+        rdfs:label "ActuatingSystem"@en ;
+        rdfs:subClassOf :TechnicalItem .
+
+:BallValve a owl:Class ;
+        rdfs:comment "A rotary valve that has a ball closure member"@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS416654"^^xsd:anyURI ;
+        rdfs:label "BallValve"@en ;
+        rdfs:subClassOf :ShutOffValve .
+
+:BlindFlange a owl:Class ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS414719"^^xsd:anyURI ;
+        rdfs:label "BlindFlange"@en ;
+        rdfs:subClassOf :PipeFitting .
+
+:ButterflyValve a owl:Class ;
+        rdfs:comment "A rotary valve that has a closure member of a disc type with a shaft parallel, or near parallel, to the plane of the disc, with an axis of rotation transverse to the flow direction"@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS416609"^^xsd:anyURI ;
+        rdfs:label "ButterflyValve"@en ;
+        rdfs:subClassOf :ShutOffValve .
+
+:CentrifugalPump a owl:Class ;
+        rdfs:comment "A dynamic pump utilizing impellers provided with vanes generating centrifugal force to achieve the required pressure head"@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS416834"^^xsd:anyURI ;
+        rdfs:label "CentrifugalPump"@en ;
+        rdfs:subClassOf :Pump .
+
+:DirectPipingConnection a owl:Class ;
+        rdfs:comment "A direct connection between two piping items, i.e. a connection that is not realized by a pipe."@en ;
+        rdfs:label "DirectPipingConnection"@en ;
+        rdfs:subClassOf :PipingConnection .
+
+:GlobeValve a owl:Class ;
+        rdfs:comment "A valve that is a valve where the closure member is a disc or piston operating with linear motion normal to the flat or shaped seat"@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS416204"^^xsd:anyURI ;
+        rdfs:label "GlobeValve"@en ;
+        rdfs:subClassOf :ShutOffValve .
+
+:InstrumentationLoopFunction a owl:Class ;
+        rdfs:comment "An identified collection of related ProcessInstrumentationFunctions that interact for a known purpose."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/InstrumentationLoopFunction"^^xsd:anyURI ;
+        rdfs:label "InstrumentationLoopFunction"@en ;
+        rdfs:subClassOf :TechnicalItem .
+
+:MeasuringLineFunction a owl:Class ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/MeasuringLineFunction"^^xsd:anyURI ;
+        rdfs:label "MeasuringLineFunction"@en ;
+        rdfs:subClassOf :SignalConveyingFunction .
+
+:Nozzle a owl:Class ;
+        rdfs:comment "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)."@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS415214"^^xsd:anyURI ;
+        rdfs:label "Nozzle"@en .
+
+:Pipe a owl:Class ;
+        rdfs:comment "An elementary piece of piping, i.e., not interrupted by any item."@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS421199"^^xsd:anyURI ;
+        rdfs:label "Pipe"@en ;
+        rdfs:subClassOf :PipingConnection .
+
+:PipeReducer a owl:Class ;
+        rdfs:comment "An ’artefact’ that has different nominal pipe size at the two ends, intended to connect pipes or piping components"@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS416294"^^xsd:anyURI ;
+        rdfs:label "PipeReducer"@en ;
+        rdfs:subClassOf :PipeFitting .
+
+:PipeTee a owl:Class ;
+        rdfs:comment "An ’artefact’ that has three piping ends in T-shape, including a branch at 90 degrees"@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS427724"^^xsd:anyURI ;
+        rdfs:label "PipeTee"@en ;
+        rdfs:subClassOf :PipeFitting .
+
+:PipingNetworkSegment a owl:Class ;
+        rdfs:comment "The piping limited by a Node and a Break, Node and Connector, two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)."@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS267704"^^xsd:anyURI ;
+        rdfs:label "PipingNetworkSegment"@en ;
+        rdfs:subClassOf :SensingLocation .
+
+:PipingNetworkSystem a owl:Class ;
+        rdfs:comment "A fluid system of interconnected piping network branches limited by Unit Operation Inlet/Out-let and Piping Network Terminators. In this context Piping includes e.g. plumbing and tubing (from\nhttp://data.posccaesar.org/rdl/RDS270359)."@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS270359"^^xsd:anyURI ;
+        rdfs:label "PipingNetworkSystem"@en ;
+        rdfs:subClassOf :TechnicalItem .
+
+:PipingNode a owl:Class ;
+        rdfs:comment "A possible connection point for a PipingConnection."@en ;
+        rdfs:label "PipingNode"@en .
+
+:PlantModel a owl:Class ;
+        rdfs:label "PlantModel"@en .
+
+:PlateAndShellHeatExchanger a owl:Class ;
+        rdfs:comment "A corrugated plate heat exchanger that has a corrugated plate pack inside a shell"@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS441719"^^xsd:anyURI ;
+        rdfs:label "PlateAndShellHeatExchanger"@en ;
+        rdfs:subClassOf :HeatExchanger .
+
+:ProcessSignalGeneratingFunction a owl:Class ;
+        rdfs:label "ProcessSignalGeneratingFunction"@en ;
+        rdfs:subClassOf :SignalConveyingFunctionSource, :TechnicalItem .
+
+:PropertyBreak a owl:Class ;
+        rdfs:comment "A symbol indicating a change in the piping properties."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/PropertyBreak"^^xsd:anyURI ;
+        rdfs:label "PropertyBreak"@en ;
+        rdfs:subClassOf :PipingNodeOwner, :PipingSourceItem, :PipingTargetItem .
+
+:ReciprocatingPump a owl:Class ;
+        rdfs:comment "a positive displacement pump which contains a displacing element intended to be moved in a reciprocating movement to exert pressure on a fluid, typically moving within a cylindrical space"@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS416969"^^xsd:anyURI ;
+        rdfs:label "ReciprocatingPump"@en ;
+        rdfs:subClassOf :Pump .
+
+:ShellAndTubeHeatExchanger a owl:Class ;
+        rdfs:comment "A tubular heat exchanger in which a tube bundle is surrounded by a shell"@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS419084"^^xsd:anyURI ;
+        rdfs:label "ShellAndTubeHeatExchanger"@en ;
+        rdfs:subClassOf :HeatExchanger .
+
+:SignalConveyingFunction a owl:Class ;
+        rdfs:comment "A function for conveying a signal."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/SignalConveyingFunction"^^xsd:anyURI ;
+        rdfs:label "SignalConveyingFunction"@en .
+
+:SpringLoadedGlobeSafetyValve a owl:Class ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/SpringLoadedGlobeSafetyValve"^^xsd:anyURI ;
+        rdfs:label "A spring-loaded globe safety valve."@en, "SpringLoadedGlobeSafetyValve"@en ;
+        rdfs:subClassOf :SafetyValveOrFitting .
+
+:SwingCheckValve a owl:Class ;
+        rdfs:comment "A check valve that is a check valve where the closure member is a disc which swings freely on a hinge and which opens automatically when flow is established and closes automatically when flow ceases or is reversed"@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS610424"^^xsd:anyURI ;
+        rdfs:label "SwingCheckValve"@en ;
+        rdfs:subClassOf :CheckValve .
+
+:Tank a owl:Class ;
+        rdfs:comment "A vessel intended to contain fluid for storage. Typically a receiving or collecting function for further distribution. Typically with a vertical and cylindrical or square shape and a flat or conical bottom (from http://data.posccaesar.org/rdl/RDS445139)."@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS445139"^^xsd:anyURI ;
+        rdfs:label "Tank"@en ;
+        rdfs:subClassOf :Vessel .
+
+:hasSystem a owl:ObjectProperty ;
+        rdfs:comment "same as ActuatingSystems for Plant"@en ;
+        rdfs:domain :ActuatingFunction ;
+        rdfs:label "has System"@en ;
+        rdfs:range :ActuatingSystem .
+
+:PipingNetworkSegmentItem a owl:Class ;
+        rdfs:label "PipingNetworkSegmentItem"@en .
+
+:PipingNodeOwner a owl:Class ;
+        rdfs:comment "An object that can have PipingNodes."@en ;
+        rdfs:label "PipingNodeOwner"@en .
+
+:Equipment a owl:Class ;
+        rdfs:comment "A piece of equipment."@en ;
+        rdfs:label "Equipment"@en ;
+        rdfs:subClassOf :TaggedPlantItem, :ChamberOwner, :TechnicalItem, :NozzleOwner .
+
+:SignalConveyingFunctionSource a owl:Class ;
+        rdfs:label "SignalConveyingFunctionSource"@en .
+
+:PipingConnection a owl:Class ;
+        rdfs:comment "An elementary connection between two piping items."@en ;
+        rdfs:label "PipingConnection"@en ;
+        rdfs:subClassOf :SensingLocation, :PipingNetworkSegmentItem, :PipingNodeOwner, :PipingSourceItem, :PipingTargetItem .
+
+:PipingSourceItem a owl:Class ;
+        rdfs:label "PipingSourceItem"@en .
+
+:SignalConveyingFunctionTarget a owl:Class ;
+        rdfs:label "SignalConveyingFunctionTarget"@en .
+
+:PipingTargetItem a owl:Class ;
+        rdfs:label "PipingTargetItem"@en .
+
+:ShutOffValve a owl:Class ;
+        rdfs:label "ShutOffValve"@en ;
+        rdfs:subClassOf :PipingComponent .
+
+:hasActuatingFunction a owl:ObjectProperty ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:label "has ActuatingFunction"@en ;
+        rdfs:range :ActuatingFunction .
+
+:hasActuatingLocation a owl:ObjectProperty ;
+        rdfs:domain :ActuatingFunction ;
+        rdfs:label "has ActuatingLocation"@en ;
+        rdfs:range :PipingNetworkSegment .
+
+:hasAgitator a owl:ObjectProperty ;
+        rdfs:domain :Vessel ;
+        rdfs:label "has Agitator"@en ;
+        rdfs:range :Agitator .
+
+:Vessel a owl:Class ;
+        rdfs:comment "A container intended for storage and/or processing of fluids (from http://data.posccaesar.org/rdl/RDS414674)."@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS414674"^^xsd:anyURI ;
+        rdfs:label "Vessel"@en ;
+        rdfs:subClassOf :Equipment .
+
+:Agitator a owl:Class ;
+        rdfs:label "Agitator"@en ;
+        rdfs:subClassOf :Equipment .
+
+:hasAttributeType a owl:ObjectProperty ;
+        rdfs:isDefinedBy "jmr"@en ;
+        rdfs:label "has AttributeType"@en .
+
+:hasChamber a owl:ObjectProperty ;
+        rdfs:domain :Nozzle, :AgitatorRotor, :ChamberOwner ;
+        rdfs:label "has Chambers"@en ;
+        rdfs:range :Chamber .
+
+:AgitatorRotor a owl:Class ;
+        rdfs:comment "An agitator rotor."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/AgitatorRotor"^^xsd:anyURI ;
+        rdfs:label "AgitatorRotor"@en .
+
+:ChamberOwner a owl:Class ;
+        rdfs:label "ChamberOwner"@en .
+
+:hasConnection a owl:ObjectProperty ;
+        rdfs:domain :PipingNetworkSegment ;
+        rdfs:label "has Connection"@en ;
+        rdfs:range :PipingConnection .
+
+:hasGmpRelevanceSpecialization a owl:ObjectProperty ;
+        rdfs:comment "A classification indicating if the ProcessInstrumentationFunction is relevant for GMP (good manufacturing practise)."@en ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/GmpRelevanceSpecialization"^^xsd:anyURI ;
+        rdfs:label "has GmpRelevanceSpecialization"@en ;
+        rdfs:range :GmpRelevanceClassification ;
+        rdfs:subPropertyOf :hasAttributeType .
+
+:GmpRelevanceClassification a owl:Class ;
+        rdfs:label "GmpRelevanceClassification"@en ;
+        rdfs:subClassOf :AttributeType .
+
+:hasGuaranteedSupplyFunctionClassification a owl:ObjectProperty ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:label "has GuaranteedSupplyFunctionClassification"@en ;
+        rdfs:range :GuaranteedSupplyFunctionSpecialization ;
+        rdfs:subPropertyOf :hasAttributeType .
+
+:GuaranteedSupplyFunctionSpecialization a owl:Class ;
+        rdfs:comment "A classification indicating if the ProcessInstrumentationFunction is a guaranteed supply function."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/GuaranteedSupplyFunctionSpecialization"^^xsd:anyURI ;
+        rdfs:label "GuaranteedSupplyFunctionSpecialization"@en ;
+        rdfs:subClassOf :AttributeType .
+
+:hasInstrumentationLoopFunction a owl:ObjectProperty ;
+        rdfs:domain :Plant ;
+        rdfs:label "has InstrumentationLoopFunction"@en ;
+        rdfs:range :InstrumentationLoopFunction .
+
+:hasLocationClassification a owl:ObjectProperty ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:label "has LocationClassification"@en ;
+        rdfs:range :LocationSpecialization ;
+        rdfs:subPropertyOf :hasAttributeType .
+
+:hasMetaData a owl:ObjectProperty ;
+        rdfs:label "has MetaData"@en ;
+        rdfs:range :MetaData .
+
+:MetaData a owl:Class ;
+        rdfs:comment "A container for meta data about a PlantModel."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/MetaData"^^xsd:anyURI ;
+        rdfs:label "MetaData"@en .
+
+:hasPortStatusClassification a owl:ObjectProperty ;
+        rdfs:domain :SignalConveyingFunction ;
+        rdfs:label "has PortStatusClassification"@en ;
+        rdfs:range :PortStatusSpecialization ;
+        rdfs:subPropertyOf :hasAttributeType .
+
+:PortStatusSpecialization a owl:Class ;
+        rdfs:comment "A classification indicating the port status of the SignalConveyingFunction."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/PortStatusSpecialization"^^xsd:anyURI ;
+        rdfs:label "PortStatusSpecialization"@en ;
+        rdfs:subClassOf :AttributeType .
+
+:hasPrimaryElement a owl:ObjectProperty ;
+        rdfs:domain :ProcessSignalGeneratingSystem ;
+        rdfs:label "PrimaryElement"@en ;
+        rdfs:range :PrimaryElement .
+
+:ProcessSignalGeneratingSystem a owl:Class ;
+        rdfs:comment "An assembly of artefacts that is designed to fulfill one or more ProcessSignalGeneratingFunctions."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingSystem"^^xsd:anyURI ;
+        rdfs:label "ProcessSignalGeneratingSystem"@en ;
+        rdfs:subClassOf :TechnicalItem .
+
+:PrimaryElement a owl:Class ;
+        rdfs:label "PrimaryElement"@en .
+
+:hasProcessSignalGeneratingFunction a owl:ObjectProperty ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:label "has ProcessSignalGeneratingFunction"@en ;
+        rdfs:range :ProcessSignalGeneratingFunction .
+
+:hasProcessSignalGeneratingSystem a owl:ObjectProperty ;
+        rdfs:comment "same as \"Systems\" for ProcessSignalGeneratingFunction"@en ;
+        rdfs:domain :Plant, :ProcessSignalGeneratingFunction ;
+        rdfs:label "has ProcessSignalGeneratingSystem"@en ;
+        rdfs:range :ProcessSignalGeneratingSystem .
+
+:hasQualityRelevanceClassification a owl:ObjectProperty ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:label "has QualityRelevanceClassification"@en ;
+        rdfs:range :QualityRelevanceSpecialization ;
+        rdfs:subPropertyOf :hasAttributeType .
+
+:QualityRelevanceSpecialization a owl:Class ;
+        rdfs:comment "A classification indicating if the ProcessInstrumentationFunction is quality relevant."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/QualityRelevanceSpecialization"^^xsd:anyURI ;
+        rdfs:label "QualityRelevanceSpecialization"@en ;
+        rdfs:subClassOf :AttributeType .
+
+:hasRotor a owl:ObjectProperty ;
+        rdfs:domain :Agitator ;
+        rdfs:label "has Rotor"@en ;
+        rdfs:range :AgitatorRotor .
+
+:hasSensingLocation a owl:ObjectProperty ;
+        rdfs:domain :ProcessSignalGeneratingFunction ;
+        rdfs:label "has SensingLocation"@en ;
+        rdfs:range :SensingLocation .
+
+:hasSignalConveyingTypeClassification a owl:ObjectProperty ;
+        rdfs:domain :SignalConveyingFunction ;
+        rdfs:label "has SignalConveyingTypeClassification"@en ;
+        rdfs:range :SignalConveyingTypeSpecialization ;
+        rdfs:subPropertyOf :hasAttributeType .
+
+:SignalConveyingTypeSpecialization a owl:Class ;
+        rdfs:comment "A classification indicating the signal conveying type of the SignalConveyingFunction."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/SignalConveyingTypeSpecialization"^^xsd:anyURI ;
+        rdfs:label "SignalConveyingTypeSpecialization"@en ;
+        rdfs:subClassOf :AttributeType .
+
+:hasStructureItem a owl:ObjectProperty ;
+        rdfs:label "has StructureItems"@en ;
+        rdfs:range :PlantStructureItem .
+
+:PlantStructureItem a owl:Class ;
+        rdfs:label "PlantStructureItem"@en .
+
+:hasTransmitter a owl:ObjectProperty ;
+        rdfs:domain :ProcessSignalGeneratingSystem ;
+        rdfs:label "has Transmitter"@en ;
+        rdfs:range :Transmitter .
+
+:Transmitter a owl:Class ;
+        rdfs:comment "A detecting instrument that generates a process variable signal and converts it into an output signal."@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS267929"^^xsd:anyURI ;
+        rdfs:label "Transmitter"@en .
+
+:deviceInformation a owl:DatatypeProperty ;
+        rdfs:comment "Device information the ProcessInstrumentationFunction, e.g., for a detector."@en ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/DeviceInformation"^^xsd:anyURI ;
+        rdfs:label "DeviceInformation"@en ;
+        rdfs:range xsd:string .
+
+:equipmentDescription a owl:DatatypeProperty ;
+        rdfs:comment "A short desciption of the Equipment in natural language. So far, there is no support for descriptions in different languages."@en ;
+        rdfs:domain :Equipment ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS2181987301"^^xsd:anyURI ;
+        rdfs:label "EquipmentDescription"@en ;
+        rdfs:range xsd:string .
+
+:heatTracingType a owl:DatatypeProperty ;
+        rdfs:domain :ShutOffValve ;
+        rdfs:label "HeatTracingType"@en ;
+        rdfs:range xsd:string .
+
+:panelIdentificationCode a owl:DatatypeProperty ;
+        rdfs:comment "The panel identification code of the ProcessInstrumentationFunction."@en ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/PanelIdentificationCode"^^xsd:anyURI ;
+        rdfs:label "PanelIdentificationCode"@en ;
+        rdfs:range xsd:string .
+
+:processInstrumentationFunctionModifier a owl:DatatypeProperty ;
+        rdfs:comment "The modifier of the ProcessInstrumentationFunction. The value is a string, typically a single letter, e.g., D for difference. So far, there are no formal DEXPI restrictions for valid strings."@en ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifier"^^xsd:anyURI ;
+        rdfs:label "ProcessInstrumentationFunctionModifier"@en ;
+        rdfs:range xsd:string .
+
+:processSignalGeneratingSystemNumber a owl:DatatypeProperty ;
+        rdfs:comment "The number of the ProcessSignalGeneratingSystem"@en ;
+        rdfs:domain :ProcessSignalGeneratingSystem ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingSystemNumber"^^xsd:anyURI ;
+        rdfs:label "ProcessSignalGeneratingSystemNumber"@en ;
+        rdfs:range xsd:string .
+
+:safetyRelevanceClass a owl:DatatypeProperty ;
+        rdfs:comment "The safety relevance class the ProcessInstrumentationFunction."@en ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/SafetyRelevanceClass"^^xsd:anyURI ;
+        rdfs:label "SafetyRelevanceClass"@en ;
+        rdfs:range xsd:string .
+
+:sensorType a owl:DatatypeProperty ;
+        rdfs:comment "The sensor type of the ProcessSignalGeneratingFunction."@en ;
+        rdfs:domain :ProcessSignalGeneratingFunction ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/SensorType"^^xsd:anyURI ;
+        rdfs:label "SensorType"@en ;
+        rdfs:range xsd:string .
+
+:signalPointNumber a owl:DatatypeProperty ;
+        rdfs:comment "The signal point number of the SignalConveyingFunction. Typical values are 1 to 6."@en ;
+        rdfs:domain :ProcessSignalGeneratingSystem ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/SignalPointNumber"^^xsd:anyURI ;
+        rdfs:label "SignalPointNumber"@en ;
+        rdfs:range xsd:string .
+
+:signalProcessControlFunctions a owl:DatatypeProperty ;
+        rdfs:comment "The process control functions of the SignalConveyingFunction. Values are combinations of characters."@en ;
+        rdfs:domain :ProcessSignalGeneratingSystem ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/SignalProcessControlFunctions"^^xsd:anyURI ;
+        rdfs:label "SignalProcessControlFunctions"@en ;
+        rdfs:range xsd:string .
+
+:TechnicalItem a owl:Class ;
+        rdfs:label "TechnicalItem"@en .
+
+:typicalInformation a owl:DatatypeProperty ;
+        rdfs:comment "Typical information about a TechnicalItem."@en ;
+        rdfs:domain :ActuatingSystem, :ProcessInstrumentationFunction, :ProcessSignalGeneratingSystem ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/TypicalInformation"^^xsd:anyURI ;
+        rdfs:label "TypicalInformation"@en ;
+        rdfs:range xsd:string .
+
+:vendorCompanyName a owl:DatatypeProperty ;
+        rdfs:comment "The vendor company name the ProcessInstrumentationFunction."@en ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/VendorCompanyName"^^xsd:anyURI ;
+        rdfs:label "VendorCompanyName"@en ;
+        rdfs:range xsd:string .
+
+:votingSystemRepresentation a owl:DatatypeProperty ;
+        rdfs:comment "A representation of the voting system of the ProcessInstrumentationFunction."@en ;
+        rdfs:domain :ProcessInstrumentationFunction ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/VotingSystemRepresentation"^^xsd:anyURI ;
+        rdfs:label "VotingSystemRepresentation"@en ;
+        rdfs:range xsd:string .
+
+:AngleBallValve a owl:Class ;
+        rdfs:comment "An angle ball valve."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/AngleBallValve"^^xsd:anyURI ;
+        rdfs:label "AngleBallValve"@en ;
+        rdfs:subClassOf :ShutOffValve .
+
+:AttributeType a owl:Class ;
+        rdfs:isDefinedBy "jmr"@en ;
+        rdfs:label "AttributeType"@en .
+
+:Pump a owl:Class ;
+        rdfs:comment "A physical object that is a driven piece of equipment in which energy is either constantly or periodically added to an amount of pumped liquid in order to increase the pressure required for the process\nin which the pump is in operation (from http://data.posccaesar.org/rdl/RDS327239)."@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS327239"^^xsd:anyURI ;
+        rdfs:label "Pump"@en ;
+        rdfs:subClassOf :Equipment .
+
+:NozzleOwner a owl:Class ;
+        rdfs:comment "An object that can have nozzles."@en ;
+        rdfs:label "NozzleOwner"@en .
+
+:HeatExchanger a owl:Class ;
+        rdfs:comment "An artefact that is intended to transfer heat from one object to another"@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS304199"^^xsd:anyURI ;
+        rdfs:label "HeatExchanger"@en ;
+        rdfs:subClassOf :Equipment .
+
+:Mixer a owl:Class ;
+        rdfs:label "Mixer"@en ;
+        rdfs:subClassOf :Equipment .
+
+:MixingElementAssembly a owl:Class .
+
+:PipingComponent a owl:Class ;
+        rdfs:label "PipingComponent"@en ;
+        rdfs:subClassOf :SensingLocation, :PipingNetworkSegmentItem, :PipingNodeOwner, :PipingSourceItem, :PipingTargetItem .
+
+:Positioner a owl:Class ;
+        rdfs:comment "A positioner."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/Positioner"^^xsd:anyURI ;
+        rdfs:label "Positioner"@en .
+
+:ProcessControlFunction a owl:Class ;
+        rdfs:comment "A requirement for control structures relating to Process Engineering."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/ProcessControlFunction"^^xsd:anyURI ;
+        rdfs:label "ProcessControlFunction"@en ;
+        rdfs:subClassOf :ProcessInstrumentationFunction .
+
+:RotaryMixer a owl:Class ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/RotaryMixer"^^xsd:anyURI ;
+        rdfs:label "RotaryMixer"@en ;
+        rdfs:subClassOf :Mixer .
+
+:SignalLineFunction a owl:Class ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/SignalLineFunction"^^xsd:anyURI ;
+        rdfs:label "SignalLineFunction"@en ;
+        rdfs:subClassOf :SignalConveyingFunction .
+
+:hasShutOffValveReference a owl:ObjectProperty ;
+        rdfs:domain :ActuatingSystem ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/ShutOffValveReference"^^xsd:anyURI ;
+        rdfs:label "has ShutOffValveReference"@en ;
+        rdfs:range :hasShutOffValveReference .
+
+:hasControlledActuator a owl:ObjectProperty ;
+        rdfs:domain :ActuatingSystem ;
+        rdfs:label "has ControlledActuator"@en ;
+        rdfs:range :ControlledActuator .
+
+:PipeFitting a owl:Class ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/PipeFitting"^^xsd:anyURI ;
+        rdfs:label "PipeFitting"@en ;
+        rdfs:subClassOf :PipingComponent .
+
+:SafetyValveOrFitting a owl:Class ;
+        rdfs:comment "A safety valve or fitting."@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/SafetyValveOrFitting"^^xsd:anyURI ;
+        rdfs:label "SafetyValveOrFitting"@en ;
+        rdfs:subClassOf :PipingComponent .
+
+:CheckValve a owl:Class ;
+        rdfs:comment "A valve that permits fluid to flow in one direction only"@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS292229"^^xsd:anyURI ;
+        rdfs:label "CheckValve"@en ;
+        rdfs:subClassOf :PipingComponent .
+
+:nominalCapacityVolume a owl:DatatypeProperty ;
+        :partOfGroup :GenericAttributes ;
+        rdfs:label "NominalCapacity(Volume)"@en ;
+        rdfs:isDefinedBy "http://sandbox.dexpi.org/rdl/NominalCapacityVolume"^^xsd:anyURI ;
+        rdfs:range xsd:string .

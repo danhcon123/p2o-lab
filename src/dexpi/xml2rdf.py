@@ -34,7 +34,7 @@ def capFirstS(text):
     else:
        return text[0].upper() + text[1:]
 
-def turtle_graph(graph, build: str):
+def rdf_graph(graph, build: str):
     rdf = Graph()
     EX = Namespace("http://example.org/")
     DEXPI = Namespace("http://www.dexpi.org#")
@@ -48,9 +48,7 @@ def turtle_graph(graph, build: str):
         return URIRef(EX[str(node)])
 
     for node, attrs in graph.nodes(data=True):
-        # subj = attrs.get("proteusId",node)
         subj = node
-        # rdf.add((URIRef(EX[subj]), RDF.type, EX.Node))
         for key, value in attrs.items():
             if key == "proteusId":
                 rdf.add((URIRef(EX[subj]), RDFS.label, Literal(value)))
@@ -132,9 +130,10 @@ def parseargs():
     p = argparse.ArgumentParser()
     p.add_argument("filename", help="Dateiname")
     group = p.add_mutually_exclusive_group()
-    group.add_argument("-s","--static",action="store_true",help="Erzeuge statische Visualisierung")
+    group.add_argument("-p","--plot",action="store_true",help="Erzeuge statische Visualisierung")
     group.add_argument("-i","--interactive",action="store_true",help="Erzeuge interactive Visualisierung (html-datei)")
-    p.add_argument("-t","--ttl", action="store_true", help="Erzeuge RDF Datei (.ttl)")
+    p.add_argument("-s","--svg",action="store_true",help="Erzeuge SVG-Datei für Diagram")
+    p.add_argument("-r","--rdf", action="store_true", help="Erzeuge RDF Datei (.ttl)")
     p.add_argument("-b","--build", default="build", help="Path for all the outputs")
  
     args = p.parse_args()
@@ -158,10 +157,10 @@ def main():
 
     if args.interactive:
         show_graph(graph, dexpi_model, args.build)
-    elif args.static:
+    elif args.plot:
         visualize_graph(graph)
-    if args.ttl:
-        turtle_graph(graph, args.build)
+    if args.rdf:
+        rdf_graph(graph, args.build)
 
 if __name__ == "__main__":
     main()
