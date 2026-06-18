@@ -9,11 +9,11 @@ from pydexpi.loaders.svg_loader import DrawDiagram
 
 # Path relative to dexpi_export.py
 # xml_path = Path("tests/dexpi/C01V04-VER.EX01.xml")
-<<<<<<< HEAD
-xml_path = Path("tests/dexpi_1/AEM_DEXPI_full_visual_v5_integrated_physical_instrumentation.xml")
+
+xml_path = Path("tests/dexpi_1/AEM_DEXPI_full_visual_v6_chamber_information_flow.xml")
 
 # SVG will be written here
-output_path = Path("output/AEM_DEXPI_full_visual_v5_integrated_physical_instrumentation.svg")
+output_path = Path("output/AEM_DEXPI_full_visual_v6_chamber_information_flow.svg")
 
 if not xml_path.exists():
     raise FileNotFoundError(f"XML file not found: {xml_path.resolve()}")
