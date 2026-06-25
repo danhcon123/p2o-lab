@@ -1,0 +1,30 @@
+PREFIX dexpi: <http://www.dexpi.org#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?nozzle_label ?node_label ?direction ?p ?other ?other_label
+WHERE {
+  VALUES ?nozzle_label {
+    "Nozzle-B001-E"
+    "Nozzle-B001-N"
+    "Nozzle-B001-NE"
+    "Nozzle-B001-W"
+  }
+
+  ?nozzle rdfs:label ?nozzle_label .
+  ?nozzle dexpi:hasNode ?node .
+  OPTIONAL { ?node rdfs:label ?node_label }
+
+  {
+    ?node ?p ?other .
+    BIND("node_to_other" AS ?direction)
+  }
+  UNION
+  {
+    ?other ?p ?node .
+    BIND("other_to_node" AS ?direction)
+  }
+
+  OPTIONAL { ?other rdfs:label ?other_label }
+}
+ORDER BY ?nozzle_label ?direction ?p
+LIMIT 300

@@ -1,0 +1,15 @@
+# What is connected to the SensingLocation?
+# Is there any relation to a Nozzle?
+PREFIX dexpi: <http://www.dexpi.org#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?sl ?label_sl ?p ?o ?label_o
+WHERE {
+  ?sgf dexpi:hasSensingLocation ?sl .
+  OPTIONAL { ?sl rdfs:label ?label_sl }
+
+  ?sl ?p ?o .
+  OPTIONAL { ?o rdfs:label ?label_o }
+}
+ORDER BY ?sl ?p
+LIMIT 200

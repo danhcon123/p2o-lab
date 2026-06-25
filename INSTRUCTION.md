@@ -295,3 +295,9 @@ Search for instrumentation:
 ```powershell
 Select-String -Path "..\dexpi\build\pydexpi_graph.ttl" -Pattern "ProcessInstrumentationFunction"
 ```
+
+Start .html
+
+```powershell
+start .\build\pydexpi_graph.html
+```
