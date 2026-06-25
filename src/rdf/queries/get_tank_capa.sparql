@@ -1,0 +1,23 @@
+# Get Tank's Capacity attribute
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dexpi: <http://www.dexpi.org#>
+
+SELECT ?equipment ?label ?type ?capacity
+WHERE {
+  ?equipment rdf:type ?type .
+
+  OPTIONAL {
+    ?equipment rdfs:label ?label .
+  }
+
+  OPTIONAL {
+    ?equipment dexpi:nominalCapacityVolume ?capacity .
+  }
+
+  FILTER(
+    CONTAINS(STR(?type), "Tank") ||
+    CONTAINS(STR(?type), "Vessel")
+  )
+}
+ORDER BY ?equipment

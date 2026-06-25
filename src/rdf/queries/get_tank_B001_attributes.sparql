@@ -1,0 +1,9 @@
+# If tank B001 exist, then get all tank B001's attributes
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?tank ?predicate ?object
+WHERE {
+  ?tank rdfs:label "B001" .
+  ?tank ?predicate ?object .
+}
+ORDER BY ?predicate

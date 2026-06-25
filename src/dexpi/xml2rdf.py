@@ -1,3 +1,13 @@
+"""
+This script does 4 main things:
+    - Loads a DEXPI/Proteus XML file
+    - Converts it into NetworkX graph using pyDEXPI
+    - Optionally visualises the graph as:
+        - static Matplotlib plot
+        - interactive PyVis HTML graph
+    - Optionally exports the graph as and RDF/Turtle file
+"""
+
 from pydexpi.loaders import ProteusSerializer, GraphLoader, GraphAbstractor
 from collections import Counter
 import networkx as nx
@@ -18,14 +28,21 @@ def load_dexpi_xml(directory: str, filename: str):
     loader = ProteusSerializer()
     return loader.load(directory, filename)
 
+"""
+This checks whether an edge in the graph is a reference edge.
+"""
 def is_reference(data):
     return data.get("label") == "reference"  
 
+"""
+Capitalizes the first letter.
+"""
 def capFirst(text):
     if not text:
         return ''
     return text[0].upper() + text[1:]
 
+"""Turn plural XML/DEXPI relation names into singular RDF predicates."""
 def capFirstS(text):
     if not text:
         return ''
@@ -34,6 +51,7 @@ def capFirstS(text):
     else:
        return text[0].upper() + text[1:]
 
+"""For creating a Turtle file"""
 def rdf_graph(graph, build: str):
     rdf = Graph()
     EX = Namespace("http://example.org/")
@@ -47,28 +65,52 @@ def rdf_graph(graph, build: str):
         """Turn a node identifier into a URIRef."""
         return URIRef(EX[str(node)])
 
+    """
+    For every node, convert from e.g. :
+    "{
+        "label": "Tank",
+        "proteusId": "B001",
+        "tagName": "B001"
+    }"
+
+    into 
+        "
+        ex:someNode rdf:type dexpi:Tank .
+        ex:someNode rdfs:label "B001" .
+        ex:someNode dexpi:tagName "B001" .
+        "
+    """
     for node, attrs in graph.nodes(data=True):
         subj = node
         for key, value in attrs.items():
-            if key == "proteusId":
+            if key == "proteusId": # "if proteusId", then "node rdfs:label value"
                 rdf.add((URIRef(EX[subj]), RDFS.label, Literal(value)))
-            elif key == "label":
+            elif key == "label": # if "label" then "node rdf:type dexpi:value"
                 rdf.add((URIRef(EX[subj]), RDF.type, URIRef(DEXPI[value])))
-            else:
+            else: # orther wise, "node dexpi:key value"
                 rdf.add((URIRef(EX[subj]), DEXPI[key], Literal(value)))
+
+    """
+    for every edge, create a relation from u to v .
+    """
     for u, v, attrs in graph.edges(data=True):
         # Use the edge's "relation" attribute as the predicate, if present
-        if is_reference(attrs):
-            predicate = f"has{capFirst(attrs.get("attr_name", "unknown"))}"
+        # If the edge is a reference edge, "predicate = has + attr_name", otherwise "predicate = has + singular(attr_name)"
+        # e.g. : attr_name = "connections" -> dexpi:hasConnection
+        if is_reference(attrs): 
+            predicate = f"has{capFirst(attrs.get('attr_name', 'unknown'))}"
         else:
-            predicate = f"has{capFirstS(attrs.get("attr_name", "unknowns"))}"
-        rdf.add((URIRef(EX[u]), URIRef(DEXPI[predicate]), URIRef(EX[v])))
+            predicate = f"has{capFirstS(attrs.get('attr_name', 'unknowns'))}"
+        rdf.add((URIRef(EX[u]), URIRef(DEXPI[predicate]), URIRef(EX[v]))) # Then triple becomes ex:u dexpi:hasConnection ex:v .
     rdf.serialize(destination=Path(build) / "pydexpi_graph.ttl", format="turtle")
 
-
+"""
+Interactive visualization using PyVis
+"""
 def show_graph(graph, dexpi_model, build : str):
     for n, data in graph.nodes(data=True):
         tooltip = "\n".join(f"{k}: {v}" for k, v in data.items())
+        # This prints information about one specific tank/item.
         if data.get("tagName") == "T001":
             print(data)
             tank = dexpi_model.conceptualModel.taggedPlantItems[0]
@@ -143,6 +185,7 @@ def parseargs():
 def main():
     args = parseargs()
     p = Path(args.filename)
+    Path(args.build).mkdir(parents=True, exist_ok=True) # create build folder
     dexpi_model = load_dexpi_xml(str(p.parent), p.name)
     gl = GraphLoader()
     graph = gl.parse_dexpi_to_graph(dexpi_model)
@@ -153,12 +196,11 @@ def main():
 #   print("Process nodes:", graph.number_of_nodes())
 #   print("Process edges:", graph.number_of_edges())
 
-
-
     if args.interactive:
-        show_graph(graph, dexpi_model, args.build)
+        show_graph(graph.copy(), dexpi_model, args.build)
     elif args.plot:
-        visualize_graph(graph)
+        visualize_graph(graph.copy())
+
     if args.rdf:
         rdf_graph(graph, args.build)
 
