@@ -32,13 +32,13 @@ If the virtual environment is already active, the terminal shows something like:
 Run the XML-to-RDF converter from the `src\dexpi` folder:
 
 ```powershell
-cd "C:\Users\duc.nguyen\OneDrive - CE cideon engineering GmbH & Co. KG\Desktop\p2o-lab\src\dexpi"
+cd src\dexpi
 ```
 
 Example command:
 
 ```powershell
-python .\xml2rdf.py "..\..\tests\dexpi_1\AEM_DEXPI_full_visual_v7_tank_b001_remodelled.xml" -i -r -b build
+python .\xml2rdf.py "..\..\tests\dexpi_1\AEM_DEXPI_full_visual_v7_1_k001_cleanup.xml" -i -r -b build
 ```
 
 Explanation:
