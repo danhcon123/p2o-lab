@@ -1,0 +1,15 @@
+PREFIX dexpi: <http://www.dexpi.org#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?tank_label ?nozzle_label ?nozzle_type
+WHERE {
+  ?tank dexpi:hasNozzle ?nozzle .
+
+  OPTIONAL { ?tank rdfs:label ?tank_label }
+  OPTIONAL { ?nozzle rdfs:label ?nozzle_label }
+  OPTIONAL { ?nozzle a ?nozzle_type }
+
+  FILTER(?tank_label = "Tank-B001")
+}
+ORDER BY ?nozzle_label
+LIMIT 100

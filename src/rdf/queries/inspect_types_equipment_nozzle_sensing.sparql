@@ -1,0 +1,20 @@
+# Filter real equipment by type instead of by label.
+
+PREFIX dexpi: <http://www.dexpi.org#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?s ?label ?type
+WHERE {
+  ?s rdfs:label ?label .
+  ?s rdf:type ?type .
+
+  FILTER(
+    ?label = "Tank-B001" ||
+    ?label = "Custom-K001" ||
+    STRSTARTS(STR(?label), "Nozzle-B001") ||
+    STRSTARTS(STR(?label), "SensingNozzle_")
+  )
+}
+ORDER BY ?label ?type
+LIMIT 200

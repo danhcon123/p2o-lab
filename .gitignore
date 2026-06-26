@@ -5,6 +5,7 @@ __pycache__/
 build/
 dist/
 wheels/
+p2o_lab.egg-info/
 
 # lib (installed by pyvis)
 lib/
