@@ -8,8 +8,7 @@ _CHAMBER_PIFS = """
 PREFIX dexpi: <http://www.dexpi.org#>
 PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?pif_label ?tag ?category ?function_code WHERE {
-  ?equipment dexpi:hasChamber ?chamber .
-  ?sl  dexpi:hasChamber ?chamber .
+  ?equipment dexpi:hasNozzle ?sl .
   ?sgf dexpi:hasSensingLocation ?sl .
   ?pif dexpi:hasProcessSignalGeneratingFunction ?sgf .
   ?equipment rdfs:label ?equipment_label .

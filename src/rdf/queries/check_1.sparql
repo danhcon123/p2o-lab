@@ -1,0 +1,14 @@
+PREFIX dexpi: <http://www.dexpi.org#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?el ?pif_label WHERE {
+  ?equipment dexpi:hasChamber ?c . ?sl dexpi:hasChamber ?c .
+  ?sgf dexpi:hasSensingLocation ?sl .
+  ?pif dexpi:hasProcessSignalGeneratingFunction ?sgf .
+  ?equipment dexpi:hasNozzle ?eqnz .   # force ?equipment to actually own nozzles (real equipment, not a nozzle-as-equipment)
+  ?equipment rdfs:label ?el . ?pif rdfs:label ?pif_label .
+  FILTER NOT EXISTS {
+    ?equipment dexpi:hasNozzle ?sl .
+    ?sgf2 dexpi:hasSensingLocation ?sl .
+    ?pif  dexpi:hasProcessSignalGeneratingFunction ?sgf2 .
+  }
+}

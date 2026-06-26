@@ -5,6 +5,10 @@ from rdflib import Literal
 from .graph_store import load_graph
 
 
+# ================================================================
+# SEARCH EQUIPMENT
+# ================================================================
+
 # Internal graph objects that users normally do not ask for directly.
 # Keep valves/strainers searchable because they may be valid plant items.
 _NON_USER_ITEM_TYPES = {
@@ -46,7 +50,10 @@ def _local_name(uri: str) -> str:
 
 
 def search_equipment(query: str) -> dict:
-    """Search user-facing plant items by label."""
+    """
+    Search user-facing plant items by label.
+    Finds tanks/pumps. It's built to ignore instruments.
+    """
 
     needle = query.strip()
     if not needle:
@@ -80,6 +87,132 @@ def search_equipment(query: str) -> dict:
 
     candidates = list(by_uri.values())
 
+    return {
+        "query": query,
+        "candidates": candidates,
+        "status": "answered" if candidates else "no_data",
+    }
+
+
+# ================================================================
+# SEARCH INSTRUMENTS
+# ================================================================
+
+# Everyday word -> DEXPI instrument category code.
+# Let use type "level" instead of having to know the code is "L"
+_KIND_TO_CATEGORY = {
+    # Füllstand
+    "level": "L",
+    "füllstand": "L",
+    "fuellstand": "L",
+    "stand": "L",
+    # Pressure
+    "druck": "P",
+    "pressure": "P",
+    # Temperatur
+    "temperature": "T",
+    "temperatur": "T",
+    "temp": "T",
+    # Flow
+    "flow": "F",
+    "durchfluss": "F",
+    "fluss": "F",
+}
+
+# Code -> everyday word, for the human-readable name in the result.
+_CATEGORY_NAMES = {"L": "level", "P": "pressure", "T": "temperature", "F": "flow"}
+
+# Grab every instrument (PIF) with the fields we search on. This is the 
+# OPPOSITE of search_equipment: there we hide instruments, here we want only them.
+_ALL_PIFS = """
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dexpi: <http://www.dexpi.org#>
+SELECT ?label ?number ?category ?function_code WHERE {
+  ?pif rdf:type dexpi:ProcessInstrumentationFunction .
+  ?pif rdfs:label ?label .
+  OPTIONAL { ?pif dexpi:processInstrumentationFunctionNumber ?number . }
+  OPTIONAL { ?pif dexpi:processInstrumentationFunctionCategory ?category . }
+  OPTIONAL { ?pif dexpi:processInstrumentationFunctions ?function . }
+}
+ORDER BY ?label
+"""
+
+def search_pifs(query: str) -> dict:
+    """Search instruments by tag (e.g. 'LSHH102A') or by category (e.g. 'level')."""
+    needle = query.strip()
+    if not needle:
+        return {
+            "query": query,
+            "candidates": [],
+            "status": "invalid_input",
+        }
+    
+    needle_lc = needle.lower()
+    wanted_category = _KIND_TO_CATEGORY.get(needle_lc) # "level" -> "L", else None
+    
+    graph = load_graph()
+    candidates = []
+    for label, number, category, function in graph.query(_ALL_PIFS):
+        label_s = str(label)
+        number_s = str(number) if number is not None else ""
+        category_s = str(category) if category is not None else None
+
+        # Keep this instrument if the query matches its kind OR its tag text.
+        matches_kind = wanted_category is not None and category_s == wanted_category
+        matches_tag = needle_lc in label_s.lower() or needle_lc in number_s.lower()
+
+
+        if matches_kind or matches_tag:
+            candidates.append({
+                "label": label_s,
+                "tag": number_s or label_s.removeprefix("PIF_"),
+                                "category": category_s,
+                "category_name": _CATEGORY_NAMES.get(category_s, "unknown") if category_s else None,
+                "function_code": str(function) if function is not None else None,
+            })
+
+    return {
+        "query": query,
+        "candidates": candidates,
+        "status": "answered" if candidates else "no_data",
+    }
+
+# ================================================================
+# SEARCH PREDICATES
+# ================================================================
+
+# Structural / noise properties a user would never ask about by name.
+_SKIP = {"label", "label_description", "labels", "type"}
+ 
+# List every distinct property (predicate) used in the graph, with its name.
+_ALL_PREDICATES = """
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?predicate WHERE {
+  ?s ?predicate ?o .
+}
+ORDER BY ?predicate
+"""
+ 
+def search_predicates(query: str) -> dict:
+    """Search property names by a rough word (e.g. 'volume' -> nominalCapacityVolume)."""
+    needle = query.strip()
+    if not needle:
+        return {"query": query, "candidates": [], "status": "invalid_input"}
+ 
+    needle_lc = needle.lower()
+    graph = load_graph()
+    seen = set()
+    candidates = []
+    for (predicate,) in graph.query(_ALL_PREDICATES):
+        uri = str(predicate)
+        name = _local_name(uri)
+        if name in _SKIP or name in seen:
+            continue
+        if needle_lc in name.lower():
+            seen.add(name)
+            candidates.append({"name": name, "uri": uri})
+ 
     return {
         "query": query,
         "candidates": candidates,

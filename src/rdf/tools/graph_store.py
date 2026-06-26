@@ -14,6 +14,7 @@ from rdflib import Graph, Namespace
 SRC_DIR = Path(__file__).resolve().parents[2]
 DEFAULT_GRAPH = SRC_DIR / "dexpi" / "build" / "pydexpi_graph.ttl"
 
+
 DEXPI = Namespace("http://www.dexpi.org#")
 SUPPORTED_REASONERS = {"none", "owlrl"}
 
