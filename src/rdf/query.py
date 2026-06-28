@@ -6,6 +6,9 @@ from pathlib import Path
 from rdflib import Graph
 from rdflib.query import Result
 
+from owlrl import DeductiveClosure, RDFS_Semantics, OWLRL_Semantics
+
+
 from typing import Union, Iterable, Any, cast
 
 def load_graph(filenames: Union[str,Iterable[str]]) -> Graph:
@@ -28,11 +31,18 @@ def load_graph(filenames: Union[str,Iterable[str]]) -> Graph:
 
     return graph
 
-def query(graph: Graph, queryfilename: str) -> Result:
+def query(graph: Graph, queryfilename: str, infer: str | None = None) -> Result:
     path = Path(queryfilename)
     if not path.exists():
         raise FileNotFoundError(f"SPARQL query file not found: {queryfilename}")
-    
+
+    if infer == "rdfs":
+        DeductiveClosure(RDFS_Semantics).expand(graph)
+    elif infer == "owl":
+        DeductiveClosure(OWLRL_Semantics).expand(graph)
+    elif infer not in (None,):
+        raise ValueError("infer must be one of: None, 'rdfs', 'owl'")    
+
     query_text = path.read_text(encoding="utf-8")
     result = graph.query(query_text)
     
@@ -56,23 +66,10 @@ def pprint(result : Result) -> None:
 
 
 def parseargs():
-    p = argparse.ArgumentParser(
-        description="Run a SPARQL query against one or more RDF/Turtle files."
-    )
-
-    p.add_argument(
-        "filenames",
-        nargs="+",
-        help="One or more TTL files that make up the knowledge graph."
-    )
-
-    p.add_argument(
-        "-q",
-        "--query",
-        required=True,
-        help="Filename of SPARQL query."
-    )
-
+    p = argparse.ArgumentParser(description="Run a SPARQL query against one or more RDF/Turtle files.")
+    p.add_argument("filenames",nargs="+",help="One or more TTL files that make up the knowledge graph.")
+    p.add_argument("-q","--query",required=True,help="Filename of SPARQL query.")
+    p.add_argument("-i", "--inference",choices=["rdfs", "owl"],help="Apply RDFS or OWL inferencing before running the query.")
     return p.parse_args()
 
 
@@ -80,7 +77,7 @@ def main() -> None:
     args = parseargs()
 
     graph = load_graph(args.filenames)
-    result = query(graph, args.query)
+    result = query(graph, args.query, args.inference)
     pprint(result)
 
 

@@ -1,0 +1,12 @@
+PREFIX dexpi: <http://www.dexpi.org#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Equipment via taggedPlantItems of the conceptual model 
+SELECT *
+{
+    ?cm a dexpi:ConceptualModel ;
+       dexpi:hasTaggedPlantItem ?eq .
+    OPTIONAL { ?eq rdfs:label ?label }
+    OPTIONAL { ?eq dexpi:tagName ?tag }
+}
+LIMIT 100

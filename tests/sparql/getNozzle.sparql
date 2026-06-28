@@ -1,0 +1,13 @@
+PREFIX dexpi: <http://www.dexpi.org#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# this query needs RDFS/OWL inference as NozzleOwner needs to be infered 
+SELECT *
+{
+    ?no a dexpi:NozzleOwner ;
+      dexpi:hasNozzle ?n .
+    OPTIONAL { ?no rdfs:label ?no_label }
+    OPTIONAL { ?no dexpi:tagName ?no_tag }
+    OPTIONAL { ?n rdfs:label ?n_tag }
+}
+LIMIT 100
