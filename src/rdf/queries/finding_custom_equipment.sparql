@@ -1,0 +1,14 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dexpi: <http://www.dexpi.org#>
+
+SELECT ?equipment ?tagName ?typeName ?typeURI ?label
+WHERE {
+  ?equipment rdf:type dexpi:CustomEquipment .
+
+  OPTIONAL { ?equipment dexpi:tagName ?tagName . }
+  OPTIONAL { ?equipment dexpi:typeName ?typeName . }
+  OPTIONAL { ?equipment dexpi:typeURI ?typeURI . }
+  OPTIONAL { ?equipment rdfs:label ?label . }
+}
+ORDER BY ?tagName

@@ -3,70 +3,80 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 from rdflib import Graph
-from rdflib.query import Result
 
-# from owlrl import DeductiveClosure, RDFS_Semantics, RDFS_OWLRL_Semantics, OWLRL_Semantics
-from typing import Iterable, Union, Any, cast
 
-def load_files(filenames: Union[str,Iterable[str]]) -> Graph:
-    if isinstance(filenames, str):
-        filenames = [filenames]    
-    else:
-        filenames = list(filenames)
-    if not filenames:
-        raise ValueError("filenames list cannot be empty.")
+def run_query(turtle_paths: list[Path], query_path: Path) -> None:
+    for turtle_path in turtle_paths:
+        if not turtle_path.exists():
+            raise FileNotFoundError(f"RDF file not found: {turtle_path}")
+
+    if not query_path.exists():
+        raise FileNotFoundError(f"SPARQL query file not found: {query_path}")
 
     graph = Graph()
 
-    for file in filenames:
-        path = Path(file)
-        if not path.exists():
-            raise FileNotFoundError(f"rdf file not found: {path}")
-        graph.parse(str(path))
+    for turtle_path in turtle_paths:
+        print(f"Loading: {turtle_path}")
+        graph.parse(turtle_path, format="turtle")
 
-    return graph
+    query_text = query_path.read_text(encoding="utf-8")
+    results = graph.query(query_text)
 
-def query(graph: Graph, queryfile: str) -> Result:
-    path = Path(queryfile)
-    if not path.exists():
-        raise FileNotFoundError(f"sparql file not found: {path}")
+    columns = [str(variable) for variable in results.vars]
 
-    query_text = path.read_text(encoding="utf-8")
-    result = graph.query(query_text)
+    print()
+    print(f"Loaded triples: {len(graph)}")
+    print()
 
-    return result
-
-def pprint(result : Result) -> None:
-    if result.vars is None:
-        print("No variables in result.")
+    if not columns:
+        print("The query did not return tabular results.")
         return
 
-    columns = [str(variable) for variable in result.vars]
-
     print(" | ".join(columns))
-    print("-" * 40)
+    print("-" * 100)
 
-    rows = cast(Iterable[Iterable[Any]], result)
-    for row in rows:
-        print(" | ".join(str(value) for value in row))
+    row_count = 0
+
+    for row in results:
+        values = [
+            str(value) if value is not None else ""
+            for value in row
+        ]
+        print(" | ".join(values))
+        row_count += 1
+
+    if row_count == 0:
+        print("No matching results found.")
+
 
 def parseargs():
-    p = argparse.ArgumentParser("Run a SPARQL query against an rdf tripple-graph")
-    p.add_argument("filenames", nargs="+", help="List of ttl files that make up the full konwledge graph (.ttl)")
-    p.add_argument("-q","--query", help="Filename of sparql query")
-    p.add_argument("-b","--build", default="build", help="Path for all the outputs")
- 
-    args = p.parse_args()
- 
-    return args
+    p = argparse.ArgumentParser(
+        description="Run a SPARQL query against one or more RDF/Turtle files."
+    )
+
+    p.add_argument(
+        "filenames",
+        nargs="+",
+        help="One or more TTL files that make up the knowledge graph."
+    )
+
+    p.add_argument(
+        "-q",
+        "--query",
+        required=True,
+        help="Filename of SPARQL query."
+    )
+
+    return p.parse_args()
 
 
 def main() -> None:
     args = parseargs()
 
-    graph = load_files(args.filenames) 
-    result = query(graph, args.query)
-    pprint(result)
+    run_query(
+        turtle_paths=[Path(filename) for filename in args.filenames],
+        query_path=Path(args.query)
+    )
 
 
 if __name__ == "__main__":

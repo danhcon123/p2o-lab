@@ -1,0 +1,9 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?label ?predicate ?object
+WHERE {
+  ?node rdfs:label "PIF_LSHH102A" .
+  ?node rdfs:label ?label .
+  ?node ?predicate ?object .
+}
+ORDER BY ?predicate ?object

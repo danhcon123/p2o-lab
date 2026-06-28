@@ -1,0 +1,51 @@
+PREFIX dexpi: <http://www.dexpi.org#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT
+  ?node_label
+  ?node_kind
+  ?predicate
+  ?object
+WHERE {
+  ?equipment rdfs:label ?equipment_label .
+  FILTER(STR(?equipment_label) = "Tank-B001")
+
+  ?equipment dexpi:hasChamber ?chamber .
+  ?sensing_location dexpi:hasChamber ?chamber .
+
+  ?psgf dexpi:hasSensingLocation ?sensing_location .
+  ?pif dexpi:hasProcessSignalGeneratingFunction ?psgf .
+
+  {
+    BIND(?pif AS ?node)
+    BIND("PIF" AS ?node_kind)
+  }
+  UNION
+  {
+    BIND(?psgf AS ?node)
+    BIND("PSGF" AS ?node_kind)
+  }
+  UNION
+  {
+    BIND(?sensing_location AS ?node)
+    BIND("SensingLocation" AS ?node_kind)
+  }
+
+  OPTIONAL { ?node rdfs:label ?node_label . }
+
+  ?node ?predicate ?object .
+
+  FILTER(
+    CONTAINS(LCASE(STR(?predicate)), "measurement") ||
+    CONTAINS(LCASE(STR(?predicate)), "category") ||
+    CONTAINS(LCASE(STR(?predicate)), "assignment") ||
+    CONTAINS(LCASE(STR(?predicate)), "physicalmeaning") ||
+    CONTAINS(LCASE(STR(?predicate)), "meaning") ||
+
+    CONTAINS(LCASE(STR(?object)), "level") ||
+    CONTAINS(LCASE(STR(?object)), "pressure") ||
+    CONTAINS(LCASE(STR(?object)), "temperature") ||
+    CONTAINS(LCASE(STR(?object)), "füllstand")
+  )
+}
+ORDER BY ?node_label ?predicate ?object
