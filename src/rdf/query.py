@@ -2,51 +2,57 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+
 from rdflib import Graph
+from rdflib.query import Result
 
+from typing import Union, Iterable, Any, cast
 
-def run_query(turtle_paths: list[Path], query_path: Path) -> None:
-    for turtle_path in turtle_paths:
-        if not turtle_path.exists():
-            raise FileNotFoundError(f"RDF file not found: {turtle_path}")
+def load_graph(filenames: Union[str,Iterable[str]]) -> Graph:
+    if isinstance(filenames, str):
+        filenames = [filenames]
+    else:
+        filenames = list(filenames)
+    if not filenames:
+        raise ValueError("filenames cannot be empty.")
+    
+    graph : Graph = Graph()
+    
+    for file in filenames:
+        path = Path(file)
 
-    if not query_path.exists():
-        raise FileNotFoundError(f"SPARQL query file not found: {query_path}")
+        if not path.exists():
+            raise FileNotFoundError(f"File not found: {file}")
 
-    graph = Graph()
+        graph.parse(str(path))
 
-    for turtle_path in turtle_paths:
-        print(f"Loading: {turtle_path}")
-        graph.parse(turtle_path, format="turtle")
+    return graph
 
-    query_text = query_path.read_text(encoding="utf-8")
-    results = graph.query(query_text)
+def query(graph: Graph, queryfilename: str) -> Result:
+    path = Path(queryfilename)
+    if not path.exists():
+        raise FileNotFoundError(f"SPARQL query file not found: {queryfilename}")
+    
+    query_text = path.read_text(encoding="utf-8")
+    result = graph.query(query_text)
+    
+    return result
 
-    columns = [str(variable) for variable in results.vars]
-
-    print()
-    print(f"Loaded triples: {len(graph)}")
-    print()
-
-    if not columns:
-        print("The query did not return tabular results.")
+def pprint(result : Result) -> None:
+    if result.vars is None:
+        # No variables → probably ASK / CONSTRUCT / DESCRIBE
+        print("No variables in result.")
         return
+    
+    columns = [str(variable) for variable in result.vars]
 
     print(" | ".join(columns))
     print("-" * 100)
 
-    row_count = 0
+    rows = cast(Iterable[Iterable[Any]], result)
 
-    for row in results:
-        values = [
-            str(value) if value is not None else ""
-            for value in row
-        ]
-        print(" | ".join(values))
-        row_count += 1
-
-    if row_count == 0:
-        print("No matching results found.")
+    for row in rows:
+        print(" | ".join(str(value) for value in row))
 
 
 def parseargs():
@@ -73,10 +79,9 @@ def parseargs():
 def main() -> None:
     args = parseargs()
 
-    run_query(
-        turtle_paths=[Path(filename) for filename in args.filenames],
-        query_path=Path(args.query)
-    )
+    graph = load_graph(args.filenames)
+    result = query(graph, args.query)
+    pprint(result)
 
 
 if __name__ == "__main__":

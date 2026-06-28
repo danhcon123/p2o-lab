@@ -1,13 +1,3 @@
-"""
-This script does 4 main things:
-    - Loads a DEXPI/Proteus XML file
-    - Converts it into NetworkX graph using pyDEXPI
-    - Optionally visualises the graph as:
-        - static Matplotlib plot
-        - interactive PyVis HTML graph
-    - Optionally exports the graph as and RDF/Turtle file
-"""
-
 from pydexpi.loaders import ProteusSerializer, GraphLoader, GraphAbstractor
 from collections import Counter
 import networkx as nx
@@ -51,9 +41,18 @@ def capFirstS(text):
     else:
        return text[0].upper() + text[1:]
 
-"""For creating a Turtle file"""
-def rdf_graph(graph, build: str):
+"""Convert the pydexpi representation to a rdf graph following the data schema defined in dexpi 1.3.
+The pydexpi internal scheme { "label": "Tank", "proteusId": "B001", tagName": "B001" } is converted to
+tripples, e.g.
+        ex:someNode rdf:type dexpi:Tank .
+        ex:someNode rdfs:label "B001" .
+        ex:someNode dexpi:tagName "B001" .
+
+associations are converted to dexpi:has<Reference>, compositions (<Parts>) are converted to dexpi:has<Part>. 
+"""
+def rdf_graph(graph : Graph, build: str):
     rdf = Graph()
+
     EX = Namespace("http://example.org/")
     DEXPI = Namespace("http://www.dexpi.org#")
     rdf.bind("ex", EX)
@@ -61,25 +60,6 @@ def rdf_graph(graph, build: str):
     rdf.bind("rdf", RDF)
     rdf.bind("dexpi", DEXPI)
 
-    def uri(node):
-        """Turn a node identifier into a URIRef."""
-        return URIRef(EX[str(node)])
-
-    """
-    For every node, convert from e.g. :
-    "{
-        "label": "Tank",
-        "proteusId": "B001",
-        "tagName": "B001"
-    }"
-
-    into 
-        "
-        ex:someNode rdf:type dexpi:Tank .
-        ex:someNode rdfs:label "B001" .
-        ex:someNode dexpi:tagName "B001" .
-        "
-    """
     for node, attrs in graph.nodes(data=True):
         subj = node
         for key, value in attrs.items():
@@ -102,7 +82,9 @@ def rdf_graph(graph, build: str):
         else:
             predicate = f"has{capFirstS(attrs.get('attr_name', 'unknowns'))}"
         rdf.add((URIRef(EX[u]), URIRef(DEXPI[predicate]), URIRef(EX[v]))) # Then triple becomes ex:u dexpi:hasConnection ex:v .
-    rdf.serialize(destination=Path(build) / "pydexpi_graph.ttl", format="turtle")
+    path = Path(build) / "pydexpi_graph.ttl"
+    rdf.serialize(destination=path, format="turtle")
+    print(f"serialized rdf graph to {path}")
 
 """
 Interactive visualization using PyVis
@@ -127,7 +109,10 @@ def show_graph(graph, dexpi_model, build : str):
     net.from_nx(graph)
     # Optional: a UI panel to tweak physics/layout interactively
     net.show_buttons(filter_=["physics"])
-    net.write_html(name=str(Path(build) / "pydexpi_graph.html"))   # open this in a browser
+
+    path = Path(build) / "pydexpi_graph.html"
+    net.write_html(name=str(path))   # open this in a browser
+    print(f"serialized multi graph to {path}")
 
 #def display_graph(graph):
 #   for n, data in graph.nodes(data=True):
@@ -203,6 +188,7 @@ def main():
 
     if args.rdf:
         rdf_graph(graph, args.build)
+
 
 if __name__ == "__main__":
     main()
