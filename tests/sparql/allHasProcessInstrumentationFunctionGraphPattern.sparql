@@ -1,0 +1,19 @@
+PREFIX dexpi: <http://www.dexpi.org#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX hazop: <http://p2o.tu-dresden.de/hazop#>
+
+# this query needs RDFS or OWL inference on the dexpi class hierarchy
+SELECT ?eq_label ?pif_category ?pif_number ?pif_functions
+{
+    ?eq dexpi:hasNozzle ?n .
+    ?sgf dexpi:hasSensingLocation ?n .
+    ?pif dexpi:hasProcessSignalGeneratingFunction ?sgf .
+    OPTIONAL { ?eq rdfs:label ?eq_label }
+    OPTIONAL { ?eq dexpi:tagName ?eq_tag }
+    OPTIONAL { ?n rdfs:label ?n_label }
+    OPTIONAL { ?sgf rdfs:label ?sgf_label }
+    OPTIONAL { ?pif dexpi:processInstrumentationFunctionCategory ?pif_category }
+    OPTIONAL { ?pif dexpi:processInstrumentationFunctionNumber ?pif_number  }
+    OPTIONAL { ?pif dexpi:processInstrumentationFunctions ?pif_functions }
+}
+LIMIT 100

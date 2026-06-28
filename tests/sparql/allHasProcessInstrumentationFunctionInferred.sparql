@@ -1,0 +1,14 @@
+PREFIX dexpi: <http://www.dexpi.org#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX hazop: <http://p2o.tu-dresden.de/hazop#>
+
+# this query needs RDFS or OWL inference on the dexpi class hierarchy
+SELECT *
+{
+    ?eq hazop:hasProcessInstrumentationFunction ?pif .
+    OPTIONAL { ?eq rdfs:label ?eq_label }
+    OPTIONAL { ?eq dexpi:tagName ?eq_tag }
+    OPTIONAL { ?pif rdfs:label ?pif_label }
+    OPTIONAL { ?pif dexpi:tagName ?pif_tag }
+}
+LIMIT 100
