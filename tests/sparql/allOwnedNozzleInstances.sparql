@@ -4,10 +4,10 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 # this query needs RDFS/OWL inference as NozzleOwner needs to be infered 
 SELECT *
 {
-    ?no a dexpi:NozzleOwner ;
-      dexpi:hasNozzle ?n .
-    OPTIONAL { ?no rdfs:label ?no_label }
-    OPTIONAL { ?no dexpi:tagName ?no_tag }
-    OPTIONAL { ?n rdfs:label ?n_tag }
+    ?owner_node a dexpi:NozzleOwner ;
+      dexpi:hasNozzle ?nozzle_node .
+    OPTIONAL { ?owner_node rdfs:label ?owner_label }
+    OPTIONAL { ?owner_node dexpi:tagName ?owner_tag }
+    OPTIONAL { ?nozzle_node rdfs:label ?nozzle_label }
 }
 LIMIT 100

@@ -2,18 +2,27 @@ PREFIX dexpi: <http://www.dexpi.org#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX hazop: <http://p2o.tu-dresden.de/hazop#>
 
-# this query needs RDFS or OWL inference on the dexpi class hierarchy
-SELECT ?eq_label ?pif_category ?pif_number ?pif_functions
+SELECT ?pif ?location ?equipment
 {
-    ?eq dexpi:hasNozzle ?n .
-    ?sgf dexpi:hasSensingLocation ?n .
-    ?pif dexpi:hasProcessSignalGeneratingFunction ?sgf .
-    OPTIONAL { ?eq rdfs:label ?eq_label }
-    OPTIONAL { ?eq dexpi:tagName ?eq_tag }
-    OPTIONAL { ?n rdfs:label ?n_label }
-    OPTIONAL { ?sgf rdfs:label ?sgf_label }
-    OPTIONAL { ?pif dexpi:processInstrumentationFunctionCategory ?pif_category }
-    OPTIONAL { ?pif dexpi:processInstrumentationFunctionNumber ?pif_number  }
-    OPTIONAL { ?pif dexpi:processInstrumentationFunctions ?pif_functions }
+    ?pif_node a dexpi:ProcessInstrumentationFunction .
+    OPTIONAL { ?pif_node dexpi:processInstrumentationFunctionCategory ?pif_category }
+    OPTIONAL { ?pif_node dexpi:processInstrumentationFunctionNumber ?pif_number  }
+    OPTIONAL { ?pif_node dexpi:processInstrumentationFunctions ?pif_functions }
+    BIND(CONCAT(
+        COALESCE(STR(?pif_category), ""),
+        COALESCE(STR(?pif_functions), ""),"-",
+        COALESCE(STR(?pif_number), "")) AS ?pif)
+    OPTIONAL { 
+        ?pif_node dexpi:hasProcessSignalGeneratingFunction ?sgf .
+        ?sgf dexpi:hasSensingLocation ?sl .
+        OPTIONAL { ?sgf rdfs:label ?sgf_label }
+        OPTIONAL { ?sl rdfs:label ?location }
+        OPTIONAL { 
+                ?sl a dexpi:Nozzle .
+                ?no a dexpi:NozzleOwner .
+                ?no dexpi:hasNozzle ?sl . 
+                OPTIONAL { ?no rdfs:label ?equipment }
+        }
+    }
 }
 LIMIT 100

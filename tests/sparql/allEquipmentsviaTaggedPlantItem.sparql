@@ -5,8 +5,8 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT *
 {
     ?cm a dexpi:ConceptualModel ;
-       dexpi:hasTaggedPlantItem ?eq .
-    OPTIONAL { ?eq rdfs:label ?label }
-    OPTIONAL { ?eq dexpi:tagName ?tag }
+       dexpi:hasTaggedPlantItem ?eq_node .
+    OPTIONAL { ?eq_node rdfs:label ?label }
+    OPTIONAL { ?eq_node dexpi:tagName ?tag }
 }
 LIMIT 100
