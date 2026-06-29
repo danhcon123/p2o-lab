@@ -1,0 +1,28 @@
+PREFIX dexpi: <http://www.dexpi.org#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX hazop: <http://p2o.tu-dresden.de/hazop#>
+
+SELECT ?pif ?location ?equipment
+{
+    ?pif_node a dexpi:ProcessInstrumentationFunction .
+    OPTIONAL { ?pif_node dexpi:processInstrumentationFunctionCategory ?pif_category }
+    OPTIONAL { ?pif_node dexpi:processInstrumentationFunctionNumber ?pif_number  }
+    OPTIONAL { ?pif_node dexpi:processInstrumentationFunctions ?pif_functions }
+    BIND(CONCAT(
+        COALESCE(STR(?pif_category), ""),
+        COALESCE(STR(?pif_functions), ""),"-",
+        COALESCE(STR(?pif_number), "")) AS ?pif)
+    OPTIONAL { 
+        ?pif_node dexpi:hasProcessSignalGeneratingFunction ?sgf .
+        ?sgf dexpi:hasSensingLocation ?sl .
+        OPTIONAL { ?sgf rdfs:label ?sgf_label }
+        OPTIONAL { ?sl rdfs:label ?location }
+        OPTIONAL { 
+                ?sl a dexpi:Nozzle .
+                ?no a dexpi:NozzleOwner .
+                ?no dexpi:hasNozzle ?sl . 
+                OPTIONAL { ?no rdfs:label ?equipment }
+        }
+    }
+}
+LIMIT 100

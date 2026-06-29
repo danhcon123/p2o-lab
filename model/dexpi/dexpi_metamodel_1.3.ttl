@@ -351,10 +351,10 @@
 :PlantModel a owl:Class ;
         rdfs:label "PlantModel"@en .
 
-:PlateAndShellHeatExchanger a owl:Class ;
+:PlateHeatExchanger a owl:Class ;
         rdfs:comment "A corrugated plate heat exchanger that has a corrugated plate pack inside a shell"@en ;
         rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS441719"^^xsd:anyURI ;
-        rdfs:label "PlateAndShellHeatExchanger"@en ;
+        rdfs:label "PlateHeatExchanger"@en ;
         rdfs:subClassOf :HeatExchanger .
 
 :ProcessSignalGeneratingFunction a owl:Class ;
@@ -373,10 +373,10 @@
         rdfs:label "ReciprocatingPump"@en ;
         rdfs:subClassOf :Pump .
 
-:ShellAndTubeHeatExchanger a owl:Class ;
-        rdfs:comment "A tubular heat exchanger in which a tube bundle is surrounded by a shell"@en ;
-        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS419084"^^xsd:anyURI ;
-        rdfs:label "ShellAndTubeHeatExchanger"@en ;
+:TubularHeatExchanger a owl:Class ;
+        rdfs:comment "An indirect contact heat exchanger that separates the hot and cold fluids by tubes"@en ;
+        rdfs:isDefinedBy "http://data.posccaesar.org/rdl/RDS13971182"^^xsd:anyURI ;
+        rdfs:label "TubularHeatExchanger"@en ;
         rdfs:subClassOf :HeatExchanger .
 
 :SignalConveyingFunction a owl:Class ;

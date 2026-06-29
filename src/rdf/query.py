@@ -2,81 +2,83 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+
 from rdflib import Graph
+from rdflib.query import Result
+
+from owlrl import DeductiveClosure, RDFS_Semantics, OWLRL_Semantics
 
 
-def run_query(turtle_paths: list[Path], query_path: Path) -> None:
-    for turtle_path in turtle_paths:
-        if not turtle_path.exists():
-            raise FileNotFoundError(f"RDF file not found: {turtle_path}")
+from typing import Union, Iterable, Any, cast
 
-    if not query_path.exists():
-        raise FileNotFoundError(f"SPARQL query file not found: {query_path}")
+def load_graph(filenames: Union[str,Iterable[str]]) -> Graph:
+    if isinstance(filenames, str):
+        filenames = [filenames]
+    else:
+        filenames = list(filenames)
+    if not filenames:
+        raise ValueError("filenames cannot be empty.")
+    
+    graph : Graph = Graph()
+    
+    for file in filenames:
+        path = Path(file)
 
-    graph = Graph()
+        if not path.exists():
+            raise FileNotFoundError(f"File not found: {file}")
 
-    for turtle_path in turtle_paths:
-        print(f"Loading: {turtle_path}")
-        graph.parse(turtle_path, format="turtle")
+        graph.parse(str(path))
 
-    query_text = query_path.read_text(encoding="utf-8")
-    results = graph.query(query_text)
+    return graph
 
-    columns = [str(variable) for variable in results.vars]
+def query(graph: Graph, queryfilename: str, infer: str | None = None) -> Result:
+    path = Path(queryfilename)
+    if not path.exists():
+        raise FileNotFoundError(f"SPARQL query file not found: {queryfilename}")
 
-    print()
-    print(f"Loaded triples: {len(graph)}")
-    print()
+    if infer == "rdfs":
+        DeductiveClosure(RDFS_Semantics).expand(graph)
+    elif infer == "owl":
+        DeductiveClosure(OWLRL_Semantics).expand(graph)
+    elif infer not in (None,):
+        raise ValueError("infer must be one of: None, 'rdfs', 'owl'")    
 
-    if not columns:
-        print("The query did not return tabular results.")
+    query_text = path.read_text(encoding="utf-8")
+    result = graph.query(query_text)
+    
+    return result
+
+def pprint(result : Result) -> None:
+    if result.vars is None:
+        # No variables → probably ASK / CONSTRUCT / DESCRIBE
+        print("No variables in result.")
         return
+    
+    columns = [str(variable) for variable in result.vars]
 
     print(" | ".join(columns))
     print("-" * 100)
 
-    row_count = 0
+    rows = cast(Iterable[Iterable[Any]], result)
 
-    for row in results:
-        values = [
-            str(value) if value is not None else ""
-            for value in row
-        ]
-        print(" | ".join(values))
-        row_count += 1
-
-    if row_count == 0:
-        print("No matching results found.")
+    for row in rows:
+        print(" | ".join(str(value) for value in row))
 
 
 def parseargs():
-    p = argparse.ArgumentParser(
-        description="Run a SPARQL query against one or more RDF/Turtle files."
-    )
-
-    p.add_argument(
-        "filenames",
-        nargs="+",
-        help="One or more TTL files that make up the knowledge graph."
-    )
-
-    p.add_argument(
-        "-q",
-        "--query",
-        required=True,
-        help="Filename of SPARQL query."
-    )
-
+    p = argparse.ArgumentParser(description="Run a SPARQL query against one or more RDF/Turtle files.")
+    p.add_argument("filenames",nargs="+",help="One or more TTL files that make up the knowledge graph.")
+    p.add_argument("-q","--query",required=True,help="Filename of SPARQL query.")
+    p.add_argument("-i", "--inference",choices=["rdfs", "owl"],help="Apply RDFS or OWL inferencing before running the query.")
     return p.parse_args()
 
 
 def main() -> None:
     args = parseargs()
 
-    run_query(
-        turtle_paths=[Path(filename) for filename in args.filenames],
-        query_path=Path(args.query)
-    )
+    graph = load_graph(args.filenames)
+    result = query(graph, args.query, args.inference)
+    pprint(result)
 
 
 if __name__ == "__main__":

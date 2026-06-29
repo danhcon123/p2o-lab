@@ -29,16 +29,12 @@ If the virtual environment is already active, the terminal shows something like:
 
 ## 2. Convert DEXPI XML to RDF/Turtle
 
-Run the XML-to-RDF converter from the `src\dexpi` folder:
-
-```powershell
-cd src\dexpi
-```
+Run the XML-to-RDF converter from the project root folder:
 
 Example command:
 
 ```powershell
-python .\xml2rdf.py "..\..\tests\dexpi_1\AEM_DEXPI_full_visual_v7_1_k001_cleanup.xml" -i -r -b build
+python -m dexpi.xml2rdf "tests\dexpi_1\AEM_DEXPI_full_visual_v7_1_k001_cleanup.xml" -i -r -b build
 ```
 
 Explanation:
@@ -52,24 +48,24 @@ Explanation:
 Expected output files:
 
 ```text
-src\dexpi\build\pydexpi_graph.html
-src\dexpi\build\pydexpi_graph.ttl
+build\pydexpi_graph.html
+build\pydexpi_graph.ttl
 ```
 
 ---
 
 ## 3. Open the interactive HTML graph
 
-From `src\dexpi`:
+From root:
 
 ```powershell
-start .\build\pydexpi_graph.html
+start build\pydexpi_graph.html
 ```
 
 Or:
 
 ```powershell
-ii .\build\pydexpi_graph.html
+ii build\pydexpi_graph.html
 ```
 
 This opens the PyVis graph in the browser.
@@ -87,7 +83,7 @@ cd "C:\Users\duc.nguyen\OneDrive - CE cideon engineering GmbH & Co. KG\Desktop\p
 The query script expects this structure:
 
 ```powershell
-python query.py <ttl-file> -q <sparql-query-file>
+python query.py <list of ttl-files> -q <sparql-query-file>
 ```
 
 Important: the `-q` flag is required.
