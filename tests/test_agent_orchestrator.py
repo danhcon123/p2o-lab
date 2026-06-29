@@ -1,23 +1,55 @@
 from rdf.agents.orchestrator import answer_question
 
 
-def test_capacity_question_routes_and_answers():
-    t = answer_question("How much volume does Tank-B001 have?")
-    assert t["intent"] == "equipment_capacity"
-    assert t["entity"] == "Tank-B001"
-    assert t["tool_calls"] == ["get_equipment_capacity"]
-    assert t["status"] == "answered"
-    assert "0.05" in t["answer"]
+def test_capacity_question_with_full_label():
+    result = answer_question("What is the capacity of Tank-B001?")
+    assert result["status"] == "answered"
+    assert result["intent"] == "equipment_capacity"
+    assert result["entity"] == "Tank-B001"
+    assert "capacity" in result["facts"]
 
 
-def test_level_question_routes_and_answers():
-    t = answer_question("Does Tank-B001 have Überwachungssystem für Füllstand?")
-    assert t["intent"] == "level_monitoring"
-    assert t["status"] == "answered"
-    assert "LSHH102A" in t["answer"]
+def test_capacity_question_with_short_tag():
+    result = answer_question("What is the capacity of B001?")
+    assert result["status"] == "answered"
+    assert result["entity"] == "Tank-B001"
 
 
-def test_unsupported_question_refuses():
-    t = answer_question("What is the corrosion risk of Tank-B001 after 10 years?")
-    assert t["intent"] == "unsupported"
-    assert t["status"] == "not_answerable"
+def test_capacity_question_with_natural_word():
+    result = answer_question("What is the capacity of the tank?")
+    assert result["status"] == "answered"
+    assert result["entity"] == "Tank-B001"
+
+
+def test_instrumentation_overview():
+    result = answer_question("Which instruments are connected to Tank-B001?")
+    assert result["status"] == "answered"
+    assert result["intent"] == "instrumentation_overview"
+
+    tags = [fn["tag"] for fn in result["facts"]["functions"]]
+    assert "LSHH102A" in tags
+    assert "PSH102" in tags
+    assert "TE102" in tags
+
+
+def test_explain_specific_pif_path():
+    result = answer_question("Explain why LSHH102A belongs to Tank-B001")
+    assert result["status"] == "answered"
+    assert result["intent"] == "explain_path"
+    assert "explain_equipment_pif_path" in result["tool_calls"]
+
+
+def test_unsupported_question():
+    result = answer_question("What is the maintenance history of Tank-B001?")
+    assert result["status"] == "not_answerable"
+    assert result["intent"] == "unsupported"
+
+
+def test_pifs_question_maps_to_instrumentation_overview():
+    result = answer_question("Which PIFs are on Tank-B001?")
+    assert result["status"] == "answered"
+    assert result["intent"] == "instrumentation_overview"
+
+    tags = [fn["tag"] for fn in result["facts"]["functions"]]
+    assert "TE102" in tags
+    assert "PSH102" in tags

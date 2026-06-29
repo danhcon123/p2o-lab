@@ -133,7 +133,7 @@ SELECT ?label ?number ?category ?function_code WHERE {
   ?pif rdfs:label ?label .
   OPTIONAL { ?pif dexpi:processInstrumentationFunctionNumber ?number . }
   OPTIONAL { ?pif dexpi:processInstrumentationFunctionCategory ?category . }
-  OPTIONAL { ?pif dexpi:processInstrumentationFunctions ?function . }
+  OPTIONAL { ?pif dexpi:processInstrumentationFunctions ?function_code . }
 }
 ORDER BY ?label
 """

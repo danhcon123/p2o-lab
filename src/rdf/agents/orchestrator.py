@@ -1,23 +1,39 @@
 from __future__ import annotations
-from .fallback_intent import detect_intent, detect_entity
+
+from .fallback_intent import detect_intent, detect_entity, detect_pif_tag
+
 from ..tools.capacity import get_equipment_capacity
 from ..tools.level_monitoring import get_level_monitoring
+from ..tools.instrumentation import get_instrumentation_functions
+from ..tools.explain_path import explain_equipment_pif_path
+from ..tools.search import search_equipment, search_pifs
+
 
 # intent -> (tool function, tool name string for the trace)
 _TOOL_FOR_INTENT = {
-    "equipment_capacity": (get_equipment_capacity, "get_equipment_capacity"),
-    "level_monitoring":   (get_level_monitoring, "get_level_monitoring"),
+    "equipment_capacity": (
+        get_equipment_capacity,
+        "get_equipment_capacity",
+    ),
+    "level_monitoring": (
+        get_level_monitoring,
+        "get_level_monitoring",
+    ),
+    "instrumentation_overview": (
+        get_instrumentation_functions,
+        "get_instrumentation_functions",
+    ),
 }
 
 
 def answer_question(question: str) -> dict:
     intent = detect_intent(question)
-    entity = detect_entity(question)
+    raw_entity = detect_entity(question)
 
     trace = {
         "question": question,
         "intent": intent,
-        "entity": entity,
+        "entity": raw_entity,
         "tool_calls": [],
         "facts": {},
         "status": "not_answerable",
@@ -33,14 +49,24 @@ def answer_question(question: str) -> dict:
         )
         return trace
 
-    # No entity -> can't query.
-    if entity is None:
+    # Resolve raw entity to canonical equipment label.
+    equipment = _resolve_equipment(question, raw_entity)
+
+    if equipment is None:
         trace["answer"] = "I could not identify which equipment the question is about."
         return trace
 
+    trace["entity"] = equipment
+
+    # Special handling for explain_path because it needs equipment + PIF tag.
+    if intent == "explain_path":
+        return _answer_explain_path(question, trace, equipment)
+
+    # Normal one-equipment tools.
     tool_fn, tool_name = _TOOL_FOR_INTENT[intent]
+
     trace["tool_calls"].append(tool_name)
-    result = tool_fn(entity)
+    result = tool_fn(equipment)
     trace["facts"] = result
 
     if result.get("status") == "answered":
@@ -48,15 +74,214 @@ def answer_question(question: str) -> dict:
         trace["answer"] = _format_answer(intent, result)
     else:
         trace["answer"] = (
-            f"I could not find this information for {entity} in the RDF graph."
+            f"I could not find this information for {equipment} in the RDF graph."
         )
+
     return trace
+
+
+def _resolve_equipment(question: str, raw_entity: str | None) -> str | None:
+    """
+    Resolve user wording to canonical equipment label.
+
+    Examples:
+    - Tank-B001 -> Tank-B001
+    - B001      -> Tank-B001
+    - tank      -> Tank-B001
+    """
+
+    # 1. Try explicit entity first.
+    if raw_entity is not None:
+        result = search_equipment(raw_entity)
+        candidate = _first_candidate_label(result)
+        if candidate:
+            return candidate
+
+    # 2. Try common natural-language equipment words.
+    q = question.lower()
+
+    equipment_words = [
+        "tank",
+        "vessel",
+        "pump",
+        "junction",
+        "behälter",
+        "behaelter",
+        "pumpe",
+    ]
+
+    for word in equipment_words:
+        if word in q:
+            result = search_equipment(word)
+            candidate = _first_candidate_label(result)
+            if candidate:
+                return candidate
+
+    return None
+
+
+def _first_candidate_label(search_result: dict) -> str | None:
+    """
+    Your search tools return:
+    {
+      "candidates": [...]
+    }
+
+    This helper extracts the first candidate label.
+    """
+    if search_result.get("status") != "answered":
+        return None
+
+    candidates = search_result.get("candidates", [])
+    if not candidates:
+        return None
+
+    return candidates[0].get("label")
+
+
+def _answer_explain_path(question: str, trace: dict, equipment: str) -> dict:
+    """
+    Explain RDF path from equipment to one PIF.
+
+    Needs:
+    - equipment, e.g. Tank-B001
+    - PIF tag, e.g. LSHH102A
+    """
+
+    raw_tag = detect_pif_tag(question)
+    pif_label = _resolve_pif_label(question, raw_tag)
+    # pif_tag = _resolve_pif_tag(question, raw_tag)
+
+    if pif_label is None:
+        trace["tool_calls"].append("search_pifs")
+        trace["status"] = "not_answerable"
+        trace["answer"] = (
+            f"I found the equipment {equipment}, but I could not identify which "
+            "instrument/PIF tag should be explained. Please specify a tag such as "
+            "LSHH102A, PSH102, TE102, or TT102A."
+        )
+        return trace
+
+    trace["tool_calls"].append("explain_equipment_pif_path")
+    result = explain_equipment_pif_path(equipment, pif_label)
+    trace["facts"] = result
+
+    if result.get("status") == "answered":
+        trace["status"] = "answered"
+        trace["answer"] = _format_answer("explain_path", result)
+    else:
+        trace["answer"] = (
+            f"I could not prove the RDF path between {equipment} and {pif_label}."
+        )
+
+    return trace
+
+
+def _resolve_pif_label(question: str, raw_tag: str | None) -> str | None:
+    """
+    Resolve explicit or vague PIF wording to a label.
+
+    Important:
+    explain_equipment_pif_path() expects the rdfs:label value:
+    - PIF_LSHH102A
+
+    Not only the short tag:
+    - LSHH102A
+    """
+
+    if raw_tag is not None:
+        result = search_pifs(raw_tag)
+        candidate = _first_pif_label(result)
+
+        if candidate:
+            return candidate or raw_tag
+
+        # Safe fallback for explicit tags
+        # LSHH102A -> PIF_LSHH102A
+        if raw_tag.upper().startswith("PIF_"):
+            return raw_tag.upper()
+
+        return f"PIF_{raw_tag.upper()}"
+    
+    result = search_pifs(question)
+
+    if result.get("status") != "answered":
+        return None
+
+    candidates = result.get("candidates", [])
+
+    # Only auto-select if unambiguos.
+    if len(candidates) == 1:
+        return candidates[0].get("label")
+
+    return None
+
+
+def _first_pif_label(search_result: dict) -> str | None:
+    """
+    Extract RDF PIF label from search_pifs() result.
+
+    search_pifs() returns both:
+    - label: PIF_LSHH102A
+    - tag: LSHH102A
+    """
+    if search_result.get("status") != "answered":
+        return None
+
+    candidates = search_result.get("candidates", [])
+
+    if not candidates:
+        return None
+
+    return candidates[0].get("label")
 
 
 def _format_answer(intent: str, result: dict) -> str:
     if intent == "equipment_capacity":
-        return f"{result['equipment']} has a nominal capacity volume of {result['capacity']} {result['unit']}."
+        return (
+            f"{result['equipment']} has a nominal capacity volume of "
+            f"{result['capacity']} {result['unit']}."
+        )
+
     if intent == "level_monitoring":
         fns = ", ".join(result["functions"])
-        return f"Yes. {result['equipment']} has filling-level monitoring using {fns}."
+        return (
+            f"Yes. {result['equipment']} has filling-level monitoring using {fns}."
+        )
+
+    if intent == "instrumentation_overview":
+        functions = result.get("functions", [])
+
+        if not functions:
+            return f"No instrumentation functions were found for {result['equipment']}."
+
+        tags = ", ".join(fn["tag"] for fn in functions)
+        return (
+            f"{result['equipment']} has the following instrumentation functions: "
+            f"{tags}."
+        )
+
+    if intent == "explain_path":
+        equipment = result.get("equipment")
+        pif = result.get("pif") or result.get("pif_tag") or result.get("tag")
+
+        path = result.get("path", [])
+        if path:
+            path_text = " -> ".join(path)
+            return f"{pif} is connected to {equipment} through this RDF path: {path_text}."
+
+        return f"The RDF graph contains a valid connection between {equipment} and {pif}."
+
     return ""
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("question", type=str)
+    args = parser.parse_args()
+
+    result = answer_question(args.question)
+    print(json.dumps(result, indent=2, ensure_ascii=False))
