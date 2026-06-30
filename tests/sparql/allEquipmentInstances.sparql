@@ -2,10 +2,11 @@ PREFIX dexpi: <http://www.dexpi.org#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 # this query needs RDFS or OWL inference on the dexpi class hierarchy
-SELECT *
+SELECT ?tag ?label ?eq_node
 {
     ?eq_node a dexpi:Equipment .
     OPTIONAL { ?eq_node rdfs:label ?label }
     OPTIONAL { ?eq_node dexpi:tagName ?tag }
 }
+ORDER BY ?tag
 LIMIT 100

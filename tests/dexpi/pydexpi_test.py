@@ -3,7 +3,7 @@
 from pydexpi.loaders import ProteusSerializer
 
 directory_path = "tests/dexpi"
-filename = "AEM_PID.xml"
+filename = "C01V04-VER.EX01.xml"
 my_loader = ProteusSerializer()
 dexpi_model = my_loader.load(directory_path, filename)
 i=1
