@@ -1,0 +1,2190 @@
+@prefix dexpi: <http://www.dexpi.org#> .
+@prefix ex: <http://example.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:0f4c08a8-e7b7-461f-9b69-e88acf0c412e a dexpi:ConceptualModel ;
+    dexpi:hasActuatingSystem ex:42c4903c-ff3d-41d9-ac32-772f5764b00a,
+        ex:bf44a5bb-d2ff-49b4-ae98-23b8527bc359,
+        ex:d6e3ddce-2ac0-4d4f-b63a-ca0378ca329b ;
+    dexpi:hasInstrumentationLoopFunction ex:497e914a-efb7-4947-8d15-f3440736933b,
+        ex:a47610e8-f67f-4b58-88de-d7ce1b1c88de,
+        ex:bffbaa6f-5370-46a4-a563-b84eb8e9069f,
+        ex:e44bcb29-6fb9-404e-9b65-4c4d7b5c855b ;
+    dexpi:hasMetaData ex:e1c782f0-c906-4537-9b31-121731f72bfe ;
+    dexpi:hasPipingNetworkSystem ex:36bdb85a-42ea-4cc7-91b1-a16dcc236811,
+        ex:542c1f69-e262-4ccc-b24c-f0e5430527ee,
+        ex:5518989c-daed-40b8-8ee2-6cf922ba7a70,
+        ex:77cd04c7-0de2-49f8-9b87-5d20211e58f0,
+        ex:7ad6b8ee-0881-48a0-84e9-2763a671857c,
+        ex:96842d03-73ad-46b7-b04b-90dec9ff1fec,
+        ex:9d2b00e9-5cb5-4eed-b871-f29cea2c8063,
+        ex:b6914f15-8101-47e7-aac0-af12af243fc4,
+        ex:ce74ec9e-161f-47b2-97f7-4ff7aa0b45ad,
+        ex:dc35a992-4ba6-4b76-8d05-da577d14127f,
+        ex:f4bbf97f-bf3b-4ec4-8c5e-eda4cb34f51f ;
+    dexpi:hasProcessInstrumentationFunction ex:8ed860c8-fac1-42f7-ba26-db619e204bd1,
+        ex:9d0263e4-d852-40f2-8baf-d7a87b62ab71,
+        ex:c0c262e3-baa0-4ec8-9037-ac15011acbd3,
+        ex:f770896a-acdf-47ac-a6df-c414057d608f ;
+    dexpi:hasTaggedPlantItem ex:2c9f3df7-2a18-4156-9b03-d8c95d2982ec,
+        ex:3d6f1480-8eae-43f5-8fd6-a3ccae7053c0,
+        ex:5ce9de2c-89fe-4109-8956-d27055b6867f,
+        ex:dc03c968-3967-4cae-8491-bbdc5381b6cc,
+        ex:de77d8e9-43c4-45a9-8a36-3de3e74614b6 ;
+    dexpi:label_description "The conceptual content of a DexpiModel, i.e., engineering information independent from its graphical representation." ;
+    dexpi:labels "ConceptualModel" .
+
+ex:02443e52-1cb0-4c7a-80c1-d576f567c2b0 a dexpi:ControlledActuator ;
+    rdfs:label "ControlledActuator-2" ;
+    dexpi:deviceTypeName "general" ;
+    dexpi:failAction "fail close" ;
+    dexpi:failActionRepresentation "F.C." ;
+    dexpi:label_description "A transducer that is intended to convert energy (electric, mechanical, pneumatic or hydraulic) from an external source into kinetic energy (motion) in response to a signal or power input." ;
+    dexpi:labels "ControlledActuator:CustomAttributeOwner" ;
+    dexpi:subTagName "HV4750.01_YC" .
+
+ex:09927423-cc41-4a86-ae2f-48d798cac5b3 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-59" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:09f936ee-13fe-489e-a776-ef5e4494aa09 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-32" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:0e997871-444d-4cc2-84d2-02292ade60c9 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-60" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:106a4530-cb0a-4fc5-bd8a-4eae0e225eed a dexpi:Chamber ;
+    rdfs:label "Chamber-8" ;
+    dexpi:label_description "A physical object that is an enclosed space (from http://data.posccaesar.org/rdl/RDS903151421)." ;
+    dexpi:labels "Chamber:CustomAttributeOwner" ;
+    dexpi:lowerLimitDesignPressure "-0.1 bar" ;
+    dexpi:lowerLimitDesignTemperature "-45.0 °C" ;
+    dexpi:materialOfConstructionCode "1.4305" ;
+    dexpi:nominalDiameter "20000.0 mm" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:subTagName "Chamber 2" ;
+    dexpi:upperLimitDesignPressure "0.05 bar" ;
+    dexpi:upperLimitDesignTemperature "100.0 °C" .
+
+ex:16c399f3-4c01-409f-b684-5611053c3fba a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-2" ;
+    dexpi:fluidCode "MNb" ;
+    dexpi:hasConnection ex:20d8755d-91f0-4bd1-b3bc-6ba6457d1478 ;
+    dexpi:hasSourceItem ex:3cdb3d0c-6412-4406-8e80-5c1b8025d5e6 ;
+    dexpi:hasTargetItem ex:2d8b2f2c-854d-448b-982b-6dfe34888684 ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "primary segment" ;
+    dexpi:segmentNumber "S1" .
+
+ex:1c13df42-b443-4eb4-99b5-1c603514061f a dexpi:PipingNode ;
+    rdfs:label "PipingNode-24" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:1de75ffb-d754-489e-b95a-8bea4d6ae578 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-45" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:1f04aae7-ccec-4151-8e65-81a454775286 a dexpi:SignalConveyingFunction ;
+    rdfs:label "SignalConveyingFunction-1" ;
+    dexpi:hasSource ex:c0c262e3-baa0-4ec8-9037-ac15011acbd3 ;
+    dexpi:hasTarget ex:2ee0171b-244d-4c57-95ef-eed61b4a3267 ;
+    dexpi:label_description "A function for conveying a signal." ;
+    dexpi:labels "SignalConveyingFunction:CustomAttributeOwner" .
+
+ex:1f4406e0-bd67-4c40-83ce-a76e09c3ddf7 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-44" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:207bc5ca-b899-4a0b-b5cb-efd0e4482c08 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:db81c43c-630b-4dc8-ad39-23dc8624ed9f ;
+    dexpi:hasTargetItem ex:5f57d68f-ab98-4fd6-81a9-11e4e10782d8 ;
+    dexpi:hasTargetNode ex:cc3ee31b-0a69-44fe-81e4-3269ffcb5aee ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:20bcec2c-25f6-4160-9dcc-c25fc70bbb2c a dexpi:SignalConveyingFunction ;
+    rdfs:label "SignalConveyingFunction-2" ;
+    dexpi:hasSource ex:9d0263e4-d852-40f2-8baf-d7a87b62ab71 ;
+    dexpi:hasTarget ex:27764422-b835-4eb0-ad58-08d48219a94e ;
+    dexpi:label_description "A function for conveying a signal." ;
+    dexpi:labels "SignalConveyingFunction:CustomAttributeOwner" .
+
+ex:20d8755d-91f0-4bd1-b3bc-6ba6457d1478 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:3cdb3d0c-6412-4406-8e80-5c1b8025d5e6 ;
+    dexpi:hasTargetItem ex:2d8b2f2c-854d-448b-982b-6dfe34888684 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:21c6a839-bd8f-4c18-b43f-bd5406fa3818 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:d1a960d5-85f5-4f98-9412-cda96db619a4 ;
+    dexpi:hasTargetItem ex:36eadef6-ccd3-4c8b-97b6-10e52f443dc3 ;
+    dexpi:hasTargetNode ex:7072e77a-3ac6-4c3d-9ba4-813b658ebf3a ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:248885c7-b9d8-4f93-ae3c-001151f837f2 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-10" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:4fc532b4-0f79-4138-96f2-f33a0c2381d4 ;
+    dexpi:hasItem ex:af1bae93-8ac7-4b2a-8a76-2b48c671828c ;
+    dexpi:hasSourceItem ex:4985dd30-5ae5-4cc4-9fc6-784c60ef70f4 ;
+    dexpi:hasTargetItem ex:af1bae93-8ac7-4b2a-8a76-2b48c671828c ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "secondary segment" ;
+    dexpi:segmentNumber "S2" .
+
+ex:29118649-8c81-4f4f-9414-5e04c107a21b a dexpi:Nozzle ;
+    rdfs:label "Nozzle-18" ;
+    dexpi:hasNode ex:345bf04f-2a44-4cfb-89f7-560eca431b85 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N3" .
+
+ex:292fc9ed-7559-4561-9af5-444ded3c56f4 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-61" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:2a07f4b8-e8a5-45c3-8dbf-96763f2089a7 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:ae747f18-aebb-4c71-9d40-d1187d5644ac ;
+    dexpi:hasTargetItem ex:29596b72-ede1-4033-98a1-a9530c96cf2f ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:2b613ba4-3d4e-4235-9da8-dc787b42b577 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-34" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:2c9f3df7-2a18-4156-9b03-d8c95d2982ec a dexpi:TubularHeatExchanger ;
+    rdfs:label "TubularHeatExchanger-1" ;
+    dexpi:designHeatFlowRate "313.0 kW" ;
+    dexpi:designHeatTransferArea "46.8 m2" ;
+    dexpi:hasChamber ex:380b1c05-1bf5-478f-9cda-eb9b3357b716,
+        ex:7be124e0-4add-4180-aa59-3092cf8514a6 ;
+    dexpi:hasNozzle ex:008de8b3-d314-4a1b-a798-bbef3754cb2e,
+        ex:5f888973-1143-405f-9a87-4c3a705d5419,
+        ex:75acd3c1-5b36-4f20-a377-c4b09a309095,
+        ex:97128dbd-a05d-429b-a95a-bf34768a0e9f ;
+    dexpi:hasTubeBundle ex:e9c30584-b3ce-46cb-8d66-c289fd4c41b5 ;
+    dexpi:label_description "An indirect contact heat exchanger that separates the hot and cold fluids by tubes (from http://data.posccaesar.org/rdl/RDS13971182)." ;
+    dexpi:labels "TubularHeatExchanger:HeatExchanger:Equipment:ChamberOwner:NozzleOwner:TaggedPlantItem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:tagName "H1008" ;
+    dexpi:tagNamePrefix "H" ;
+    dexpi:tagNameSequenceNumber "1008" ;
+    dexpi:tagNameSuffix "" .
+
+ex:2f3f61ff-52e5-4bea-869f-d2930e03f52f a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:64321e52-1540-480b-a99c-97d294f35f9e ;
+    dexpi:hasTargetItem ex:181b627b-a788-48ea-b51a-2c463b63b733 ;
+    dexpi:hasTargetNode ex:f764db1b-8213-4e9b-aa7e-a89c04756674 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:2f6d1277-a249-4eeb-8a21-9d267687e500 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-15" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:9fd47893-3ae6-4648-9f00-1bb7d72951e1 ;
+    dexpi:hasSourceItem ex:5b237fac-6e4e-4ec1-919e-c57b155a522e ;
+    dexpi:hasTargetItem ex:008de8b3-d314-4a1b-a798-bbef3754cb2e ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "secondary segment" ;
+    dexpi:segmentNumber "S7" .
+
+ex:31d0da25-7da8-4a8c-b879-92f256edbdc0 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-51" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:328adaa8-151e-41e8-83e1-505977a1fcfb a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:36eadef6-ccd3-4c8b-97b6-10e52f443dc3 ;
+    dexpi:hasSourceNode ex:8a49f73f-bc15-4f27-8c17-edbcb0cc67d3 ;
+    dexpi:hasTargetItem ex:8de6783d-ec74-4e53-99e4-eec072e2a2c1 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:32f384ab-2d63-40a2-af44-39c883959a88 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-55" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:33051330-2240-45b5-80f4-2e7e3baa6547 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:97128dbd-a05d-429b-a95a-bf34768a0e9f ;
+    dexpi:hasTargetItem ex:e2d4067b-85e2-4cba-9b04-d080889e9041 ;
+    dexpi:hasTargetNode ex:251686b4-5d81-4356-8fe3-f4445d505b6e ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:333add0e-0211-4c1c-bb71-331608a16a2b a dexpi:PipingNode ;
+    rdfs:label "PipingNode-16" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:344ad578-873a-4359-becf-20fe0fae3aa8 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-20" ;
+    dexpi:fluidCode "WKa" ;
+    dexpi:hasConnection ex:7c1a311b-6d8d-44dc-ab41-676cf7ec3993 ;
+    dexpi:hasTargetItem ex:afaee25a-8dee-43de-babe-de2065e6ecb5 ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "secondary segment" ;
+    dexpi:segmentNumber "S1" .
+
+ex:345bf04f-2a44-4cfb-89f7-560eca431b85 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-58" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:35aac1f4-c5ad-4821-8c30-9240a9a9bbe3 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-7" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:aa910990-0e9c-42d4-a6f4-6f183db20cb8 ;
+    dexpi:hasItem ex:ae747f18-aebb-4c71-9d40-d1187d5644ac ;
+    dexpi:hasSourceItem ex:88d4e418-0c61-4374-84a0-5a660c477736 ;
+    dexpi:hasTargetItem ex:ae747f18-aebb-4c71-9d40-d1187d5644ac ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "73HG12" ;
+    dexpi:primarySecondaryPipingNetworkSegment "secondary segment" ;
+    dexpi:segmentNumber "S1" .
+
+ex:36280483-de38-4505-8e3d-43e28691f15a a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-19" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:7a5aa5f7-f9b5-4ab2-9592-1bac65594d89,
+        ex:e1800573-b918-41a8-af9a-c0482afafc00 ;
+    dexpi:hasItem ex:54838006-17da-4975-a22b-6969651ed63b ;
+    dexpi:hasSourceItem ex:5f888973-1143-405f-9a87-4c3a705d5419 ;
+    dexpi:hasTargetItem ex:9c10a5d5-01b6-4490-ab38-3075032be0dc ;
+    dexpi:insulationThickness "80.0 mm" ;
+    dexpi:insulationType "Q" ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "secondary segment" ;
+    dexpi:segmentNumber "S1" .
+
+ex:36bdb85a-42ea-4cc7-91b1-a16dcc236811 a dexpi:PipingNetworkSystem ;
+    rdfs:label "PipingNetworkSystem-4" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasSegment ex:39fbf813-84ee-4a52-a8b6-9bd98d369838,
+        ex:ec1136d6-8ef2-486c-8ede-d5a7672032a4,
+        ex:fc76370e-b03f-4d68-95bb-7051e657516f ;
+    dexpi:label_description "A fluid system of interconnected piping network branches limited by Unit Operation Inlet/Outlet and  Piping Network Terminators. In this context Piping includes e.g. plumbing and tubing (from http://data.posccaesar.org/rdl/RDS270359)." ;
+    dexpi:labels "PipingNetworkSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:lineNumber "47124" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" .
+
+ex:38563539-e126-458a-844d-338407bdf565 a dexpi:Chamber ;
+    rdfs:label "Chamber-5" ;
+    dexpi:label_description "A physical object that is an enclosed space (from http://data.posccaesar.org/rdl/RDS903151421)." ;
+    dexpi:labels "Chamber:CustomAttributeOwner" ;
+    dexpi:lowerLimitDesignPressure "-0.5 bar" ;
+    dexpi:lowerLimitDesignTemperature "-45.0 °C" ;
+    dexpi:materialOfConstructionCode "1.4306" ;
+    dexpi:upperLimitDesignPressure "60.0 bar" ;
+    dexpi:upperLimitDesignTemperature "80.0 °C" .
+
+ex:39cfab2e-ecd4-46da-b697-206dba5431e2 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-52" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:39fbf813-84ee-4a52-a8b6-9bd98d369838 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-6" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:21c6a839-bd8f-4c18-b43f-bd5406fa3818,
+        ex:328adaa8-151e-41e8-83e1-505977a1fcfb ;
+    dexpi:hasItem ex:36eadef6-ccd3-4c8b-97b6-10e52f443dc3 ;
+    dexpi:hasSourceItem ex:d1a960d5-85f5-4f98-9412-cda96db619a4 ;
+    dexpi:hasTargetItem ex:8de6783d-ec74-4e53-99e4-eec072e2a2c1 ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "73HG12" ;
+    dexpi:primarySecondaryPipingNetworkSegment "primary segment" ;
+    dexpi:segmentNumber "S3" .
+
+ex:3d6f1480-8eae-43f5-8fd6-a3ccae7053c0 a dexpi:Tank ;
+    rdfs:label "Tank-1" ;
+    dexpi:cylinderLength "4.0 m" ;
+    dexpi:hasChamber ex:106a4530-cb0a-4fc5-bd8a-4eae0e225eed,
+        ex:3f28cdf1-723f-49bc-a8ef-94298022ce15 ;
+    dexpi:hasNozzle ex:29118649-8c81-4f4f-9414-5e04c107a21b,
+        ex:29596b72-ede1-4033-98a1-a9530c96cf2f,
+        ex:2b6c711d-5404-4bc0-b81a-ac9fa45b14b6,
+        ex:9488cffb-8da7-48d6-9b74-71dd92d34a1b,
+        ex:9c10a5d5-01b6-4490-ab38-3075032be0dc,
+        ex:c850215e-6f9b-4646-bfd5-b9fd2353a259,
+        ex:e9c86e8f-634c-4494-a0d7-2d15a8de0636 ;
+    dexpi:label_description "A vessel intended to contain fluid for storage. Typically a receiving or collecting function for further distribution. Typically with a vertical and cylindrical or square shape and a flat or conical bottom (from http://data.posccaesar.org/rdl/RDS445139)." ;
+    dexpi:labels "Tank:Vessel:Equipment:ChamberOwner:NozzleOwner:TaggedPlantItem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:tagName "T4750" ;
+    dexpi:tagNamePrefix "T" ;
+    dexpi:tagNameSequenceNumber "4750" ;
+    dexpi:tagNameSuffix "" .
+
+ex:3f28cdf1-723f-49bc-a8ef-94298022ce15 a dexpi:Chamber ;
+    rdfs:label "Chamber-7" ;
+    dexpi:label_description "A physical object that is an enclosed space (from http://data.posccaesar.org/rdl/RDS903151421)." ;
+    dexpi:labels "Chamber:CustomAttributeOwner" ;
+    dexpi:lowerLimitDesignPressure "-0.1 bar" ;
+    dexpi:lowerLimitDesignTemperature "-45.0 °C" ;
+    dexpi:materialOfConstructionCode "1.4306" ;
+    dexpi:nominalDiameter "20000.0 mm" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:subTagName "Chamber 1" ;
+    dexpi:upperLimitDesignPressure "0.1 bar" ;
+    dexpi:upperLimitDesignTemperature "100.0 °C" .
+
+ex:3f7a3ee9-0362-4e4c-9af9-9d86b4ef1dcc a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:51668d66-b728-433e-96de-a4a32df13dcb ;
+    dexpi:hasTargetItem ex:d1a960d5-85f5-4f98-9412-cda96db619a4 ;
+    dexpi:hasTargetNode ex:9059c3d8-1c85-49e3-9364-24e133ebdea7 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:443ba91d-3f2c-42d8-824b-1ceaf3990fca a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:3612f2fd-3078-4c0c-a95d-e15f83b40a99 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:45ba5133-7635-4d57-945a-41b5b3704331 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-14" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:497e914a-efb7-4947-8d15-f3440736933b a dexpi:InstrumentationLoopFunction ;
+    rdfs:label "InstrumentationLoopFunction-3" ;
+    dexpi:hasProcessInstrumentationFunctions ex:9d0263e4-d852-40f2-8baf-d7a87b62ab71 ;
+    dexpi:instrumentationLoopFunctionNumber "4750.01" ;
+    dexpi:label_description "An identified collection of related ProcessInstrumentationFunctions that interact for a known purpose." ;
+    dexpi:labels "InstrumentationLoopFunction:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" .
+
+ex:4fc532b4-0f79-4138-96f2-f33a0c2381d4 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:4985dd30-5ae5-4cc4-9fc6-784c60ef70f4 ;
+    dexpi:hasTargetItem ex:af1bae93-8ac7-4b2a-8a76-2b48c671828c ;
+    dexpi:hasTargetNode ex:993b38d7-5c9a-4b51-b002-1a75140fefb7 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:527b31b9-b5e3-4d54-bcd1-307db47019bb a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:ffdb8bfc-975d-4e4b-8e58-eda6f22257af ;
+    dexpi:hasSourceNode ex:cf9d163c-31dc-4cad-8e11-e446ef06e5bb ;
+    dexpi:hasTargetItem ex:51668d66-b728-433e-96de-a4a32df13dcb ;
+    dexpi:hasTargetNode ex:a4e39385-746f-47b8-a2bb-789236e7b0c0 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:529b8d61-76aa-4852-9bf4-c31277cfc870 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:2b6c711d-5404-4bc0-b81a-ac9fa45b14b6 ;
+    dexpi:hasTargetItem ex:ffdb8bfc-975d-4e4b-8e58-eda6f22257af ;
+    dexpi:hasTargetNode ex:9644c35a-89e1-4393-b440-d36dc226f711 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:538a43c3-5e09-4e71-b761-f5ffc2200f35 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-35" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:542c1f69-e262-4ccc-b24c-f0e5430527ee a dexpi:PipingNetworkSystem ;
+    rdfs:label "PipingNetworkSystem-5" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasSegment ex:35aac1f4-c5ad-4821-8c30-9240a9a9bbe3,
+        ex:b236d5e1-08f2-45f3-8d54-5691fb9cdd43 ;
+    dexpi:label_description "A fluid system of interconnected piping network branches limited by Unit Operation Inlet/Outlet and  Piping Network Terminators. In this context Piping includes e.g. plumbing and tubing (from http://data.posccaesar.org/rdl/RDS270359)." ;
+    dexpi:labels "PipingNetworkSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:lineNumber "47125" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "73HG12" .
+
+ex:5518989c-daed-40b8-8ee2-6cf922ba7a70 a dexpi:PipingNetworkSystem ;
+    rdfs:label "PipingNetworkSystem-8" ;
+    dexpi:fluidCode "WKa" ;
+    dexpi:hasSegment ex:344ad578-873a-4359-becf-20fe0fae3aa8 ;
+    dexpi:label_description "A fluid system of interconnected piping network branches limited by Unit Operation Inlet/Outlet and  Piping Network Terminators. In this context Piping includes e.g. plumbing and tubing (from http://data.posccaesar.org/rdl/RDS270359)." ;
+    dexpi:labels "PipingNetworkSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:lineNumber "47130" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" .
+
+ex:55f44f60-86f3-4788-a3f1-e5b3444a0db9 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-22" ;
+    dexpi:fluidCode "QSa" ;
+    dexpi:hasConnection ex:fc945767-1f4b-4ace-94a7-0f323f478c46 ;
+    dexpi:hasTargetItem ex:75acd3c1-5b36-4f20-a377-c4b09a309095 ;
+    dexpi:insulationThickness "80.0 mm" ;
+    dexpi:insulationType "Q" ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "secondary segment" ;
+    dexpi:segmentNumber "S1" .
+
+ex:573e2324-ec76-4ed1-9f8a-eabcdfa174ec a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-16" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:a6bbbf5f-6d3f-4c91-8921-fc8d9d2fecfa ;
+    dexpi:hasItem ex:64321e52-1540-480b-a99c-97d294f35f9e ;
+    dexpi:hasSourceItem ex:5b237fac-6e4e-4ec1-919e-c57b155a522e ;
+    dexpi:hasTargetItem ex:64321e52-1540-480b-a99c-97d294f35f9e ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "primary segment" ;
+    dexpi:segmentNumber "S8" .
+
+ex:5849f327-eddd-411e-8bae-b6fdf793d2fa a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-17" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:9c51b185-c7dd-45b8-8ac6-5a95e993c5a8,
+        ex:c9a3620c-bd67-4286-b6d6-c6e492488d8c ;
+    dexpi:hasItem ex:56eb321f-9552-44af-91d6-5e451fd136cb,
+        ex:5f34cffa-0f1c-4af8-90c3-1868f4c43d89 ;
+    dexpi:hasSourceItem ex:64321e52-1540-480b-a99c-97d294f35f9e ;
+    dexpi:hasTargetItem ex:5f34cffa-0f1c-4af8-90c3-1868f4c43d89 ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "secondary segment" ;
+    dexpi:segmentNumber "S9" .
+
+ex:5b251c0f-b924-4f5b-a1ca-eb70ccdf9547 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-13" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:5c31ecb8-fb06-4544-966c-45d4db9dae6f a dexpi:PipingNode ;
+    rdfs:label "PipingNode-48" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:5ce9de2c-89fe-4109-8956-d27055b6867f a dexpi:CentrifugalPump ;
+    rdfs:label "CentrifugalPump-1" ;
+    dexpi:designPressureHead "10.0 m" ;
+    dexpi:designRotationalSpeed "600.0 min-1" ;
+    dexpi:designShaftPower "60.0 kW" ;
+    dexpi:designVolumeFlowRate "200.0 m3/h" ;
+    dexpi:hasChamber ex:38563539-e126-458a-844d-338407bdf565 ;
+    dexpi:hasImpeller ex:8bb13f45-e7e5-47dd-a1fe-628f21137671 ;
+    dexpi:hasNozzle ex:29efb95a-dc0d-4cff-ab56-487992b75093,
+        ex:3cdb3d0c-6412-4406-8e80-5c1b8025d5e6 ;
+    dexpi:label_description "A dynamic pump utilizing impellers provided with vanes generating centrifugal force to achieve the required pressure head (from http://data.posccaesar.org/rdl/RDS416834)." ;
+    dexpi:labels "CentrifugalPump:Pump:Equipment:ChamberOwner:NozzleOwner:TaggedPlantItem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:tagName "P4711" ;
+    dexpi:tagNamePrefix "P" ;
+    dexpi:tagNameSequenceNumber "4711" ;
+    dexpi:tagNameSuffix "" .
+
+ex:6171088b-9825-42bd-b50c-67c9f88eb58b a dexpi:SignalConveyingFunction ;
+    rdfs:label "SignalConveyingFunction-3" ;
+    dexpi:hasSource ex:8ed860c8-fac1-42f7-ba26-db619e204bd1 ;
+    dexpi:hasTarget ex:f771d88e-834f-416a-ae0d-d63ed56203b4 ;
+    dexpi:label_description "A function for conveying a signal." ;
+    dexpi:labels "SignalConveyingFunction:CustomAttributeOwner" .
+
+ex:6214f6fc-fab2-4b52-818e-a569595e81ff a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-9" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:9da81fd4-f138-4f80-9c01-ed1299d8fec7 ;
+    dexpi:hasItem ex:4985dd30-5ae5-4cc4-9fc6-784c60ef70f4 ;
+    dexpi:hasSourceItem ex:edaf3f77-29cb-47b7-ae6c-aaaa1970537b ;
+    dexpi:hasTargetItem ex:4985dd30-5ae5-4cc4-9fc6-784c60ef70f4 ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "primary segment" ;
+    dexpi:segmentNumber "S1" .
+
+ex:638965e9-60f4-4ac8-a5ec-4f8a2fab52a7 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-13" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:b2c4845e-998b-480a-9571-9e4b0265ffd4,
+        ex:d99d1689-cbe7-44e9-880a-87d6234d4c3b ;
+    dexpi:hasItem ex:345eb53a-c9b9-429e-96df-83e4c80635a8,
+        ex:34cfbbc4-819d-48ef-a596-f246106360ef ;
+    dexpi:hasSourceItem ex:db81c43c-630b-4dc8-ad39-23dc8624ed9f ;
+    dexpi:hasTargetItem ex:345eb53a-c9b9-429e-96df-83e4c80635a8 ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "secondary segment" ;
+    dexpi:segmentNumber "S5" .
+
+ex:64acc74c-4765-4c84-acec-684ba9cd7211 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-14" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:207bc5ca-b899-4a0b-b5cb-efd0e4482c08,
+        ex:c9a34283-aff0-45bb-b417-f581919cb9ce ;
+    dexpi:hasItem ex:5b237fac-6e4e-4ec1-919e-c57b155a522e,
+        ex:5f57d68f-ab98-4fd6-81a9-11e4e10782d8 ;
+    dexpi:hasSourceItem ex:db81c43c-630b-4dc8-ad39-23dc8624ed9f ;
+    dexpi:hasTargetItem ex:5b237fac-6e4e-4ec1-919e-c57b155a522e ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "primary segment" ;
+    dexpi:segmentNumber "S6" .
+
+ex:68d6e152-9040-413c-955b-f2b86c71d875 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-53" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:6cfed938-4ac9-4944-bd3c-459946d41bb3 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-23" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:74f22b8d-0240-4d24-b31c-4f1a74d2cc24 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-62" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "800" ;
+    dexpi:nominalDiameterRepresentation "DN 800" ;
+    dexpi:nominalDiameterStandard "DN 800 (ISO 6708)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:76e17043-3a21-4e19-a5ac-f8ebd90a92f4 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-23" ;
+    dexpi:fluidCode "QSb" ;
+    dexpi:hasConnection ex:33051330-2240-45b5-80f4-2e7e3baa6547,
+        ex:89c82e48-9b95-41d9-a036-7fe5a4ef7b66 ;
+    dexpi:hasItem ex:e2d4067b-85e2-4cba-9b04-d080889e9041 ;
+    dexpi:hasSourceItem ex:97128dbd-a05d-429b-a95a-bf34768a0e9f ;
+    dexpi:insulationThickness "80.0 mm" ;
+    dexpi:insulationType "Q" ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "secondary segment" ;
+    dexpi:segmentNumber "S1" .
+
+ex:77cd04c7-0de2-49f8-9b87-5d20211e58f0 a dexpi:PipingNetworkSystem ;
+    rdfs:label "PipingNetworkSystem-11" ;
+    dexpi:fluidCode "QSb" ;
+    dexpi:hasSegment ex:76e17043-3a21-4e19-a5ac-f8ebd90a92f4 ;
+    dexpi:insulationThickness "80.0 mm" ;
+    dexpi:insulationType "Q" ;
+    dexpi:label_description "A fluid system of interconnected piping network branches limited by Unit Operation Inlet/Outlet and  Piping Network Terminators. In this context Piping includes e.g. plumbing and tubing (from http://data.posccaesar.org/rdl/RDS270359)." ;
+    dexpi:labels "PipingNetworkSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:lineNumber "47141" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" .
+
+ex:77fd60c2-e36c-4b13-ad38-9d88430a3e97 a dexpi:Chamber ;
+    rdfs:label "Chamber-6" ;
+    dexpi:label_description "A physical object that is an enclosed space (from http://data.posccaesar.org/rdl/RDS903151421)." ;
+    dexpi:labels "Chamber:CustomAttributeOwner" ;
+    dexpi:lowerLimitDesignPressure "-1.0 bar" ;
+    dexpi:lowerLimitDesignTemperature "-45.0 °C" ;
+    dexpi:materialOfConstructionCode "1.4306" ;
+    dexpi:upperLimitDesignPressure "60.0 bar" ;
+    dexpi:upperLimitDesignTemperature "100.0 °C" .
+
+ex:7a5aa5f7-f9b5-4ab2-9592-1bac65594d89 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:54838006-17da-4975-a22b-6969651ed63b ;
+    dexpi:hasSourceNode ex:3cdb7254-18a7-46d0-a525-ff625000c9d7 ;
+    dexpi:hasTargetItem ex:9c10a5d5-01b6-4490-ab38-3075032be0dc ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:7ad6b8ee-0881-48a0-84e9-2763a671857c a dexpi:PipingNetworkSystem ;
+    rdfs:label "PipingNetworkSystem-2" ;
+    dexpi:fluidCode "MNb" ;
+    dexpi:hasSegment ex:16c399f3-4c01-409f-b684-5611053c3fba ;
+    dexpi:label_description "A fluid system of interconnected piping network branches limited by Unit Operation Inlet/Outlet and  Piping Network Terminators. In this context Piping includes e.g. plumbing and tubing (from http://data.posccaesar.org/rdl/RDS270359)." ;
+    dexpi:labels "PipingNetworkSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:lineNumber "47122" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" .
+
+ex:7c1a311b-6d8d-44dc-ab41-676cf7ec3993 a dexpi:Pipe ;
+    dexpi:hasTargetItem ex:afaee25a-8dee-43de-babe-de2065e6ecb5 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:7f2bf4f2-ba9f-4572-b1a1-2e637d39e3bc a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:3b612765-6cd4-4588-b59f-67f106804d39 ;
+    dexpi:hasSourceNode ex:475f9d98-de8e-44e8-a15a-e347a0b40f33 ;
+    dexpi:hasTargetItem ex:c850215e-6f9b-4646-bfd5-b9fd2353a259 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:8069c05c-3a2d-4e1f-a092-f50fa5d54377 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-21" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:84befc0b-e096-4968-883b-5d49f94b1632 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:5946fbc4-42f6-4776-a098-b7403ac18942 ;
+    dexpi:hasSourceNode ex:ca3e86b7-c668-4bd8-a541-2ff26463c788 ;
+    dexpi:hasTargetItem ex:29efb95a-dc0d-4cff-ab56-487992b75093 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:88bebe8a-258c-4f13-8785-29b68a1e7153 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-1" ;
+    dexpi:fluidCode "MNb" ;
+    dexpi:hasConnection ex:84befc0b-e096-4968-883b-5d49f94b1632 ;
+    dexpi:hasItem ex:5946fbc4-42f6-4776-a098-b7403ac18942 ;
+    dexpi:hasSourceItem ex:5946fbc4-42f6-4776-a098-b7403ac18942 ;
+    dexpi:hasTargetItem ex:29efb95a-dc0d-4cff-ab56-487992b75093 ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "primary segment" ;
+    dexpi:segmentNumber "S1" .
+
+ex:89c82e48-9b95-41d9-a036-7fe5a4ef7b66 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:e2d4067b-85e2-4cba-9b04-d080889e9041 ;
+    dexpi:hasSourceNode ex:0309f132-aba6-4c77-906e-b80b30d518b5 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:8bb13f45-e7e5-47dd-a1fe-628f21137671 a dexpi:Impeller ;
+    rdfs:label "Impeller-1" ;
+    dexpi:label_description "An energy converter component that is an assembly of rotating vanes within an enclosure which is used to impart energy to or derive energy from a fluid through dynamic force (from http://data.posccaesar.org/rdl/RDS414539)." ;
+    dexpi:labels "Impeller:CustomAttributeOwner" ;
+    dexpi:materialOfConstructionCode "1.4308" .
+
+ex:8d595b63-01ca-4118-a0b4-3d49a8b50108 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-18" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:2f3f61ff-52e5-4bea-869f-d2930e03f52f ;
+    dexpi:hasItem ex:181b627b-a788-48ea-b51a-2c463b63b733 ;
+    dexpi:hasSourceItem ex:64321e52-1540-480b-a99c-97d294f35f9e ;
+    dexpi:hasTargetItem ex:181b627b-a788-48ea-b51a-2c463b63b733 ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "primary segment" ;
+    dexpi:segmentNumber "S10" .
+
+ex:8ece3b53-a826-45a3-a3c7-a4120ff3af6a a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-21" ;
+    dexpi:fluidCode "WKb" ;
+    dexpi:hasConnection ex:443ba91d-3f2c-42d8-824b-1ceaf3990fca ;
+    dexpi:hasSourceItem ex:3612f2fd-3078-4c0c-a95d-e15f83b40a99 ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "secondary segment" ;
+    dexpi:segmentNumber "S1" .
+
+ex:93d5a1d7-cb0d-47ea-b2f8-71cf12264212 a dexpi:MeasuringLineFunction ;
+    rdfs:label "MeasuringLineFunction-3" ;
+    dexpi:hasSource ex:828b6ff8-d12b-4708-b78f-e3f7b66a0d2b ;
+    dexpi:hasTarget ex:8ed860c8-fac1-42f7-ba26-db619e204bd1 ;
+    dexpi:label_description "Information flow function for measured values." ;
+    dexpi:labels "MeasuringLineFunction:SignalConveyingFunction:CustomAttributeOwner" .
+
+ex:9488cffb-8da7-48d6-9b74-71dd92d34a1b a dexpi:Nozzle ;
+    rdfs:label "Nozzle-19" ;
+    dexpi:hasNode ex:74f22b8d-0240-4d24-b31c-4f1a74d2cc24 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N8" .
+
+ex:96842d03-73ad-46b7-b04b-90dec9ff1fec a dexpi:PipingNetworkSystem ;
+    rdfs:label "PipingNetworkSystem-3" ;
+    dexpi:fluidCode "MNb" ;
+    dexpi:hasSegment ex:ed769425-d7e0-452f-997c-3c8a1b8d71e2 ;
+    dexpi:label_description "A fluid system of interconnected piping network branches limited by Unit Operation Inlet/Outlet and  Piping Network Terminators. In this context Piping includes e.g. plumbing and tubing (from http://data.posccaesar.org/rdl/RDS270359)." ;
+    dexpi:labels "PipingNetworkSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:lineNumber "47123" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" .
+
+ex:9c51b185-c7dd-45b8-8ac6-5a95e993c5a8 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:64321e52-1540-480b-a99c-97d294f35f9e ;
+    dexpi:hasTargetItem ex:56eb321f-9552-44af-91d6-5e451fd136cb ;
+    dexpi:hasTargetNode ex:bbf4b0b2-ee05-4c3e-a64d-1084dcc441bf ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:9d2b00e9-5cb5-4eed-b871-f29cea2c8063 a dexpi:PipingNetworkSystem ;
+    rdfs:label "PipingNetworkSystem-6" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasSegment ex:248885c7-b9d8-4f93-ae3c-001151f837f2,
+        ex:2f6d1277-a249-4eeb-8a21-9d267687e500,
+        ex:573e2324-ec76-4ed1-9f8a-eabcdfa174ec,
+        ex:5849f327-eddd-411e-8bae-b6fdf793d2fa,
+        ex:6214f6fc-fab2-4b52-818e-a569595e81ff,
+        ex:638965e9-60f4-4ac8-a5ec-4f8a2fab52a7,
+        ex:64acc74c-4765-4c84-acec-684ba9cd7211,
+        ex:8d595b63-01ca-4118-a0b4-3d49a8b50108,
+        ex:ac6706c6-a54c-4e0a-a8c6-aa6ad81d1959,
+        ex:cbd350fe-873d-4a0d-b314-d8b2ffc1eec4 ;
+    dexpi:label_description "A fluid system of interconnected piping network branches limited by Unit Operation Inlet/Outlet and  Piping Network Terminators. In this context Piping includes e.g. plumbing and tubing (from http://data.posccaesar.org/rdl/RDS270359)." ;
+    dexpi:labels "PipingNetworkSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:lineNumber "47126" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" .
+
+ex:9da81fd4-f138-4f80-9c01-ed1299d8fec7 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:edaf3f77-29cb-47b7-ae6c-aaaa1970537b ;
+    dexpi:hasTargetItem ex:4985dd30-5ae5-4cc4-9fc6-784c60ef70f4 ;
+    dexpi:hasTargetNode ex:45f1930d-fa41-4858-a93e-fcceb9faa5a2 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:9f13bad7-72d7-4db4-96ae-d0ddb844ae09 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:4985dd30-5ae5-4cc4-9fc6-784c60ef70f4 ;
+    dexpi:hasTargetItem ex:88d4e418-0c61-4374-84a0-5a660c477736 ;
+    dexpi:hasTargetNode ex:8594fd29-bdcb-4b77-9b1a-d189a2a34ae9 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:9fd47893-3ae6-4648-9f00-1bb7d72951e1 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:5b237fac-6e4e-4ec1-919e-c57b155a522e ;
+    dexpi:hasTargetItem ex:008de8b3-d314-4a1b-a798-bbef3754cb2e ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:a134f0bb-ab5f-4a1d-8d26-bcd35fc56357 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:88d4e418-0c61-4374-84a0-5a660c477736 ;
+    dexpi:hasTargetItem ex:db81c43c-630b-4dc8-ad39-23dc8624ed9f ;
+    dexpi:hasTargetNode ex:61cf7d91-241a-4cb4-831a-0417014cb638 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:a1411121-633e-4be1-9c43-a321965c3296 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-47" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:a39881ff-2489-4de5-b077-67270b892d7a a dexpi:PipingNode ;
+    rdfs:label "PipingNode-49" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:a4259abf-7381-45c0-a993-3246932ce5bd a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:f3c0987a-6e7c-48ce-83a1-0c09f033d93d ;
+    dexpi:hasTargetItem ex:3b612765-6cd4-4588-b59f-67f106804d39 ;
+    dexpi:hasTargetNode ex:7d9b7fed-1865-4357-92df-08918ceac01a ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:a47610e8-f67f-4b58-88de-d7ce1b1c88de a dexpi:InstrumentationLoopFunction ;
+    rdfs:label "InstrumentationLoopFunction-2" ;
+    dexpi:hasProcessInstrumentationFunctions ex:c0c262e3-baa0-4ec8-9037-ac15011acbd3 ;
+    dexpi:instrumentationLoopFunctionNumber "4712.02" ;
+    dexpi:label_description "An identified collection of related ProcessInstrumentationFunctions that interact for a known purpose." ;
+    dexpi:labels "InstrumentationLoopFunction:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" .
+
+ex:a5dfd683-b1a3-4380-bac6-8f5f45a1acc4 a dexpi:OperatedValveReference ;
+    rdfs:label "OperatedValveReference-3" ;
+    dexpi:hasValve ex:e2d4067b-85e2-4cba-9b04-d080889e9041 ;
+    dexpi:label_description "A reference to an OperatedValve." ;
+    dexpi:labels "OperatedValveReference:CustomAttributeOwner" ;
+    dexpi:subTagName "TV4750.03_YV" .
+
+ex:a66fc206-1ffd-4128-b598-d93c6b73939e a dexpi:OperatedValveReference ;
+    rdfs:label "OperatedValveReference-1" ;
+    dexpi:hasValve ex:54838006-17da-4975-a22b-6969651ed63b ;
+    dexpi:label_description "A reference to an OperatedValve." ;
+    dexpi:labels "OperatedValveReference:CustomAttributeOwner" ;
+    dexpi:subTagName "PV4712.02_YV" .
+
+ex:a6bbbf5f-6d3f-4c91-8921-fc8d9d2fecfa a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:5b237fac-6e4e-4ec1-919e-c57b155a522e ;
+    dexpi:hasTargetItem ex:64321e52-1540-480b-a99c-97d294f35f9e ;
+    dexpi:hasTargetNode ex:6b6e4d6d-ac35-4d99-ae9e-654036498c88 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:a820fa99-499c-450b-988e-887814b60a05 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-31" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:aa910990-0e9c-42d4-a6f4-6f183db20cb8 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:88d4e418-0c61-4374-84a0-5a660c477736 ;
+    dexpi:hasTargetItem ex:ae747f18-aebb-4c71-9d40-d1187d5644ac ;
+    dexpi:hasTargetNode ex:3704d020-6576-42e2-b6c7-b9f651028104 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:ac6706c6-a54c-4e0a-a8c6-aa6ad81d1959 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-12" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:a134f0bb-ab5f-4a1d-8d26-bcd35fc56357 ;
+    dexpi:hasItem ex:db81c43c-630b-4dc8-ad39-23dc8624ed9f ;
+    dexpi:hasSourceItem ex:88d4e418-0c61-4374-84a0-5a660c477736 ;
+    dexpi:hasTargetItem ex:db81c43c-630b-4dc8-ad39-23dc8624ed9f ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "primary segment" ;
+    dexpi:segmentNumber "S4" .
+
+ex:b13cac65-2b90-4bcb-8697-f3718e2a0be4 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-50" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:b236d5e1-08f2-45f3-8d54-5691fb9cdd43 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-8" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:2a07f4b8-e8a5-45c3-8dbf-96763f2089a7 ;
+    dexpi:hasSourceItem ex:ae747f18-aebb-4c71-9d40-d1187d5644ac ;
+    dexpi:hasTargetItem ex:29596b72-ede1-4033-98a1-a9530c96cf2f ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "secondary segment" ;
+    dexpi:segmentNumber "S2" .
+
+ex:b2c4845e-998b-480a-9571-9e4b0265ffd4 a dexpi:DirectPipingConnection ;
+    dexpi:hasSourceItem ex:34cfbbc4-819d-48ef-a596-f246106360ef ;
+    dexpi:hasSourceNode ex:39d9c535-6350-42ff-bb0d-e9e80dbfb499 ;
+    dexpi:hasTargetItem ex:345eb53a-c9b9-429e-96df-83e4c80635a8 ;
+    dexpi:hasTargetNode ex:a6e90dfd-6adc-4282-add3-ef5c8bb91a04 ;
+    dexpi:label_description "A direct connection between two piping items, i.e. a connection that is not realized by a pipe." ;
+    dexpi:labels "DirectPipingConnection:PipingConnection" .
+
+ex:b6914f15-8101-47e7-aac0-af12af243fc4 a dexpi:PipingNetworkSystem ;
+    rdfs:label "PipingNetworkSystem-1" ;
+    dexpi:fluidCode "MNb" ;
+    dexpi:hasSegment ex:88bebe8a-258c-4f13-8785-29b68a1e7153 ;
+    dexpi:label_description "A fluid system of interconnected piping network branches limited by Unit Operation Inlet/Outlet and  Piping Network Terminators. In this context Piping includes e.g. plumbing and tubing (from http://data.posccaesar.org/rdl/RDS270359)." ;
+    dexpi:labels "PipingNetworkSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:lineNumber "47121" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" .
+
+ex:bffbaa6f-5370-46a4-a563-b84eb8e9069f a dexpi:InstrumentationLoopFunction ;
+    rdfs:label "InstrumentationLoopFunction-1" ;
+    dexpi:hasProcessInstrumentationFunctions ex:f770896a-acdf-47ac-a6df-c414057d608f ;
+    dexpi:instrumentationLoopFunctionNumber "4712.01" ;
+    dexpi:label_description "An identified collection of related ProcessInstrumentationFunctions that interact for a known purpose." ;
+    dexpi:labels "InstrumentationLoopFunction:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" .
+
+ex:c9a34283-aff0-45bb-b417-f581919cb9ce a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:5f57d68f-ab98-4fd6-81a9-11e4e10782d8 ;
+    dexpi:hasSourceNode ex:0449b70f-fe08-46ac-a284-7e306cd8dfa9 ;
+    dexpi:hasTargetItem ex:5b237fac-6e4e-4ec1-919e-c57b155a522e ;
+    dexpi:hasTargetNode ex:39ae3776-114f-4fc9-a424-9bdceb08ca16 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:c9a3620c-bd67-4286-b6d6-c6e492488d8c a dexpi:DirectPipingConnection ;
+    dexpi:hasSourceItem ex:56eb321f-9552-44af-91d6-5e451fd136cb ;
+    dexpi:hasSourceNode ex:44c049ae-08b7-403e-8c0e-5e4ed5af3053 ;
+    dexpi:hasTargetItem ex:5f34cffa-0f1c-4af8-90c3-1868f4c43d89 ;
+    dexpi:hasTargetNode ex:0eda1d76-5e81-4565-8dbc-a160e39b7d65 ;
+    dexpi:label_description "A direct connection between two piping items, i.e. a connection that is not realized by a pipe." ;
+    dexpi:labels "DirectPipingConnection:PipingConnection" .
+
+ex:cbd350fe-873d-4a0d-b314-d8b2ffc1eec4 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-11" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:9f13bad7-72d7-4db4-96ae-d0ddb844ae09 ;
+    dexpi:hasItem ex:88d4e418-0c61-4374-84a0-5a660c477736 ;
+    dexpi:hasSourceItem ex:4985dd30-5ae5-4cc4-9fc6-784c60ef70f4 ;
+    dexpi:hasTargetItem ex:88d4e418-0c61-4374-84a0-5a660c477736 ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "primary segment" ;
+    dexpi:segmentNumber "S3" .
+
+ex:cc01658c-52ff-4600-8240-1a7796f16a9c a dexpi:PipingNode ;
+    rdfs:label "PipingNode-54" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:ce74ec9e-161f-47b2-97f7-4ff7aa0b45ad a dexpi:PipingNetworkSystem ;
+    rdfs:label "PipingNetworkSystem-10" ;
+    dexpi:fluidCode "QSa" ;
+    dexpi:hasSegment ex:55f44f60-86f3-4788-a3f1-e5b3444a0db9 ;
+    dexpi:insulationThickness "80.0 mm" ;
+    dexpi:insulationType "Q" ;
+    dexpi:label_description "A fluid system of interconnected piping network branches limited by Unit Operation Inlet/Outlet and  Piping Network Terminators. In this context Piping includes e.g. plumbing and tubing (from http://data.posccaesar.org/rdl/RDS270359)." ;
+    dexpi:labels "PipingNetworkSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:lineNumber "47140" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" .
+
+ex:cf8bbeff-629b-47f8-87b5-668642e0b886 a dexpi:Displacer ;
+    rdfs:label "Displacer-1" ;
+    dexpi:label_description "An object that has the purpose of displacing a fluid." ;
+    dexpi:labels "Displacer:CustomAttributeOwner" ;
+    dexpi:materialOfConstructionCode "1.4305" .
+
+ex:d3e114f5-421a-4498-b6a7-7b27fa054c54 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-9" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:d670caed-eccf-492f-a9ed-9c0b9f99920c a dexpi:PipingNode ;
+    rdfs:label "PipingNode-57" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:d86ca6d7-0eef-4a60-ad85-e971970d8295 a dexpi:ControlledActuator ;
+    rdfs:label "ControlledActuator-3" ;
+    dexpi:deviceTypeName "general" ;
+    dexpi:failAction "fail open" ;
+    dexpi:failActionRepresentation "F.O." ;
+    dexpi:label_description "A transducer that is intended to convert energy (electric, mechanical, pneumatic or hydraulic) from an external source into kinetic energy (motion) in response to a signal or power input." ;
+    dexpi:labels "ControlledActuator:CustomAttributeOwner" ;
+    dexpi:subTagName "TV4750.03_YC" .
+
+ex:d99d1689-cbe7-44e9-880a-87d6234d4c3b a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:db81c43c-630b-4dc8-ad39-23dc8624ed9f ;
+    dexpi:hasTargetItem ex:34cfbbc4-819d-48ef-a596-f246106360ef ;
+    dexpi:hasTargetNode ex:edf05bcd-f893-4e43-aead-3c63dc37649c ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:dabaa474-4819-4f20-8cc8-1ea5e4647b89 a dexpi:OperatedValveReference ;
+    rdfs:label "OperatedValveReference-2" ;
+    dexpi:hasValve ex:3b612765-6cd4-4588-b59f-67f106804d39 ;
+    dexpi:label_description "A reference to an OperatedValve." ;
+    dexpi:labels "OperatedValveReference:CustomAttributeOwner" ;
+    dexpi:subTagName "HV4750.01_YV" .
+
+ex:db946112-8a8b-4d86-a08a-b7afe818b685 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-17" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:dc03c968-3967-4cae-8491-bbdc5381b6cc a dexpi:ReciprocatingPump ;
+    rdfs:label "ReciprocatingPump-1" ;
+    dexpi:designPressureHead "40.0 m" ;
+    dexpi:designRotationalSpeed "1400.0 min-1" ;
+    dexpi:designShaftPower "84.0 kW" ;
+    dexpi:designVolumeFlowRate "420.0 m3/h" ;
+    dexpi:hasChamber ex:77fd60c2-e36c-4b13-ad38-9d88430a3e97 ;
+    dexpi:hasDisplacer ex:cf8bbeff-629b-47f8-87b5-668642e0b886 ;
+    dexpi:hasNozzle ex:8de6783d-ec74-4e53-99e4-eec072e2a2c1,
+        ex:edaf3f77-29cb-47b7-ae6c-aaaa1970537b ;
+    dexpi:label_description "A positive displacement pump which contains a displacing element intended to be moved in a reciprocating movement to exert pressure on a fluid, typically moving within a cylindrical space (from http://data.posccaesar.org/rdl/RDS416969)." ;
+    dexpi:labels "ReciprocatingPump:Pump:Equipment:ChamberOwner:NozzleOwner:TaggedPlantItem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:tagName "P4712" ;
+    dexpi:tagNamePrefix "P" ;
+    dexpi:tagNameSequenceNumber "4712" ;
+    dexpi:tagNameSuffix "" .
+
+ex:dc35a992-4ba6-4b76-8d05-da577d14127f a dexpi:PipingNetworkSystem ;
+    rdfs:label "PipingNetworkSystem-7" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasSegment ex:36280483-de38-4505-8e3d-43e28691f15a ;
+    dexpi:insulationThickness "80.0 mm" ;
+    dexpi:insulationType "Q" ;
+    dexpi:label_description "A fluid system of interconnected piping network branches limited by Unit Operation Inlet/Outlet and  Piping Network Terminators. In this context Piping includes e.g. plumbing and tubing (from http://data.posccaesar.org/rdl/RDS270359)." ;
+    dexpi:labels "PipingNetworkSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:lineNumber "47127" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" .
+
+ex:dd9cabb9-0c60-4ea5-b70b-884a3fca0812 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-20" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:de77d8e9-43c4-45a9-8a36-3de3e74614b6 a dexpi:PlateHeatExchanger ;
+    rdfs:label "PlateHeatExchanger-1" ;
+    dexpi:designHeatFlowRate "313.0 kW" ;
+    dexpi:designHeatTransferArea "46.8 m2" ;
+    dexpi:hasChamber ex:41753bd3-16b7-4beb-8b40-c66d1d688491,
+        ex:9f3f2bca-2ba2-42d5-bfe4-6bc79cdb193b ;
+    dexpi:hasNozzle ex:2d8b2f2c-854d-448b-982b-6dfe34888684,
+        ex:3612f2fd-3078-4c0c-a95d-e15f83b40a99,
+        ex:afaee25a-8dee-43de-babe-de2065e6ecb5,
+        ex:f3c0987a-6e7c-48ce-83a1-0c09f033d93d ;
+    dexpi:label_description "A heat exchanger that uses metal plates to transfer heat between two fluids." ;
+    dexpi:labels "PlateHeatExchanger:HeatExchanger:Equipment:ChamberOwner:NozzleOwner:TaggedPlantItem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:plateHeight "850.0 mm" ;
+    dexpi:plateWidth "1100.0 mm" ;
+    dexpi:tagName "H1007" ;
+    dexpi:tagNamePrefix "H" ;
+    dexpi:tagNameSequenceNumber "1007" ;
+    dexpi:tagNameSuffix "" .
+
+ex:dfe3e29f-6d56-4b86-9e3f-d3cfa16cb50d a dexpi:ControlledActuator ;
+    rdfs:label "ControlledActuator-1" ;
+    dexpi:deviceTypeName "general" ;
+    dexpi:failAction "fail close" ;
+    dexpi:failActionRepresentation "F.C." ;
+    dexpi:label_description "A transducer that is intended to convert energy (electric, mechanical, pneumatic or hydraulic) from an external source into kinetic energy (motion) in response to a signal or power input." ;
+    dexpi:labels "ControlledActuator:CustomAttributeOwner" ;
+    dexpi:subTagName "PV4712.02_YC" .
+
+ex:e1800573-b918-41a8-af9a-c0482afafc00 a dexpi:Pipe ;
+    dexpi:hasSourceItem ex:5f888973-1143-405f-9a87-4c3a705d5419 ;
+    dexpi:hasTargetItem ex:54838006-17da-4975-a22b-6969651ed63b ;
+    dexpi:hasTargetNode ex:2648c62d-8506-4051-908b-a2adb39d6de4 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:e1c782f0-c906-4537-9b31-121731f72bfe a dexpi:MetaData ;
+    rdfs:label "MetaData-1" ;
+    dexpi:approvalDateRepresentation "2016-04-01" ;
+    dexpi:approverName "A. P. Prover" ;
+    dexpi:archiveNumber "XY923-463" ;
+    dexpi:checkerName "C. Hecker" ;
+    dexpi:confidentiality "confidential" ;
+    dexpi:creationDateRepresentation "2016-04-01" ;
+    dexpi:creatorName "A. Creator" ;
+    dexpi:designerName "D. E. Signer" ;
+    dexpi:drafterName "D. Rafter" ;
+    dexpi:drawingName "DEXPI example PID" ;
+    dexpi:drawingNumber "123/A93" ;
+    dexpi:enterpriseIdentificationCode "oil-gas-inc" ;
+    dexpi:enterpriseName "Oil & Gas, Inc." ;
+    dexpi:fileName "DEXPI_example_PID.xml." ;
+    dexpi:industrialComplexIdentificationCode "I-Chain" ;
+    dexpi:industrialComplexName "Isophorone Chain" ;
+    dexpi:label_description "A container for meta data about a DexpiModel." ;
+    dexpi:labels "MetaData:CustomAttributeOwner" ;
+    dexpi:lastModificationDateRepresentation "2016-04-02" ;
+    dexpi:plantAreaIdentificationCode "F4" ;
+    dexpi:plantSectionIdentificationCode "10" ;
+    dexpi:plantSectionName "Utilities" ;
+    dexpi:plantSystemIdentificationCode "X123" ;
+    dexpi:plantSystemName "System X123" ;
+    dexpi:plantTrainIdentificationCode "T456" ;
+    dexpi:plantTrainName "Train T456" ;
+    dexpi:processPlantIdentificationCode "ABC" ;
+    dexpi:processPlantName "ABC Plant" ;
+    dexpi:projectName "a project" ;
+    dexpi:projectNumber "P3.1415" ;
+    dexpi:projectRangeNumber "PR321" ;
+    dexpi:replacedDrawing "D321" ;
+    dexpi:responsibleDepartmentName "R2-D2" ;
+    dexpi:revisionNumber "R2.2" ;
+    dexpi:sheetFormat "DIN A3" ;
+    dexpi:sheetNumber "2a" ;
+    dexpi:siteIdentificationCode "DC" ;
+    dexpi:siteName "Dexpi City" ;
+    dexpi:subProjectName "a sub-project" ;
+    dexpi:subProjectNumber "P3.1415-SP2" ;
+    dexpi:totalNumberOfSheets 4 ;
+    dexpi:unitIdentificationCode "U-923-463" .
+
+ex:e44bcb29-6fb9-404e-9b65-4c4d7b5c855b a dexpi:InstrumentationLoopFunction ;
+    rdfs:label "InstrumentationLoopFunction-4" ;
+    dexpi:hasProcessInstrumentationFunctions ex:8ed860c8-fac1-42f7-ba26-db619e204bd1 ;
+    dexpi:instrumentationLoopFunctionNumber "4750.03" ;
+    dexpi:label_description "An identified collection of related ProcessInstrumentationFunctions that interact for a known purpose." ;
+    dexpi:labels "InstrumentationLoopFunction:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" .
+
+ex:e50d686d-21ee-4a11-9398-6bd810896912 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-7" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:e91aa5b8-1559-4f5e-9d7c-af6fc80a2682 a dexpi:MeasuringLineFunction ;
+    rdfs:label "MeasuringLineFunction-1" ;
+    dexpi:hasSource ex:68f6e42b-6046-4043-ab6b-8edaec79a8c5 ;
+    dexpi:hasTarget ex:f770896a-acdf-47ac-a6df-c414057d608f ;
+    dexpi:label_description "Information flow function for measured values." ;
+    dexpi:labels "MeasuringLineFunction:SignalConveyingFunction:CustomAttributeOwner" .
+
+ex:e9c30584-b3ce-46cb-8d66-c289fd4c41b5 a dexpi:TubeBundle ;
+    rdfs:label "TubeBundle-1" ;
+    dexpi:hasChamber ex:7be124e0-4add-4180-aa59-3092cf8514a6 ;
+    dexpi:label_description "A bundle that consists of several tubes assembled together allowing multiple flow paths from a single source (from http://data.posccaesar.org/rdl/RDS415259)." ;
+    dexpi:labels "TubeBundle:CustomAttributeOwner" ;
+    dexpi:tubeLength "2200.0 mm" ;
+    dexpi:tubeMaterialOfConstructionCode "1.4306" .
+
+ex:ec1136d6-8ef2-486c-8ede-d5a7672032a4 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-5" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:3f7a3ee9-0362-4e4c-9af9-9d86b4ef1dcc ;
+    dexpi:hasItem ex:d1a960d5-85f5-4f98-9412-cda96db619a4 ;
+    dexpi:hasSourceItem ex:51668d66-b728-433e-96de-a4a32df13dcb ;
+    dexpi:hasTargetItem ex:d1a960d5-85f5-4f98-9412-cda96db619a4 ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "73HG12" ;
+    dexpi:primarySecondaryPipingNetworkSegment "primary segment" ;
+    dexpi:segmentNumber "S2" .
+
+ex:ed769425-d7e0-452f-997c-3c8a1b8d71e2 a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-3" ;
+    dexpi:fluidCode "MNb" ;
+    dexpi:hasConnection ex:7f2bf4f2-ba9f-4572-b1a1-2e637d39e3bc,
+        ex:a4259abf-7381-45c0-a993-3246932ce5bd ;
+    dexpi:hasItem ex:3b612765-6cd4-4588-b59f-67f106804d39 ;
+    dexpi:hasSourceItem ex:f3c0987a-6e7c-48ce-83a1-0c09f033d93d ;
+    dexpi:hasTargetItem ex:c850215e-6f9b-4646-bfd5-b9fd2353a259 ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "primary segment" ;
+    dexpi:segmentNumber "S1" .
+
+ex:ee64b264-af62-40cc-92ee-0746455645c9 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-46" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:f2cc5093-3cda-44b9-98f9-dfea5db8444d a dexpi:PipingNode ;
+    rdfs:label "PipingNode-56" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:f4bbf97f-bf3b-4ec4-8c5e-eda4cb34f51f a dexpi:PipingNetworkSystem ;
+    rdfs:label "PipingNetworkSystem-9" ;
+    dexpi:fluidCode "WKb" ;
+    dexpi:hasSegment ex:8ece3b53-a826-45a3-a3c7-a4120ff3af6a ;
+    dexpi:label_description "A fluid system of interconnected piping network branches limited by Unit Operation Inlet/Outlet and  Piping Network Terminators. In this context Piping includes e.g. plumbing and tubing (from http://data.posccaesar.org/rdl/RDS270359)." ;
+    dexpi:labels "PipingNetworkSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:lineNumber "47131" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" .
+
+ex:fa473f5b-0214-46d8-af65-8cc35de8f419 a dexpi:MeasuringLineFunction ;
+    rdfs:label "MeasuringLineFunction-2" ;
+    dexpi:hasSource ex:0e45c712-58f1-4bb9-ba28-91522638ebb8 ;
+    dexpi:hasTarget ex:c0c262e3-baa0-4ec8-9037-ac15011acbd3 ;
+    dexpi:label_description "Information flow function for measured values." ;
+    dexpi:labels "MeasuringLineFunction:SignalConveyingFunction:CustomAttributeOwner" .
+
+ex:fc76370e-b03f-4d68-95bb-7051e657516f a dexpi:PipingNetworkSegment ;
+    rdfs:label "PipingNetworkSegment-4" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasConnection ex:527b31b9-b5e3-4d54-bcd1-307db47019bb,
+        ex:529b8d61-76aa-4852-9bf4-c31277cfc870 ;
+    dexpi:hasItem ex:51668d66-b728-433e-96de-a4a32df13dcb,
+        ex:ffdb8bfc-975d-4e4b-8e58-eda6f22257af ;
+    dexpi:hasSourceItem ex:2b6c711d-5404-4bc0-b81a-ac9fa45b14b6 ;
+    dexpi:hasTargetItem ex:51668d66-b728-433e-96de-a4a32df13dcb ;
+    dexpi:label_description "The piping limited by a Node and a Break, Node and Connector,  two Nodes, two Breaks, two Connectors or a Break and a Connector. The last five providing there are no Breaks or Connectors in between. In the last three cases the Segment will coincide with a Piping Branch (from http://data.posccaesar.org/rdl/RDS267704)." ;
+    dexpi:labels "PipingNetworkSegment:ActuatingElectricalLocation:CustomAttributeOwner:SensingLocation" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:primarySecondaryPipingNetworkSegment "primary segment" ;
+    dexpi:segmentNumber "S1" .
+
+ex:fc945767-1f4b-4ace-94a7-0f323f478c46 a dexpi:Pipe ;
+    dexpi:hasTargetItem ex:75acd3c1-5b36-4f20-a377-c4b09a309095 ;
+    dexpi:label_description "An elementary piece of piping, i.e., not interrupted by any item." ;
+    dexpi:labels "Pipe:CustomAttributeOwner:PipingConnection" .
+
+ex:0309f132-aba6-4c77-906e-b80b30d518b5 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-43" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:0449b70f-fe08-46ac-a284-7e306cd8dfa9 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-29" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:0e45c712-58f1-4bb9-ba28-91522638ebb8 a dexpi:ProcessSignalGeneratingFunction ;
+    rdfs:label "ProcessSignalGeneratingFunction-2" ;
+    dexpi:hasSensingLocation ex:5f34cffa-0f1c-4af8-90c3-1868f4c43d89 ;
+    dexpi:label_description "A function for instrumentation and/or control structures relating to Process Engineering" ;
+    dexpi:labels "ProcessSignalGeneratingFunction:CustomAttributeOwner:SignalConveyingFunctionSource:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:processSignalGeneratingFunctionNumber "PT4712.02" .
+
+ex:0eda1d76-5e81-4565-8dbc-a160e39b7d65 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-38" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:251686b4-5d81-4356-8fe3-f4445d505b6e a dexpi:PipingNode ;
+    rdfs:label "PipingNode-42" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:2648c62d-8506-4051-908b-a2adb39d6de4 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-40" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:27764422-b835-4eb0-ad58-08d48219a94e a dexpi:ActuatingFunction ;
+    rdfs:label "ActuatingFunction-2" ;
+    dexpi:actuatingFunctionNumber "HV4750.01" ;
+    dexpi:hasSystems ex:d6e3ddce-2ac0-4d4f-b63a-ca0378ca329b ;
+    dexpi:label_description "A function for acting control structures relating to the process." ;
+    dexpi:labels "ActuatingFunction:CustomAttributeOwner:SignalConveyingFunctionSource:SignalConveyingFunctionTarget:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" .
+
+ex:2ee0171b-244d-4c57-95ef-eed61b4a3267 a dexpi:ActuatingFunction ;
+    rdfs:label "ActuatingFunction-1" ;
+    dexpi:actuatingFunctionNumber "PV4712.02" ;
+    dexpi:hasSystems ex:42c4903c-ff3d-41d9-ac32-772f5764b00a ;
+    dexpi:label_description "A function for acting control structures relating to the process." ;
+    dexpi:labels "ActuatingFunction:CustomAttributeOwner:SignalConveyingFunctionSource:SignalConveyingFunctionTarget:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" .
+
+ex:3704d020-6576-42e2-b6c7-b9f651028104 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-12" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:39ae3776-114f-4fc9-a424-9bdceb08ca16 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-30" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:39d9c535-6350-42ff-bb0d-e9e80dbfb499 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-26" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:3cdb7254-18a7-46d0-a525-ff625000c9d7 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-41" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:42c4903c-ff3d-41d9-ac32-772f5764b00a a dexpi:ActuatingSystem ;
+    rdfs:label "ActuatingSystem-1" ;
+    dexpi:actuatingSystemNumber "PV4712.02" ;
+    dexpi:hasControlledActuator ex:dfe3e29f-6d56-4b86-9e3f-d3cfa16cb50d ;
+    dexpi:hasOperatedValveReference ex:a66fc206-1ffd-4128-b598-d93c6b73939e ;
+    dexpi:label_description "An assembly of artefacts that is designed to fulfill an ActuatingFunction." ;
+    dexpi:labels "ActuatingSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" .
+
+ex:44c049ae-08b7-403e-8c0e-5e4ed5af3053 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-37" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:45f1930d-fa41-4858-a93e-fcceb9faa5a2 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-15" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:475f9d98-de8e-44e8-a15a-e347a0b40f33 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-3" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:61cf7d91-241a-4cb4-831a-0417014cb638 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-22" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:68f6e42b-6046-4043-ab6b-8edaec79a8c5 a dexpi:ProcessSignalGeneratingFunction ;
+    rdfs:label "ProcessSignalGeneratingFunction-1" ;
+    dexpi:hasSensingLocation ex:345eb53a-c9b9-429e-96df-83e4c80635a8 ;
+    dexpi:label_description "A function for instrumentation and/or control structures relating to Process Engineering" ;
+    dexpi:labels "ProcessSignalGeneratingFunction:CustomAttributeOwner:SignalConveyingFunctionSource:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:processSignalGeneratingFunctionNumber "PT4712.01" .
+
+ex:6b6e4d6d-ac35-4d99-ae9e-654036498c88 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-33" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:7072e77a-3ac6-4c3d-9ba4-813b658ebf3a a dexpi:PipingNode ;
+    rdfs:label "PipingNode-10" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:7d9b7fed-1865-4357-92df-08918ceac01a a dexpi:PipingNode ;
+    rdfs:label "PipingNode-2" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:828b6ff8-d12b-4708-b78f-e3f7b66a0d2b a dexpi:ProcessSignalGeneratingFunction ;
+    rdfs:label "ProcessSignalGeneratingFunction-3" ;
+    dexpi:hasSensingLocation ex:e9c86e8f-634c-4494-a0d7-2d15a8de0636 ;
+    dexpi:label_description "A function for instrumentation and/or control structures relating to Process Engineering" ;
+    dexpi:labels "ProcessSignalGeneratingFunction:CustomAttributeOwner:SignalConveyingFunctionSource:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:processSignalGeneratingFunctionNumber "TT4750.03" .
+
+ex:8594fd29-bdcb-4b77-9b1a-d189a2a34ae9 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-19" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:8a49f73f-bc15-4f27-8c17-edbcb0cc67d3 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-11" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:9059c3d8-1c85-49e3-9364-24e133ebdea7 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-8" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:9644c35a-89e1-4393-b440-d36dc226f711 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-5" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:993b38d7-5c9a-4b51-b002-1a75140fefb7 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-18" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:a4e39385-746f-47b8-a2bb-789236e7b0c0 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-6" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:a6e90dfd-6adc-4282-add3-ef5c8bb91a04 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-27" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:bbf4b0b2-ee05-4c3e-a64d-1084dcc441bf a dexpi:PipingNode ;
+    rdfs:label "PipingNode-36" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:bf44a5bb-d2ff-49b4-ae98-23b8527bc359 a dexpi:ActuatingSystem ;
+    rdfs:label "ActuatingSystem-3" ;
+    dexpi:actuatingSystemNumber "TV4750.03" ;
+    dexpi:hasControlledActuator ex:d86ca6d7-0eef-4a60-ad85-e971970d8295 ;
+    dexpi:hasOperatedValveReference ex:a5dfd683-b1a3-4380-bac6-8f5f45a1acc4 ;
+    dexpi:label_description "An assembly of artefacts that is designed to fulfill an ActuatingFunction." ;
+    dexpi:labels "ActuatingSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" .
+
+ex:ca3e86b7-c668-4bd8-a541-2ff26463c788 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-1" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" .
+
+ex:cc3ee31b-0a69-44fe-81e4-3269ffcb5aee a dexpi:PipingNode ;
+    rdfs:label "PipingNode-28" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "50" ;
+    dexpi:nominalDiameterRepresentation "DN 50" ;
+    dexpi:nominalDiameterStandard "DN 50 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:cf9d163c-31dc-4cad-8e11-e446ef06e5bb a dexpi:PipingNode ;
+    rdfs:label "PipingNode-4" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "80" ;
+    dexpi:nominalDiameterRepresentation "DN 80" ;
+    dexpi:nominalDiameterStandard "DN 80 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:d6e3ddce-2ac0-4d4f-b63a-ca0378ca329b a dexpi:ActuatingSystem ;
+    rdfs:label "ActuatingSystem-2" ;
+    dexpi:actuatingSystemNumber "HV4750.01" ;
+    dexpi:hasControlledActuator ex:02443e52-1cb0-4c7a-80c1-d576f567c2b0 ;
+    dexpi:hasOperatedValveReference ex:dabaa474-4819-4f20-8cc8-1ea5e4647b89 ;
+    dexpi:label_description "An assembly of artefacts that is designed to fulfill an ActuatingFunction." ;
+    dexpi:labels "ActuatingSystem:CustomAttributeOwner:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" .
+
+ex:e9c86e8f-634c-4494-a0d7-2d15a8de0636 a dexpi:Nozzle ;
+    rdfs:label "Nozzle-17" ;
+    dexpi:hasNode ex:292fc9ed-7559-4561-9af5-444ded3c56f4 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N7" .
+
+ex:edf05bcd-f893-4e43-aead-3c63dc37649c a dexpi:PipingNode ;
+    rdfs:label "PipingNode-25" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" ;
+    dexpi:nominalDiameterNumericalValueRepresentation "25" ;
+    dexpi:nominalDiameterRepresentation "DN 25" ;
+    dexpi:nominalDiameterStandard "DN 25 (DIN 2448)" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" .
+
+ex:f764db1b-8213-4e9b-aa7e-a89c04756674 a dexpi:PipingNode ;
+    rdfs:label "PipingNode-39" ;
+    dexpi:label_description "A possible connection point for a PipingConnection." ;
+    dexpi:labels "PipingNode:CustomAttributeOwner" .
+
+ex:f771d88e-834f-416a-ae0d-d63ed56203b4 a dexpi:ActuatingFunction ;
+    rdfs:label "ActuatingFunction-3" ;
+    dexpi:actuatingFunctionNumber "TV4750.03" ;
+    dexpi:hasSystems ex:bf44a5bb-d2ff-49b4-ae98-23b8527bc359 ;
+    dexpi:label_description "A function for acting control structures relating to the process." ;
+    dexpi:labels "ActuatingFunction:CustomAttributeOwner:SignalConveyingFunctionSource:SignalConveyingFunctionTarget:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" .
+
+ex:008de8b3-d314-4a1b-a798-bbef3754cb2e a dexpi:Nozzle ;
+    rdfs:label "Nozzle-10" ;
+    dexpi:hasChamber ex:7be124e0-4add-4180-aa59-3092cf8514a6 ;
+    dexpi:hasNode ex:5c31ecb8-fb06-4544-966c-45d4db9dae6f ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N1" .
+
+ex:181b627b-a788-48ea-b51a-2c463b63b733 a dexpi:FlowOutPipeOffPageConnector ;
+    rdfs:label "FlowOutPipeOffPageConnector-1" ;
+    dexpi:hasNode ex:f764db1b-8213-4e9b-aa7e-a89c04756674 ;
+    dexpi:label_description "A pipe connector that indicates that a subsequent part of a piping network segment is represented somewhere else, either on the same PID, or on some other PID." ;
+    dexpi:labels "FlowOutPipeOffPageConnector:PipeOffPageConnector:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingTargetItem" .
+
+ex:29596b72-ede1-4033-98a1-a9530c96cf2f a dexpi:Nozzle ;
+    rdfs:label "Nozzle-8" ;
+    dexpi:hasNode ex:09927423-cc41-4a86-ae2f-48d798cac5b3 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N5" .
+
+ex:29efb95a-dc0d-4cff-ab56-487992b75093 a dexpi:Nozzle ;
+    rdfs:label "Nozzle-1" ;
+    dexpi:hasNode ex:39cfab2e-ecd4-46da-b697-206dba5431e2 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N1" .
+
+ex:2b6c711d-5404-4bc0-b81a-ac9fa45b14b6 a dexpi:Nozzle ;
+    rdfs:label "Nozzle-6" ;
+    dexpi:hasNode ex:d670caed-eccf-492f-a9ed-9c0b9f99920c ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N2" .
+
+ex:2d8b2f2c-854d-448b-982b-6dfe34888684 a dexpi:Nozzle ;
+    rdfs:label "Nozzle-3" ;
+    dexpi:hasChamber ex:9f3f2bca-2ba2-42d5-bfe4-6bc79cdb193b ;
+    dexpi:hasNode ex:1f4406e0-bd67-4c40-83ce-a76e09c3ddf7 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N1" .
+
+ex:34cfbbc4-819d-48ef-a596-f246106360ef a dexpi:BallValve ;
+    rdfs:label "BallValve-3" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:39d9c535-6350-42ff-bb0d-e9e80dbfb499,
+        ex:edf05bcd-f893-4e43-aead-3c63dc37649c ;
+    dexpi:label_description "A rotary valve that has a ball closure member (from http://data.posccaesar.org/rdl/RDS416654)." ;
+    dexpi:labels "BallValve:OperatedValve:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentName "73KH12" ;
+    dexpi:pipingComponentNumber "C5" .
+
+ex:3612f2fd-3078-4c0c-a95d-e15f83b40a99 a dexpi:Nozzle ;
+    rdfs:label "Nozzle-14" ;
+    dexpi:hasChamber ex:41753bd3-16b7-4beb-8b40-c66d1d688491 ;
+    dexpi:hasNode ex:a1411121-633e-4be1-9c43-a321965c3296 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N4" .
+
+ex:36eadef6-ccd3-4c8b-97b6-10e52f443dc3 a dexpi:BallValve ;
+    rdfs:label "BallValve-1" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:7072e77a-3ac6-4c3d-9ba4-813b658ebf3a,
+        ex:8a49f73f-bc15-4f27-8c17-edbcb0cc67d3 ;
+    dexpi:label_description "A rotary valve that has a ball closure member (from http://data.posccaesar.org/rdl/RDS416654)." ;
+    dexpi:labels "BallValve:OperatedValve:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "73HG12" ;
+    dexpi:pipingComponentName "73KH12" ;
+    dexpi:pipingComponentNumber "C4" .
+
+ex:380b1c05-1bf5-478f-9cda-eb9b3357b716 a dexpi:Chamber ;
+    rdfs:label "Chamber-4" ;
+    dexpi:label_description "A physical object that is an enclosed space (from http://data.posccaesar.org/rdl/RDS903151421)." ;
+    dexpi:labels "Chamber:CustomAttributeOwner" ;
+    dexpi:lowerLimitDesignPressure "-1.0 bar" ;
+    dexpi:lowerLimitDesignTemperature "-45.0 °C" ;
+    dexpi:materialOfConstructionCode "1.4308" ;
+    dexpi:nominalDiameter "800.0 mm" ;
+    dexpi:nominalDiameterTypeRepresentation "DN" ;
+    dexpi:subTagName "Chamber 2" ;
+    dexpi:upperLimitDesignPressure "30.0 bar" ;
+    dexpi:upperLimitDesignTemperature "100.0 °C" .
+
+ex:3cdb3d0c-6412-4406-8e80-5c1b8025d5e6 a dexpi:Nozzle ;
+    rdfs:label "Nozzle-2" ;
+    dexpi:hasNode ex:68d6e152-9040-413c-955b-f2b86c71d875 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N2" .
+
+ex:41753bd3-16b7-4beb-8b40-c66d1d688491 a dexpi:Chamber ;
+    rdfs:label "Chamber-2" ;
+    dexpi:label_description "A physical object that is an enclosed space (from http://data.posccaesar.org/rdl/RDS903151421)." ;
+    dexpi:labels "Chamber:CustomAttributeOwner" ;
+    dexpi:lowerLimitDesignPressure "-1.0 bar" ;
+    dexpi:lowerLimitDesignTemperature "-45.0 °C" ;
+    dexpi:materialOfConstructionCode "1.4306" ;
+    dexpi:subTagName "Chamber 2" ;
+    dexpi:upperLimitDesignPressure "30.0 bar" ;
+    dexpi:upperLimitDesignTemperature "100.0 °C" .
+
+ex:56eb321f-9552-44af-91d6-5e451fd136cb a dexpi:BallValve ;
+    rdfs:label "BallValve-5" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:44c049ae-08b7-403e-8c0e-5e4ed5af3053,
+        ex:bbf4b0b2-ee05-4c3e-a64d-1084dcc441bf ;
+    dexpi:label_description "A rotary valve that has a ball closure member (from http://data.posccaesar.org/rdl/RDS416654)." ;
+    dexpi:labels "BallValve:OperatedValve:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentName "73KH12" ;
+    dexpi:pipingComponentNumber "C10" .
+
+ex:5946fbc4-42f6-4776-a098-b7403ac18942 a dexpi:FlowInPipeOffPageConnector ;
+    rdfs:label "FlowInPipeOffPageConnector-1" ;
+    dexpi:hasNode ex:ca3e86b7-c668-4bd8-a541-2ff26463c788 ;
+    dexpi:label_description "A pipe connector that indicates that a preceding part of a piping network segment is represented somewhere else, either on the same PID, or on some other PID." ;
+    dexpi:labels "FlowInPipeOffPageConnector:PipeOffPageConnector:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem" .
+
+ex:5f57d68f-ab98-4fd6-81a9-11e4e10782d8 a dexpi:BallValve ;
+    rdfs:label "BallValve-4" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:0449b70f-fe08-46ac-a284-7e306cd8dfa9,
+        ex:cc3ee31b-0a69-44fe-81e4-3269ffcb5aee ;
+    dexpi:label_description "A rotary valve that has a ball closure member (from http://data.posccaesar.org/rdl/RDS416654)." ;
+    dexpi:labels "BallValve:OperatedValve:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentName "73KH12" ;
+    dexpi:pipingComponentNumber "C7" .
+
+ex:5f888973-1143-405f-9a87-4c3a705d5419 a dexpi:Nozzle ;
+    rdfs:label "Nozzle-11" ;
+    dexpi:hasChamber ex:7be124e0-4add-4180-aa59-3092cf8514a6 ;
+    dexpi:hasNode ex:a39881ff-2489-4de5-b077-67270b892d7a ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N2" .
+
+ex:75acd3c1-5b36-4f20-a377-c4b09a309095 a dexpi:Nozzle ;
+    rdfs:label "Nozzle-15" ;
+    dexpi:hasChamber ex:380b1c05-1bf5-478f-9cda-eb9b3357b716 ;
+    dexpi:hasNode ex:31d0da25-7da8-4a8c-b879-92f256edbdc0 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N4" .
+
+ex:8de6783d-ec74-4e53-99e4-eec072e2a2c1 a dexpi:Nozzle ;
+    rdfs:label "Nozzle-7" ;
+    dexpi:hasNode ex:cc01658c-52ff-4600-8240-1a7796f16a9c ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N1" .
+
+ex:97128dbd-a05d-429b-a95a-bf34768a0e9f a dexpi:Nozzle ;
+    rdfs:label "Nozzle-16" ;
+    dexpi:hasChamber ex:380b1c05-1bf5-478f-9cda-eb9b3357b716 ;
+    dexpi:hasNode ex:b13cac65-2b90-4bcb-8697-f3718e2a0be4 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N3" .
+
+ex:9c10a5d5-01b6-4490-ab38-3075032be0dc a dexpi:Nozzle ;
+    rdfs:label "Nozzle-12" ;
+    dexpi:hasNode ex:0e997871-444d-4cc2-84d2-02292ade60c9 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N6" .
+
+ex:9d0263e4-d852-40f2-8baf-d7a87b62ab71 a dexpi:ProcessInstrumentationFunction ;
+    rdfs:label "ProcessInstrumentationFunction-3" ;
+    dexpi:hasActuatingFunction ex:27764422-b835-4eb0-ad58-08d48219a94e ;
+    dexpi:hasSignalConveyingFunction ex:20bcec2c-25f6-4160-9dcc-c25fc70bbb2c ;
+    dexpi:label_description "A requirement for instrumentation and/or control structures relating to Process Engineering." ;
+    dexpi:labels "ProcessInstrumentationFunction:CustomAttributeOwner:SignalConveyingFunctionSource:SignalConveyingFunctionTarget:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:location "central" ;
+    dexpi:processInstrumentationFunctionCategory "H" ;
+    dexpi:processInstrumentationFunctionNumber "4750.01" ;
+    dexpi:processInstrumentationFunctions "S" .
+
+ex:9f3f2bca-2ba2-42d5-bfe4-6bc79cdb193b a dexpi:Chamber ;
+    rdfs:label "Chamber-1" ;
+    dexpi:label_description "A physical object that is an enclosed space (from http://data.posccaesar.org/rdl/RDS903151421)." ;
+    dexpi:labels "Chamber:CustomAttributeOwner" ;
+    dexpi:lowerLimitDesignPressure "-1.0 bar" ;
+    dexpi:lowerLimitDesignTemperature "-45.0 °C" ;
+    dexpi:subTagName "Chamber 1" ;
+    dexpi:upperLimitDesignPressure "60.0 bar" ;
+    dexpi:upperLimitDesignTemperature "100.0 °C" .
+
+ex:af1bae93-8ac7-4b2a-8a76-2b48c671828c a dexpi:BallValve ;
+    rdfs:label "BallValve-2" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:993b38d7-5c9a-4b51-b002-1a75140fefb7,
+        ex:db946112-8a8b-4d86-a08a-b7afe818b685 ;
+    dexpi:label_description "A rotary valve that has a ball closure member (from http://data.posccaesar.org/rdl/RDS416654)." ;
+    dexpi:labels "BallValve:OperatedValve:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentName "73KH12" ;
+    dexpi:pipingComponentNumber "C2" .
+
+ex:afaee25a-8dee-43de-babe-de2065e6ecb5 a dexpi:Nozzle ;
+    rdfs:label "Nozzle-13" ;
+    dexpi:hasChamber ex:41753bd3-16b7-4beb-8b40-c66d1d688491 ;
+    dexpi:hasNode ex:ee64b264-af62-40cc-92ee-0746455645c9 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N3" .
+
+ex:c850215e-6f9b-4646-bfd5-b9fd2353a259 a dexpi:Nozzle ;
+    rdfs:label "Nozzle-5" ;
+    dexpi:hasNode ex:f2cc5093-3cda-44b9-98f9-dfea5db8444d ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N1" .
+
+ex:edaf3f77-29cb-47b7-ae6c-aaaa1970537b a dexpi:Nozzle ;
+    rdfs:label "Nozzle-9" ;
+    dexpi:hasNode ex:32f384ab-2d63-40a2-af44-39c883959a88 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N2" .
+
+ex:f3c0987a-6e7c-48ce-83a1-0c09f033d93d a dexpi:Nozzle ;
+    rdfs:label "Nozzle-4" ;
+    dexpi:hasChamber ex:9f3f2bca-2ba2-42d5-bfe4-6bc79cdb193b ;
+    dexpi:hasNode ex:1de75ffb-d754-489e-b95a-8bea4d6ae578 ;
+    dexpi:label_description "A physical object that has a protruding part through which a stream of fluid is directed (from http://data.posccaesar.org/rdl/RDS415214)." ;
+    dexpi:labels "Nozzle:ActuatingElectricalLocation:CustomAttributeOwner:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:subTagName "N2" .
+
+ex:f770896a-acdf-47ac-a6df-c414057d608f a dexpi:ProcessInstrumentationFunction ;
+    rdfs:label "ProcessInstrumentationFunction-1" ;
+    dexpi:hasProcessSignalGeneratingFunction ex:68f6e42b-6046-4043-ab6b-8edaec79a8c5 ;
+    dexpi:hasSignalConveyingFunction ex:e91aa5b8-1559-4f5e-9d7c-af6fc80a2682 ;
+    dexpi:label_description "A requirement for instrumentation and/or control structures relating to Process Engineering." ;
+    dexpi:labels "ProcessInstrumentationFunction:CustomAttributeOwner:SignalConveyingFunctionSource:SignalConveyingFunctionTarget:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:location "field" ;
+    dexpi:processInstrumentationFunctionCategory "P" ;
+    dexpi:processInstrumentationFunctionNumber "4712.01" ;
+    dexpi:processInstrumentationFunctions "I" .
+
+ex:ffdb8bfc-975d-4e4b-8e58-eda6f22257af a dexpi:ButterflyValve ;
+    rdfs:label "ButterflyValve-1" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:9644c35a-89e1-4393-b440-d36dc226f711,
+        ex:cf9d163c-31dc-4cad-8e11-e446ef06e5bb ;
+    dexpi:label_description "A rotary valve that has a closure member of a disc type with a shaft parallel, or near parallel, to the plane of the disc, with an axis of rotation transverse to the flow direction (from http://data.posccaesar.org/rdl/RDS416609)." ;
+    dexpi:labels "ButterflyValve:OperatedValve:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentName "66KL21" ;
+    dexpi:pipingComponentNumber "C1" .
+
+ex:345eb53a-c9b9-429e-96df-83e4c80635a8 a dexpi:BlindFlange ;
+    rdfs:label "BlindFlange-1" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:a6e90dfd-6adc-4282-add3-ef5c8bb91a04 ;
+    dexpi:label_description "A pipe flange that is without a central opening and used to shut off a flanged pipe end (from http://data.posccaesar.org/rdl/RDS414719)." ;
+    dexpi:labels "BlindFlange:PipeFitting:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentNumber "C6" .
+
+ex:3b612765-6cd4-4588-b59f-67f106804d39 a dexpi:GlobeValve ;
+    rdfs:label "GlobeValve-2" ;
+    dexpi:fluidCode "MNb" ;
+    dexpi:hasNode ex:475f9d98-de8e-44e8-a15a-e347a0b40f33,
+        ex:7d9b7fed-1865-4357-92df-08918ceac01a ;
+    dexpi:label_description "A valve that is a valve where the closure member is a disc or piston operating with linear motion normal to the flat or shaped seat (from http://data.posccaesar.org/rdl/RDS416204)." ;
+    dexpi:labels "GlobeValve:OperatedValve:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentNumber "C1" .
+
+ex:54838006-17da-4975-a22b-6969651ed63b a dexpi:GlobeValve ;
+    rdfs:label "GlobeValve-1" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:2648c62d-8506-4051-908b-a2adb39d6de4,
+        ex:3cdb7254-18a7-46d0-a525-ff625000c9d7 ;
+    dexpi:label_description "A valve that is a valve where the closure member is a disc or piston operating with linear motion normal to the flat or shaped seat (from http://data.posccaesar.org/rdl/RDS416204)." ;
+    dexpi:labels "GlobeValve:OperatedValve:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentNumber "C1" .
+
+ex:5f34cffa-0f1c-4af8-90c3-1868f4c43d89 a dexpi:BlindFlange ;
+    rdfs:label "BlindFlange-2" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:0eda1d76-5e81-4565-8dbc-a160e39b7d65 ;
+    dexpi:label_description "A pipe flange that is without a central opening and used to shut off a flanged pipe end (from http://data.posccaesar.org/rdl/RDS414719)." ;
+    dexpi:labels "BlindFlange:PipeFitting:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentNumber "C11" .
+
+ex:7be124e0-4add-4180-aa59-3092cf8514a6 a dexpi:Chamber ;
+    rdfs:label "Chamber-3" ;
+    dexpi:label_description "A physical object that is an enclosed space (from http://data.posccaesar.org/rdl/RDS903151421)." ;
+    dexpi:labels "Chamber:CustomAttributeOwner" ;
+    dexpi:lowerLimitDesignPressure "-1.0 bar" ;
+    dexpi:lowerLimitDesignTemperature "-45.0 °C" ;
+    dexpi:subTagName "Chamber 1" ;
+    dexpi:upperLimitDesignPressure "60.0 bar" ;
+    dexpi:upperLimitDesignTemperature "100.0 °C" .
+
+ex:8ed860c8-fac1-42f7-ba26-db619e204bd1 a dexpi:ProcessInstrumentationFunction ;
+    rdfs:label "ProcessInstrumentationFunction-4" ;
+    dexpi:hasActuatingFunction ex:f771d88e-834f-416a-ae0d-d63ed56203b4 ;
+    dexpi:hasProcessSignalGeneratingFunction ex:828b6ff8-d12b-4708-b78f-e3f7b66a0d2b ;
+    dexpi:hasSignalConveyingFunction ex:6171088b-9825-42bd-b50c-67c9f88eb58b,
+        ex:93d5a1d7-cb0d-47ea-b2f8-71cf12264212 ;
+    dexpi:label_description "A requirement for instrumentation and/or control structures relating to Process Engineering." ;
+    dexpi:labels "ProcessInstrumentationFunction:CustomAttributeOwner:SignalConveyingFunctionSource:SignalConveyingFunctionTarget:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:location "central" ;
+    dexpi:processInstrumentationFunctionCategory "T" ;
+    dexpi:processInstrumentationFunctionNumber "4750.03" ;
+    dexpi:processInstrumentationFunctions "ICSA" .
+
+ex:c0c262e3-baa0-4ec8-9037-ac15011acbd3 a dexpi:ProcessInstrumentationFunction ;
+    rdfs:label "ProcessInstrumentationFunction-2" ;
+    dexpi:hasActuatingFunction ex:2ee0171b-244d-4c57-95ef-eed61b4a3267 ;
+    dexpi:hasProcessSignalGeneratingFunction ex:0e45c712-58f1-4bb9-ba28-91522638ebb8 ;
+    dexpi:hasSignalConveyingFunction ex:1f04aae7-ccec-4151-8e65-81a454775286,
+        ex:fa473f5b-0214-46d8-af65-8cc35de8f419 ;
+    dexpi:label_description "A requirement for instrumentation and/or control structures relating to Process Engineering." ;
+    dexpi:labels "ProcessInstrumentationFunction:CustomAttributeOwner:SignalConveyingFunctionSource:SignalConveyingFunctionTarget:TechnicalItem:PlantAreaLocatedStructure:PlantSystemLocatedStructure:PlantTrainLocatedStructure" ;
+    dexpi:location "central" ;
+    dexpi:processInstrumentationFunctionCategory "P" ;
+    dexpi:processInstrumentationFunctionNumber "4712.02" ;
+    dexpi:processInstrumentationFunctions "ICSA" .
+
+ex:e2d4067b-85e2-4cba-9b04-d080889e9041 a dexpi:GlobeValve ;
+    rdfs:label "GlobeValve-3" ;
+    dexpi:fluidCode "QSb" ;
+    dexpi:hasNode ex:0309f132-aba6-4c77-906e-b80b30d518b5,
+        ex:251686b4-5d81-4356-8fe3-f4445d505b6e ;
+    dexpi:insulationThickness "80.0 mm" ;
+    dexpi:insulationType "Q" ;
+    dexpi:label_description "A valve that is a valve where the closure member is a disc or piston operating with linear motion normal to the flat or shaped seat (from http://data.posccaesar.org/rdl/RDS416204)." ;
+    dexpi:labels "GlobeValve:OperatedValve:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentNumber "C1" .
+
+ex:51668d66-b728-433e-96de-a4a32df13dcb a dexpi:SwingCheckValve ;
+    rdfs:label "SwingCheckValve-1" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:a4e39385-746f-47b8-a2bb-789236e7b0c0,
+        ex:e50d686d-21ee-4a11-9398-6bd810896912 ;
+    dexpi:label_description "A check valve that is a check valve where the closure member is a disc which swings freely on a hinge and which opens automatically when flow is established and closes automatically when flow ceases or is reversed (from http://data.posccaesar.org/rdl/RDS610424)." ;
+    dexpi:labels "SwingCheckValve:CheckValve:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentName "75SA21" ;
+    dexpi:pipingComponentNumber "C2" .
+
+ex:ae747f18-aebb-4c71-9d40-d1187d5644ac a dexpi:SpringLoadedGlobeSafetyValve ;
+    rdfs:label "SpringLoadedGlobeSafetyValve-1" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:3704d020-6576-42e2-b6c7-b9f651028104,
+        ex:5b251c0f-b924-4f5b-a1ca-eb70ccdf9547 ;
+    dexpi:label_description "A spring-loaded globe safety valve." ;
+    dexpi:labels "SpringLoadedGlobeSafetyValve:SafetyValveOrFitting:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:positionNumber "SV 104.01" ;
+    dexpi:setPressureHigh "6.0 bar" .
+
+ex:d1a960d5-85f5-4f98-9412-cda96db619a4 a dexpi:PipeReducer ;
+    rdfs:label "PipeReducer-1" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:9059c3d8-1c85-49e3-9364-24e133ebdea7,
+        ex:d3e114f5-421a-4498-b6a7-7b27fa054c54 ;
+    dexpi:label_description "An ‘artefact’ that has different nominal pipe size at the two ends, intended to connect pipes or piping components (from http://data.posccaesar.org/rdl/RDS416294)." ;
+    dexpi:labels "PipeReducer:PipeFitting:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "73HG12" ;
+    dexpi:pipingComponentNumber "C3" .
+
+ex:4985dd30-5ae5-4cc4-9fc6-784c60ef70f4 a dexpi:PipeTee ;
+    rdfs:label "PipeTee-2" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:333add0e-0211-4c1c-bb71-331608a16a2b,
+        ex:45ba5133-7635-4d57-945a-41b5b3704331,
+        ex:45f1930d-fa41-4858-a93e-fcceb9faa5a2 ;
+    dexpi:label_description "An ‘artefact’ that has three piping ends in T-shape, including a branch at 90 degrees (from http://data.posccaesar.org/rdl/RDS427724)." ;
+    dexpi:labels "PipeTee:PipeFitting:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentNumber "C1" .
+
+ex:5b237fac-6e4e-4ec1-919e-c57b155a522e a dexpi:PipeTee ;
+    rdfs:label "PipeTee-4" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:09f936ee-13fe-489e-a776-ef5e4494aa09,
+        ex:39ae3776-114f-4fc9-a424-9bdceb08ca16,
+        ex:a820fa99-499c-450b-988e-887814b60a05 ;
+    dexpi:label_description "An ‘artefact’ that has three piping ends in T-shape, including a branch at 90 degrees (from http://data.posccaesar.org/rdl/RDS427724)." ;
+    dexpi:labels "PipeTee:PipeFitting:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentNumber "C8" .
+
+ex:64321e52-1540-480b-a99c-97d294f35f9e a dexpi:PipeTee ;
+    rdfs:label "PipeTee-5" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:2b613ba4-3d4e-4235-9da8-dc787b42b577,
+        ex:538a43c3-5e09-4e71-b761-f5ffc2200f35,
+        ex:6b6e4d6d-ac35-4d99-ae9e-654036498c88 ;
+    dexpi:label_description "An ‘artefact’ that has three piping ends in T-shape, including a branch at 90 degrees (from http://data.posccaesar.org/rdl/RDS427724)." ;
+    dexpi:labels "PipeTee:PipeFitting:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentNumber "C9" .
+
+ex:88d4e418-0c61-4374-84a0-5a660c477736 a dexpi:PipeTee ;
+    rdfs:label "PipeTee-1" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:8069c05c-3a2d-4e1f-a092-f50fa5d54377,
+        ex:8594fd29-bdcb-4b77-9b1a-d189a2a34ae9,
+        ex:dd9cabb9-0c60-4ea5-b70b-884a3fca0812 ;
+    dexpi:label_description "An ‘artefact’ that has three piping ends in T-shape, including a branch at 90 degrees (from http://data.posccaesar.org/rdl/RDS427724)." ;
+    dexpi:labels "PipeTee:PipeFitting:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentNumber "C3" .
+
+ex:db81c43c-630b-4dc8-ad39-23dc8624ed9f a dexpi:PipeTee ;
+    rdfs:label "PipeTee-3" ;
+    dexpi:fluidCode "MNc" ;
+    dexpi:hasNode ex:1c13df42-b443-4eb4-99b5-1c603514061f,
+        ex:61cf7d91-241a-4cb4-831a-0417014cb638,
+        ex:6cfed938-4ac9-4944-bd3c-459946d41bb3 ;
+    dexpi:label_description "An ‘artefact’ that has three piping ends in T-shape, including a branch at 90 degrees (from http://data.posccaesar.org/rdl/RDS427724)." ;
+    dexpi:labels "PipeTee:PipeFitting:PipingComponent:CustomAttributeOwner:PipingNetworkSegmentItem:PipingNodeOwner:PipingSourceItem:PipingTargetItem:SensingLocation" ;
+    dexpi:pipingClassCode "75HB13" ;
+    dexpi:pipingComponentNumber "C4" .
+

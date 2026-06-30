@@ -8,7 +8,6 @@ from rdflib.query import Result
 
 from owlrl import DeductiveClosure, RDFS_Semantics, OWLRL_Semantics
 
-
 from typing import Union, Iterable, Any, cast
 
 def load_graph(filenames: Union[str,Iterable[str]]) -> Graph:
@@ -40,8 +39,8 @@ def query(graph: Graph, queryfilename: str, infer: str | None = None) -> Result:
         DeductiveClosure(RDFS_Semantics).expand(graph)
     elif infer == "owl":
         DeductiveClosure(OWLRL_Semantics).expand(graph)
-    elif infer not in (None,):
-        raise ValueError("infer must be one of: None, 'rdfs', 'owl'")    
+    elif infer not in (None,"none",):
+        raise ValueError("infer must be one of: None, 'none', 'rdfs', 'owl'")    
 
     query_text = path.read_text(encoding="utf-8")
     result = graph.query(query_text)
@@ -69,7 +68,7 @@ def parseargs():
     p = argparse.ArgumentParser(description="Run a SPARQL query against one or more RDF/Turtle files.")
     p.add_argument("filenames",nargs="+",help="One or more TTL files that make up the knowledge graph.")
     p.add_argument("-q","--query",required=True,help="Filename of SPARQL query.")
-    p.add_argument("-i", "--inference",choices=["rdfs", "owl"],help="Apply RDFS or OWL inferencing before running the query.")
+    p.add_argument("-i", "--inference",choices=["rdfs", "owl", "none"],help="Apply RDFS or OWL inferencing before running the query.")
     return p.parse_args()
 
 

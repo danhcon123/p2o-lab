@@ -25,4 +25,5 @@ SELECT ?pif ?location ?equipment
         }
     }
 }
+ORDER BY ?pif
 LIMIT 100
