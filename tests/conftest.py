@@ -3,9 +3,11 @@ import pytest
 import subprocess
 import sys
 
+from typing import Callable
+
 
 @pytest.fixture
-def run_cli():
+def run_cli() -> Callable[[str, list[str]], str]:
     def _run(module: str, args: list[str]) -> str:
         result = subprocess.run(
             [sys.executable, "-m", module, *args],
@@ -17,7 +19,7 @@ def run_cli():
     return _run
 
 @pytest.fixture
-def DEXPI() :
+def DEXPI() -> Callable[[str],list[Path]]:
     """
     Provide the list of graph files used in multiple tests.
     Shared for the entire test session.

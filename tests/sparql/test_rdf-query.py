@@ -1,8 +1,16 @@
 import pytest
 from pathlib import Path
 import re
+from re import Pattern
 import copy
+from typing import Callable, TypedDict, Union
 
+# type aliases for the expected results tables
+Field = Union[str,Pattern[str]]
+Row = list[Field]
+Table = list[Row]
+
+# patterns for the expexted results
 ANY_URI = re.compile(r"https?://.+")
 ANY_UUID = re.compile(
     r"[0-9a-fA-F]{8}-"
@@ -12,7 +20,7 @@ ANY_UUID = re.compile(
     r"[0-9a-fA-F]{12}"
 )
 
-def match_field(actual: str, expected) -> bool:
+def match_field(actual: str, expected: Field) -> bool:
     # literal string → exact match
     if isinstance(expected, str):
         return actual == expected
@@ -21,7 +29,7 @@ def match_field(actual: str, expected) -> bool:
         return bool(expected.fullmatch(actual))
     raise TypeError(f"Unsupported expected type: {type(expected)}")
 
-def match_rows(actual_lines: list[str], expected_rows: list[list]) -> bool:
+def match_rows(actual_lines: list[str], expected_rows: Table) -> bool:
     if len(actual_lines) != len(expected_rows):
         return False
 
@@ -69,61 +77,89 @@ def extract_data_lines(output: str) -> list[str]:
             result.append(line.strip())
     return result
 
-C01V04_ALL_INSTRUMENTS_INFERRED = [["HS-4750.01", "None", "None"],
+C01V04_ALL_INSTRUMENTS_INFERRED : Table = [["HS-4750.01", "None", "None"],
  ["PI-4712.01", "BlindFlange-1", "None"],
  ["PICSA-4712.02", "BlindFlange-2", "None" ],
  ["TICSA-4750.03", "Nozzle-17", "Tank-1" ]]
-C01V04_ALL_INSTRUMENTS_PLAIN = copy.deepcopy(C01V04_ALL_INSTRUMENTS_INFERRED)
+C01V04_ALL_INSTRUMENTS_PLAIN : Table = copy.deepcopy(C01V04_ALL_INSTRUMENTS_INFERRED)
 C01V04_ALL_INSTRUMENTS_PLAIN[3][2] = "None"
 
-C01V04_ALL_EQUIPMENT = [["H1007","PlateHeatExchanger-1", ANY_URI ],
+C01V04_ALL_EQUIPMENT : Table = [["H1007","PlateHeatExchanger-1", ANY_URI ],
          ["H1008","TubularHeatExchanger-1", ANY_URI ],
          ["P4711","CentrifugalPump-1", ANY_URI ],
          ["P4712","ReciprocatingPump-1", ANY_URI ],
          ["T4750","Tank-1", ANY_URI ]]
 
-@pytest.mark.parametrize(
-    "abox, inference, queryFile, expected", [ 
-    ( 
-        "C01V04-VER.EX01.ttl", "none", "allHasProcessInstrumentationFunctionGraphPattern.sparql", 
-        C01V04_ALL_INSTRUMENTS_PLAIN 
-    ),
-    ( 
-        "C01V04-VER.EX01.ttl", "rdfs", "allHasProcessInstrumentationFunctionGraphPattern.sparql",         
-        C01V04_ALL_INSTRUMENTS_INFERRED 
-    ),
-    ( 
-        "C01V04-VER.EX01.ttl", "owl", "allHasProcessInstrumentationFunctionGraphPattern.sparql", 
-        C01V04_ALL_INSTRUMENTS_INFERRED 
-    ),
-    ( 
-        "C01V04-VER.EX01.ttl", "none", "allEquipmentInstances.sparql", 
-        [ ] 
-    ),
-    ( 
-        "C01V04-VER.EX01.ttl", "rdfs", "allEquipmentInstances.sparql", 
-        C01V04_ALL_EQUIPMENT 
-    ),
-    ( 
-        "C01V04-VER.EX01.ttl", "owl", "allEquipmentInstances.sparql", 
-        C01V04_ALL_EQUIPMENT 
-    ),
-    ( 
-        "C01V04-VER.EX01.ttl", "none", "allEquipmentsviaTaggedPlantItem.sparql", 
-        C01V04_ALL_EQUIPMENT 
-    ),
-    ( 
-        "C01V04-VER.EX01.ttl", "rdfs", "allEquipmentsviaTaggedPlantItem.sparql", 
-        C01V04_ALL_EQUIPMENT 
-    ),
-    ( 
-        "C01V04-VER.EX01.ttl", "owl", "allEquipmentsviaTaggedPlantItem.sparql",
-        C01V04_ALL_EQUIPMENT 
-    ),
-    ],
-)
-def test_dexpiQuery(run_cli, DEXPI, abox, inference, queryFile, expected):
+class QueryCase(TypedDict):
+    abox: str
+    inference: str
+    queryFile: str
+    expected: Table
+
+cases: list[QueryCase] = [ 
+    { "abox": "C01V04-VER.EX01.ttl", 
+     "inference": "none",
+     "queryFile":" allHasProcessInstrumentationFunctionGraphPattern.sparql", 
+     "expected" : C01V04_ALL_INSTRUMENTS_PLAIN 
+    },
+    {
+    "abox": "C01V04-VER.EX01.ttl",
+    "inference": "rdfs",
+    "queryFile": "allHasProcessInstrumentationFunctionGraphPattern.sparql",
+    "expected": C01V04_ALL_INSTRUMENTS_INFERRED
+    },
+    {
+    "abox": "C01V04-VER.EX01.ttl",
+    "inference": "owl",
+    "queryFile": "allHasProcessInstrumentationFunctionGraphPattern.sparql",
+    "expected": C01V04_ALL_INSTRUMENTS_INFERRED
+    },
+    {
+    "abox": "C01V04-VER.EX01.ttl",
+    "inference": "none",
+    "queryFile": "allEquipmentInstances.sparql",
+    "expected": []
+    },
+    {
+    "abox": "C01V04-VER.EX01.ttl",
+    "inference": "rdfs",
+    "queryFile": "allEquipmentInstances.sparql",
+    "expected": C01V04_ALL_EQUIPMENT
+    },
+    {
+    "abox": "C01V04-VER.EX01.ttl",
+    "inference": "owl",
+    "queryFile": "allEquipmentInstances.sparql",
+    "expected": C01V04_ALL_EQUIPMENT
+    },
+    {
+    "abox": "C01V04-VER.EX01.ttl",
+    "inference": "none",
+    "queryFile": "allEquipmentsviaTaggedPlantItem.sparql",
+    "expected": C01V04_ALL_EQUIPMENT
+    },
+    {
+    "abox": "C01V04-VER.EX01.ttl",
+    "inference": "rdfs",
+    "queryFile": "allEquipmentsviaTaggedPlantItem.sparql",
+    "expected": C01V04_ALL_EQUIPMENT
+    },
+    {
+    "abox": "C01V04-VER.EX01.ttl",
+    "inference": "owl",
+    "queryFile": "allEquipmentsviaTaggedPlantItem.sparql",
+    "expected": C01V04_ALL_EQUIPMENT
+    }
+]
+
+@pytest.mark.parametrize("case", cases)
+def test_dexpiQuery(run_cli: Callable[[str, list[str]], str], DEXPI : Callable[[str],list[Path]], case: QueryCase):
     # Paths
+    abox = case["abox"]
+    inference = case["inference"]
+    queryFile = case["queryFile"]
+    expected = case["expected"]
+
     base = Path(".").resolve()
 
     query_file = base / "tests" / "sparql" / queryFile
