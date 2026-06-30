@@ -1,6 +1,15 @@
 from __future__ import annotations
 
+import json
+import os
+import re
+
+from dotenv import load_dotenv
+
 from .fallback_intent import detect_intent, detect_entity, detect_pif_tag
+from .llm_client import ask_ollama_json, LLMClientError
+from .prompts import build_initial_messages, build_tool_observation_message
+from .tool_registry import execute_tool
 
 from ..tools.capacity import get_equipment_capacity
 from ..tools.level_monitoring import get_level_monitoring
@@ -8,6 +17,102 @@ from ..tools.instrumentation import get_instrumentation_functions
 from ..tools.explain_path import explain_equipment_pif_path
 from ..tools.search import search_equipment, search_pifs
 
+# ==========================================================================
+# LLM
+# ==========================================================================
+
+
+load_dotenv()
+
+def answer_question(question: str) -> dict:
+    """
+    Main entry point.
+
+    Uses Ollama tool-calling mode if LLM_PROVIDER=ollama.
+    Falls back to deterministic rule-based orchestrator otherwise. 
+    """
+    provider = os.getenv("LLM_PROVIDER", "none").lower()
+    
+    if provider == "ollama":
+        try:
+            return answer_question_llm(question)
+        except LLMClientError as exc:
+            fallback = answer_question_fallback(question)
+            fallback["llm_error"] = str(exc)
+            fallback["used_fallback"] = True
+            return fallback
+        
+    return answer_question_fallback(question)
+
+def answer_question_llm(question: str) -> dict:
+    """
+    Ollama tool-caling loop.
+    
+    The LLM chooses tools.
+    Python executes tools.
+    The LLM answers only from tool results.
+    """
+    max_steps = int(os.getenv("MAX_AGENT_STEPS", "3"))
+    
+    messages = build_initial_messages(question)
+    
+    trace = {
+        "question": question,
+        "mode": "ollama_tool_calling",
+        "tool_calls": [],
+        "facts": [],
+        "status": "not_answerable",
+        "answer": "",
+    }
+
+    for _step in range(max_steps):
+        decision = ask_ollama_json(messages)
+        
+        action = decision.get("action")
+        
+        if action == "tool_call":
+            tool_name = decision.get("tool")
+            arguments = decision.get("arguments", {})
+            
+            if not isinstance(arguments, dict):
+                trace["status"] = "not_answerable"
+                trace["answer"] = "The LLM returned invalid tool arguments."
+                return trace
+            
+            arguments = _resolve_equipment_from_observations(arguments, trace["facts"])
+            result = execute_tool(tool_name, arguments)
+            
+            trace["tool_calls"].append(tool_name)
+            trace["facts"].append(
+                {
+                    "tool": tool_name,
+                    "arguments": arguments,
+                    "result": result,
+                }
+            )
+            
+            messages.append(build_tool_observation_message(tool_name, result))
+            continue
+        
+        if action == "final_answer":
+            trace["status"] = decision.get("status", "answered")
+            trace["answer"] = decision.get("answer", "")
+            return trace
+
+        trace["status"] = "not_answerable"
+        trace["name"] = f"The LLM returned an invalid action: {action}"
+        return trace
+    
+    trace["status"] = "not_answerable"
+    trace["answer"] = (
+        "The agent reached the maximum number of tool steps without enough "
+        "evidence to answer. "
+    )
+    return trace
+
+# ==========================================================================
+# FALLBACK (provider = None)
+# ==========================================================================
 
 # intent -> (tool function, tool name string for the trace)
 _TOOL_FOR_INTENT = {
@@ -25,13 +130,13 @@ _TOOL_FOR_INTENT = {
     ),
 }
 
-
-def answer_question(question: str) -> dict:
+def answer_question_fallback(question: str) -> dict:
     intent = detect_intent(question)
     raw_entity = detect_entity(question)
 
     trace = {
         "question": question,
+        "mode": "fallback_rule_based",
         "intent": intent,
         "entity": raw_entity,
         "tool_calls": [],
@@ -78,6 +183,48 @@ def answer_question(question: str) -> dict:
         )
 
     return trace
+
+# ==========================================================================
+# HELPERS
+# ==========================================================================
+
+def _resolve_equipment_from_observations(arguments: dict, facts: list[dict]) -> dict:
+    """
+    If the LLM uses a URI from search_equipment, replace it with the candidate label.
+    Also helps if the LLM searched first and then forgot to use the label.
+    """
+
+    args = dict(arguments or {})
+
+    equipment_value = (
+        args.get("equipment_id")
+        or args.get("equipment_name")
+        or args.get("equipment")
+        or args.get("name")
+        or args.get("label")
+    )
+
+    if not equipment_value:
+        return args
+
+    # If already a normal label like Tank-B001, keep it.
+    if not str(equipment_value).startswith("http"):
+        return args
+
+    # Look through earlier search_equipment results.
+    for fact in reversed(facts):
+        if fact.get("tool") != "search_equipment":
+            continue
+
+        result = fact.get("result", {})
+        candidates = result.get("candidates", [])
+
+        for candidate in candidates:
+            if candidate.get("uri") == equipment_value:
+                args["equipment_id"] = candidate.get("label")
+                return args
+
+    return args
 
 
 def _resolve_equipment(question: str, raw_entity: str | None) -> str | None:

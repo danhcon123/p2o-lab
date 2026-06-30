@@ -25,6 +25,23 @@ _NON_USER_ITEM_TYPES = {
     "MeasuringLineFunction",
 }
 
+_QUERY_ALIASES = {
+    "valve": "Valve",
+    "valves": "Valve",
+    "ball valve": "BallValve",
+    "ball valves": "BallValve",
+    "ballvalve": "BallValve",
+    "ballvalves": "BallValve",
+    "pump": "Pump",
+    "pumps": "Pump",
+    "tank": "Tank",
+    "tanks": "Tank",
+    "vessel": "Vessel",
+    "vessels": "Vessel",
+    "heat exchanger": "HeatExchanger",
+    "heat exchangers": "HeatExchanger",
+}
+
 _DEXPI = "http://www.dexpi.org#"
 
 _SEARCH = """
@@ -39,6 +56,25 @@ SELECT DISTINCT ?resource ?label ?type WHERE {
 ORDER BY ?label
 """
 
+_SEARCH_V1 = """
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?resource ?label ?type WHERE {
+  ?resource rdf:type ?type .
+  ?resource rdfs:label ?label .
+  
+  BIND(STRAFTER(STR(?type), "#") AS ?typeLocalHash)
+  BIND(REPLACE(STR(?type), "^.*/", "") AS ?typeLocalSlash)
+  BIND(IF(?typeLocalHash != "", ?typeLocalHash, ?typeLocalSlash) AS ?typeLocal)
+  
+  FILTER(
+    CONTAINS(LCASE(STR(?label)), LCASE(STR(?needle))) ||
+    CONTAINS(LCASE(STR(?typeLocal)), LCASE(STR(?needle)))
+  )
+}
+ORDER BY ?label
+"""
 
 def _local_name(uri: str) -> str:
     """Return compact local name from a URI."""
@@ -56,6 +92,7 @@ def search_equipment(query: str) -> dict:
     """
 
     needle = query.strip()
+    needle = _QUERY_ALIASES.get(needle.lower(), needle)
     if not needle:
         return {
             "query": query,
@@ -64,7 +101,7 @@ def search_equipment(query: str) -> dict:
         }
 
     graph = load_graph()
-    rows = list(graph.query(_SEARCH, initBindings={"needle": Literal(needle)}))
+    rows = list(graph.query(_SEARCH_V1, initBindings={"needle": Literal(needle)}))
 
     by_uri: dict[str, dict] = {}
 
@@ -90,6 +127,8 @@ def search_equipment(query: str) -> dict:
     return {
         "query": query,
         "candidates": candidates,
+        "normalized_query": needle,
+        "count": len(candidates),
         "status": "answered" if candidates else "no_data",
     }
 

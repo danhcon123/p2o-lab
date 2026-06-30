@@ -40,3 +40,4 @@ venv.bak/
 
 # VSCODE IDE
 .vscode/
+.env
