@@ -1,5 +1,5 @@
 import pytest
-from rdf.agents.fallback_intent import detect_intent, detect_entity
+from rdf.agents.fallback.fallback_intent import detect_intent, detect_entity
 
 
 @pytest.mark.parametrize("question,expected", [

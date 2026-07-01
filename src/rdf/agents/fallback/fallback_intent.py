@@ -36,15 +36,6 @@ _SHORT_ENTITY_RE = re.compile(r"\b([A-Za-z]?\d{3}[A-Za-z]?)\b")
 _PIF_TAG_RE = re.compile(r"\b([A-Z]{1,5}\d{3}[A-Z]?)\b", re.IGNORECASE)
 
 def detect_intent(question: str) -> str:
-    """Detect the question type from single keyword matching"""
-    q = question.lower()
-    for intent, keywords in _INTENT_KEYWORDS.items():
-        if any(kw in q for kw in keywords):
-            return intent
-    return "unsupported"
-
-
-def detect_intent(question: str) -> str:
     """Detect the question type from simple keyword matching."""
     q = question.lower()
     for intent, keywords in _INTENT_KEYWORDS.items():

@@ -1,6 +1,6 @@
 """Prompts for the Ollama tool-calling HAZOP agent."""
 from __future__ import annotations
-from rdf.agents.tool_registry import TOOL_DESCRIPTIONS
+from rdf.agents.llm.tool_registry import TOOL_DESCRIPTIONS
 
 SYSTEM_PROMPT = f"""
 You are a DEXPI/RDF HAZOP assistant.

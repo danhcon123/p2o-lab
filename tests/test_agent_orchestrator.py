@@ -1,5 +1,5 @@
 from rdf.agents.orchestrator import answer_question
-from src.rdf.agents.orchestrator import answer_question_fallback
+from rdf.agents.fallback.fallback_orchestrator import answer_question_fallback
 
 
 def test_capacity_question_with_full_label():
