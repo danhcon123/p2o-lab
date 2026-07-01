@@ -99,7 +99,7 @@ class QueryCase(TypedDict):
 cases: list[QueryCase] = [ 
     { "abox": "C01V04-VER.EX01.ttl", 
      "inference": "none",
-     "queryFile":" allHasProcessInstrumentationFunctionGraphPattern.sparql", 
+     "queryFile":"allHasProcessInstrumentationFunctionGraphPattern.sparql", 
      "expected" : C01V04_ALL_INSTRUMENTS_PLAIN 
     },
     {

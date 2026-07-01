@@ -1,10 +1,10 @@
 PREFIX dexpi: <http://www.dexpi.org#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT *
+SELECT ?tag ?label ?eq_node
 {
-    ?eq a dexpi:Tank .
-    OPTIONAL { ?eq rdfs:label ?label }
-    OPTIONAL { ?eq dexpi:tagName ?tag }
+    ?eq_node a dexpi:Tank .
+    OPTIONAL { ?eq_node rdfs:label ?label }
+    OPTIONAL { ?eq_node dexpi:tagName ?tag }
 }
 LIMIT 100
