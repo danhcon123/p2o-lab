@@ -2,6 +2,10 @@ PREFIX dexpi: <http://www.dexpi.org#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX hazop: <http://p2o.tu-dresden.de/hazop#>
 
+# This query finds ALL ProcessInstrumentationFunctions, displays a human readable
+# identifier, the sensing location and the equipment the sensing location is attached to. 
+# It needs inference of NozzleOwner to find the Equipment 
+
 SELECT ?pif ?location ?equipment
 {
     ?pif_node a dexpi:ProcessInstrumentationFunction .

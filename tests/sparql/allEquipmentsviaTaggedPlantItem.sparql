@@ -1,7 +1,8 @@
 PREFIX dexpi: <http://www.dexpi.org#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-# Equipment via taggedPlantItems of the conceptual model 
+# The taggedPlantItems composition of the conceptual model 
+# collects all Equpiment. No inference needed
 SELECT ?tag ?label ?eq_node
 {
     ?cm a dexpi:ConceptualModel ;

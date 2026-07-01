@@ -1,7 +1,8 @@
 PREFIX dexpi: <http://www.dexpi.org#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-# this query needs RDFS or OWL inference on the dexpi class hierarchy
+# this query needs RDFS or OWL inference on the dexpi class hierarchy to find Equipment
+# as the Equipments types are subclasses of Equipment
 SELECT ?tag ?label ?eq_node
 {
     ?eq_node a dexpi:Equipment .

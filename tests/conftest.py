@@ -15,6 +15,11 @@ def run_cli() -> Callable[[str, list[str]], str]:
             text=True,
             check=True,
         )
+        print("----")
+        print(result.stderr)
+        print("----")
+        print(result.stdout)
+        print("----")
         return result.stdout
     return _run
 
