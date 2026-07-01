@@ -25,6 +25,11 @@ If the virtual environment is already active, the terminal shows something like:
 (p2o-lab) PS ...
 ```
 
+The project is installed in editable mode (`Editable project location` points at the
+repo root), so once the virtual environment is active, `python -m <package>` commands
+below work from **any** current directory — the repository root, `src`, or `src\rdf`.
+You do not need to `cd` anywhere first unless you want to use shorter relative paths.
+
 ---
 
 ## 2. Convert DEXPI XML to RDF/Turtle
@@ -74,23 +79,27 @@ This opens the PyVis graph in the browser.
 
 ## 4. Run SPARQL queries
 
-Go to the RDF query folder:
+Preferred: run it as a module from the repository root (works because of the
+editable install; paths below are relative to the repo root):
 
 ```powershell
-cd "C:\Users\duc.nguyen\OneDrive - CE cideon engineering GmbH & Co. KG\Desktop\p2o-lab\src\rdf"
+python -m rdf.query <list of ttl-files> -q <sparql-query-file> [-i rdfs|owl|none]
 ```
 
-The query script expects this structure:
-
-```powershell
-python query.py <list of ttl-files> -q <sparql-query-file>
-```
-
-Important: the `-q` flag is required.
+Important: the `-q` flag is required. `-i` is optional and applies RDFS/OWL
+reasoning before querying.
 
 Example:
 
 ```powershell
+python -m rdf.query "src\dexpi\build\pydexpi_graph.ttl" -q "src\rdf\queries\get_all_tanks.sparql"
+```
+
+Alternative: run the script directly from inside `src\rdf` (same script, no module
+resolution needed):
+
+```powershell
+cd "src\rdf"
 python query.py "..\dexpi\build\pydexpi_graph.ttl" -q ".\queries\get_all_tanks.sparql"
 ```
 
@@ -141,7 +150,7 @@ This showed that B001 is typed as `dexpi:Tank`.
 Example file:
 
 ```text
-src\rdf\queries\find_K001.sparql
+src\rdf\queries\inspect_k001.sparql
 ```
 
 Example query:
@@ -164,7 +173,7 @@ ORDER BY ?s ?p
 Run:
 
 ```powershell
-python query.py "..\dexpi\build\pydexpi_graph.ttl" -q ".\queries\find_K001.sparql"
+python -m rdf.query "src\dexpi\build\pydexpi_graph.ttl" -q "src\rdf\queries\inspect_k001.sparql"
 ```
 
 This showed that K001 exists in the RDF graph, but not as a tank.
@@ -197,7 +206,7 @@ ORDER BY ?p
 Run:
 
 ```powershell
-python query.py "..\dexpi\build\pydexpi_graph.ttl" -q ".\queries\inspect_K001_node.sparql"
+python -m rdf.query "src\dexpi\build\pydexpi_graph.ttl" -q "src\rdf\queries\inspect_K001_node.sparql"
 ```
 
 Important result:
@@ -297,3 +306,31 @@ Start .html
 ```powershell
 start .\build\pydexpi_graph.html
 ```
+
+---
+
+## 11. Run the RDF agent (orchestrator)
+
+The agent layer (`src\rdf\agents`) turns a natural-language question into a tool
+call against the RDF graph and an answer. Run it as a module — same as `rdf.query`,
+this works from the repo root, `src`, or `src\rdf` without any `cd`:
+
+```powershell
+python -m rdf.agents.orchestrator "What is the capacity of Tank-B001?"
+```
+
+This prints a JSON trace with `status`, `tool_calls`, `facts`, and `answer`.
+
+By default (no `.env`, or `LLM_PROVIDER` unset) it runs the deterministic
+keyword/rule-based fallback and needs no external service. To use the Ollama
+tool-calling path instead, copy `.env.example` to `.env` and set:
+
+```powershell
+LLM_PROVIDER=ollama
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=qwen3.5:latest
+```
+
+See `src\rdf\README.md` for the full agents architecture (LLM path vs. fallback
+path) and `src\rdf\tools\README.md` for the individual RDF query functions the
+agent calls.
