@@ -124,12 +124,7 @@ python -m rdf.query <ttl-file> [<ttl-file> ...] -q <query.sparql> [-i rdfs|owl|n
 Example, using the DEXPI test graph and one of the saved queries:
 
 ```bash
-python -m rdf.query \
-  tests/dexpi/C01V04-VER.EX01.ttl \
-  model/dexpi/dexpi_metamodel_1.3.ttl \
-  model/hazop/hazop_metamodel.ttl \
-  -q src/rdf/queries/get_all_tanks.sparql \
-  -i rdfs
+python -m rdf.query ./src/dexpi/build/pydexpi_graph.ttl  -q ./src/rdf/queries/check_equipment_to_instrument_direct_sensing_nozzle.sparql
 ```
 
 Output is a plain `|`-separated table of the SELECT result's bindings.
