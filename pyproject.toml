@@ -12,6 +12,8 @@ dependencies = [
     "pydexpi>=1.2.0",
     "pyvis>=0.3.2",
     "rdflib>=7.6.0",
+    "python-dotenv",
+    "requests",
 ]
 
 [dependency-groups]
