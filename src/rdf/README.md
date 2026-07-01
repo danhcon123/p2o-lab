@@ -63,6 +63,17 @@ Both paths return the same trace shape: `question`, `mode`, `tool_calls`, `facts
 
 ## Running the agent
 
+⚠️ Before running the agent, the DEXPI XML must already be converted to a `.ttl` knowledge graph and saved under `src/dexpi/build/`, for example `src/dexpi/build/your_turtle_file.ttl`. The instructions for generating this file are described in `../../INSTRUCTION.md`.
+
+Before using the LLM/Ollama path, copy the `.env.example` file in the repository root to a new `.env` file, also in the repository root:
+
+```bash
+cp .env.example .env
+```
+
+For local Ollama, keep the default local settings. For Ollama Cloud, set `OLLAMA_BASE_URL=https://ollama.com/api`, use `OLLAMA_MODEL=gemma4:31b-cloud`, and add your own `OLLAMA_API_KEY`.
+
+
 ```bash
 # from the repo root
 python -m rdf.agents.orchestrator "What is the capacity of Tank-B001?"
