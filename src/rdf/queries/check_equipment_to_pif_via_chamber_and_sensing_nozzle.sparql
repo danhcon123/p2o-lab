@@ -1,0 +1,31 @@
+PREFIX dexpi: <http://www.dexpi.org#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?equipment_label ?chamber_label ?sl_label ?sgf_label ?mlf_label ?pif_label
+WHERE {
+  VALUES ?equipment_type {
+    dexpi:Tank
+    dexpi:Vessel
+    dexpi:CustomEquipment
+  }
+
+  ?equipment a ?equipment_type .
+  ?equipment dexpi:hasChamber ?chamber .
+
+  ?sl dexpi:hasChamber ?chamber .
+
+  ?sgf dexpi:hasSensingLocation ?sl .
+  ?pif dexpi:hasProcessSignalGeneratingFunction ?sgf .
+  ?pif dexpi:hasSignalConveyingFunction ?mlf .
+
+  OPTIONAL { ?equipment rdfs:label ?equipment_label }
+  OPTIONAL { ?chamber rdfs:label ?chamber_label }
+  OPTIONAL { ?sl rdfs:label ?sl_label }
+  OPTIONAL { ?sgf rdfs:label ?sgf_label }
+  OPTIONAL { ?mlf rdfs:label ?mlf_label }
+  OPTIONAL { ?pif rdfs:label ?pif_label }
+
+  FILTER(?equipment != ?sl)
+}
+ORDER BY ?equipment_label ?sl_label
+LIMIT 100

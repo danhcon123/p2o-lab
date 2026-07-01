@@ -1,0 +1,43 @@
+@prefix : <http://p2o.tu-dresden.de/hazop#> .
+@prefix ex: <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dexpi: <http://www.dexpi.org#> .
+@prefix hazop: <http://p2o.tu-dresden.de/hazop#> .
+
+@base <http://p2o.tu-dresden.de/hazop> .
+
+<http://p2o.tu-dresden.de/hazop> rdf:type owl:Ontology ;
+  owl:versionIRI <http://p2o.tu-dresden.de/hazop/0.1> .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+### Inverse helper: Chamber -> SensingNozzle
+hazop:isChamberOf rdf:type owl:ObjectProperty ;
+  owl:inverseOf dexpi:hasChamber ;
+  rdfs:label "is chamber of"@en .
+
+### Inverse helper: SensingNozzle -> PSGF
+hazop:isSensingLocationOf rdf:type owl:ObjectProperty ;
+  owl:inverseOf dexpi:hasSensingLocation ;
+  rdfs:label "is sensing location of"@en .
+
+### Inverse helper: PSFG -> PIF
+hazop:isProcessSignalGeneratingFunctionOf rdf:type owl:ObjectProperty ;
+  owl:inverseOf dexpi:hasProcessSignalGeneratingFunction ;
+  rdfs:label "is process signal generating function of"@en .
+
+### Inferred shortcut: Equipment -> hasPIF
+hazop:hasPIF rdf:type owl:ObjectProperty ;
+  owl:propertyChainAxiom (
+    dexpi:hasChamber
+    hazop:isChamberOf
+    hazop:isSensingLocationOf
+    hazop:isProcessSignalGeneratingFunctionOf
+  ) ;
+  rdfs:label "has ProcessInstrumentationFunction"@en .
