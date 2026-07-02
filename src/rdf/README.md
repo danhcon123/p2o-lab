@@ -15,12 +15,12 @@ rdf/
   agents/               Turns a natural-language question into tool calls + an answer.
 ```
 
-| Path | What it is |
-|---|---|
-| `query.py` | Standalone CLI. Loads TTL files, runs one `.sparql` file against them, prints the result table. Not used by the agents — it's a manual debugging/exploration tool. |
-| `queries/*.sparql` | A library of saved queries (`inspect_*`, `check_*`, `get_*`) used with `query.py` while exploring the graph by hand. Not imported by any Python code. |
-| `tools/` | Python functions used by the agents. Each function loads the graph via `tools/graph_store.py` and returns a plain dict with a `status` field. See `tools/README.md` for the full function reference. |
-| `agents/` | Orchestration layer described below. |
+| Path                 | What it is                                                                                                                                                                                                |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `query.py`         | Standalone CLI. Loads TTL files, runs one`.sparql` file against them, prints the result table. Not used by the agents — it's a manual debugging/exploration tool.                                      |
+| `queries/*.sparql` | A library of saved queries (`inspect_*`, `check_*`, `get_*`) used with `query.py` while exploring the graph by hand. Not imported by any Python code.                                             |
+| `tools/`           | Python functions used by the agents. Each function loads the graph via`tools/graph_store.py` and returns a plain dict with a `status` field. See `tools/README.md` for the full function reference. |
+| `agents/`          | Orchestration layer described below.                                                                                                                                                                      |
 
 ## Agents architecture
 
@@ -73,10 +73,14 @@ cp .env.example .env
 
 For local Ollama, keep the default local settings. For Ollama Cloud, set `OLLAMA_BASE_URL=https://ollama.com/api`, use `OLLAMA_MODEL=gemma4:31b-cloud`, and add your own `OLLAMA_API_KEY`.
 
-
 ```bash
 # from the repo root
 python -m rdf.agents.orchestrator "What is the capacity of Tank-B001?"
+
+# if using uv, then
+uv sync
+cd src
+uv run python -m rdf.agents.orchestrator "What is the capacity of the Tank-B001?"
 ```
 
 This prints the full trace as JSON, e.g.:
