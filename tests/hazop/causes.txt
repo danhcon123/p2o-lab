@@ -1,8 +1,8 @@
 Node;Deviation;Causes
-1;NLF; Decreased/ cut-off flow from upstream due to any reason
-1;MF; Increased flow from upstream due to any reason
-1;NLF; Pump failure or trip
-1;NLF; Closure of ESDV by failure or error
+1;NLF;Decreased/ cut-off flow from upstream due to any reason
+1;MF;Increased flow from upstream due to any reason
+1;NLF;Pump failure or trip
+1;NLF;Closure of ESDV by failures or errors
 1;NLF;Closure of MOV by failure or error
 1;NLF;Not receiving by downstream
 1;NLF;Failure of FV or any elements in its control system and close more
