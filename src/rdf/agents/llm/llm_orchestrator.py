@@ -15,7 +15,7 @@ def answer_question_llm(question: str) -> dict:
     Python executes tools.
     The LLM answers only from tool results.
     """
-    max_steps = int(os.getenv("MAX_AGENT_STEPS", "3"))
+    max_steps = int(os.getenv("MAX_AGENT_STEPS", "5"))
 
     messages = build_initial_messages(question)
 
@@ -26,6 +26,9 @@ def answer_question_llm(question: str) -> dict:
         "facts": [],
         "status": "not_answerable",
         "answer": "",
+        "hazop_answer": "",
+        "technical_evidence": [],
+        "limitations": [],
     }
 
     for _step in range(max_steps):
@@ -60,10 +63,13 @@ def answer_question_llm(question: str) -> dict:
         if action == "final_answer":
             trace["status"] = decision.get("status", "answered")
             trace["answer"] = decision.get("answer", "")
+            trace["hazop_answer"] = decision.get("hazop_answer", "")
+            trace["technical_evidence"] = decision.get("technical_evidence", [])
+            trace["limitations"] = decision.get("limitations", [])
             return trace
 
         trace["status"] = "not_answerable"
-        trace["name"] = f"The LLM returned an invalid action: {action}"
+        trace["answer"] = f"The LLM returned an invalid action: {action}"
         return trace
 
     trace["status"] = "not_answerable"

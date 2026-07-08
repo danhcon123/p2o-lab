@@ -42,6 +42,56 @@ _QUERY_ALIASES = {
     "heat exchangers": "HeatExchanger",
 }
 
+# Everyday phrases -> broad PIF category.
+# These should return all instruments in that category.
+_PIF_CATEGORY_ALIASES = {
+    "temperature sensor": "temperature",
+    "temperature sensors": "temperature",
+    "temperature instrument": "temperature",
+    "temperature instruments": "temperature",
+    "temp sensor": "temperature",
+    "temp sensors": "temperature",
+
+    "level sensor": "level",
+    "level sensors": "level",
+    "filling level sensor": "level",
+    "füllstand sensor": "füllstand",
+    "füllstandssensor": "füllstand",
+
+    "pressure sensor": "pressure",
+    "pressure sensors": "pressure",
+    "drucksensor": "druck",
+    "druck sensor": "druck",
+
+    "flow sensor": "flow",
+    "flow sensors": "flow",
+    "durchflusssensor": "durchfluss",
+}
+
+# Everyday phrases -> narrower deterministic instrument role.
+# These should filter inside the broader category.
+_PIF_ROLE_ALIASES = {
+    "temperature element": "temperature_element",
+    "temperature elements": "temperature_element",
+    "temp element": "temperature_element",
+    "temp elements": "temperature_element",
+
+    "temperature transmitter": "temperature_transmitter",
+    "temperature transmitters": "temperature_transmitter",
+
+    "low level sensor": "level_low",
+    "low level sensors": "level_low",
+    "low-level sensor": "level_low",
+    "low-level sensors": "level_low",
+
+    "high high level sensor": "level_high_high",
+    "high-high level sensor": "level_high_high",
+    "level high high": "level_high_high",
+
+    "medium level sensor": "level_medium",
+    "medium-level sensor": "level_medium",
+}
+
 _DEXPI = "http://www.dexpi.org#"
 
 _SEARCH = """
@@ -178,7 +228,7 @@ ORDER BY ?label
 """
 
 def search_pifs(query: str) -> dict:
-    """Search instruments by tag (e.g. 'LSHH102A') or by category (e.g. 'level')."""
+    """Search instruments by tag, broad category, or deterministic instrument role."""
     needle = query.strip()
     if not needle:
         return {
@@ -186,34 +236,58 @@ def search_pifs(query: str) -> dict:
             "candidates": [],
             "status": "invalid_input",
         }
-    
-    needle_lc = needle.lower()
-    wanted_category = _KIND_TO_CATEGORY.get(needle_lc) # "level" -> "L", else None
-    
+
+    parsed = _parse_pif_query(needle)
+    needle_lc = _normalize_text(needle)
+
+    wanted_category = parsed["wanted_category"]
+    wanted_role = parsed["wanted_role"]
+
     graph = load_graph()
     candidates = []
+
     for label, number, category, function in graph.query(_ALL_PIFS):
         label_s = str(label)
         number_s = str(number) if number is not None else ""
+        tag_s = number_s or label_s.removeprefix("PIF_")
         category_s = str(category) if category is not None else None
+        function_s = str(function) if function is not None else None
 
-        # Keep this instrument if the query matches its kind OR its tag text.
+        role = _derive_instrument_role(tag_s, category_s, function_s)
+
         matches_kind = wanted_category is not None and category_s == wanted_category
-        matches_tag = needle_lc in label_s.lower() or needle_lc in number_s.lower()
+        matches_role = wanted_role is not None and role == wanted_role
+        matches_tag = needle_lc in _normalize_text(label_s) or needle_lc in _normalize_text(number_s)
 
+        # If the user asked for a narrow role, require the role match.
+        # Example: "temperature element" should return TE*, not TT*.
+        if wanted_role:
+            keep = matches_role
+        else:
+            keep = matches_kind or matches_tag
 
-        if matches_kind or matches_tag:
-            candidates.append({
+        if keep:
+            item = {
                 "label": label_s,
-                "tag": number_s or label_s.removeprefix("PIF_"),
-                                "category": category_s,
+                "tag": tag_s,
+                "category": category_s,
                 "category_name": _CATEGORY_NAMES.get(category_s, "unknown") if category_s else None,
-                "function_code": str(function) if function is not None else None,
-            })
+                "function_code": function_s,
+            }
+
+            if role:
+                item["instrument_role"] = role
+                item["instrument_role_source"] = "deterministic_tag_function_code_mapping"
+
+            candidates.append(item)
 
     return {
         "query": query,
+        "normalized_query": parsed["normalized_query"],
+        "wanted_category": wanted_category,
+        "wanted_role": wanted_role,
         "candidates": candidates,
+        "count": len(candidates),
         "status": "answered" if candidates else "no_data",
     }
 
@@ -256,4 +330,73 @@ def search_predicates(query: str) -> dict:
         "query": query,
         "candidates": candidates,
         "status": "answered" if candidates else "no_data",
+    }
+
+
+# ================================================================
+# HELPERS
+# ================================================================
+
+
+def _normalize_text(value: str) -> str:
+    """Normalize user query text for simple phrase matching."""
+    return " ".join(value.lower().replace("-", " ").split())
+
+
+def _role_to_category(role: str | None) -> str | None:
+    """Return broad PIF category for a deterministic role."""
+    if role in {"temperature_element", "temperature_transmitter"}:
+        return "T"
+    if role in {"level_low", "level_medium", "level_high_high"}:
+        return "L"
+    return None
+
+
+def _derive_instrument_role(tag: str, category: str | None, function_code: str | None) -> str | None:
+    """
+    Deterministically derive a human-readable instrument role from tag/function code.
+
+    Important: this is not raw RDF evidence. It is a deterministic tool-side mapping.
+    """
+    tag_u = tag.upper()
+    fc_u = (function_code or "").upper()
+
+    if category == "T":
+        if tag_u.startswith("TE") or fc_u == "E":
+            return "temperature_element"
+        if tag_u.startswith("TT") or fc_u in {"T", "TA"}:
+            return "temperature_transmitter"
+
+    if category == "L":
+        if tag_u.startswith("LSHH") or fc_u.startswith("SHH"):
+            return "level_high_high"
+        if tag_u.startswith("LSL") or fc_u.startswith("SL"):
+            return "level_low"
+        if tag_u.startswith("LSM") or fc_u.startswith("SM"):
+            return "level_medium"
+
+    return None
+
+
+def _parse_pif_query(query: str) -> dict:
+    """
+    Convert user wording into a broad category and/or a narrower role.
+    """
+    q = _normalize_text(query)
+
+    role = _PIF_ROLE_ALIASES.get(q)
+    if role:
+        return {
+            "normalized_query": q,
+            "wanted_category": _role_to_category(role),
+            "wanted_role": role,
+        }
+
+    category_word = _PIF_CATEGORY_ALIASES.get(q, q)
+    wanted_category = _KIND_TO_CATEGORY.get(category_word)
+
+    return {
+        "normalized_query": category_word,
+        "wanted_category": wanted_category,
+        "wanted_role": None,
     }

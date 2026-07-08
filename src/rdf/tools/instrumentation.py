@@ -2,7 +2,7 @@ from __future__ import annotations
 from rdflib import Literal
 from .graph_store import load_graph
 
-# Query all PIFs connected to an equipment chamber. 
+# Query all PIFs connected to an equipment through the equipment -> sensing nozzle <- SGF <- PIF path.
 # DISTINCT avoids duplicate rows if multiple RDF paths describe the same function
 _CHAMBER_PIFS = """
 PREFIX dexpi: <http://www.dexpi.org#>
@@ -35,7 +35,7 @@ def _tag_from_label(pif_label: str) -> str:
 
 
 def get_instrumentation_functions(equipment_id: str) -> dict:
-    """Return all instrumentation functions connected to one equipment."""
+    """Return all PIFs connected to an equipment through its sensing nozzles."""
     graph = load_graph()
 
     # Bind the selected equipment label into the chamber-based SPARQL query.

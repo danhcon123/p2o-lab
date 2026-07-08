@@ -105,7 +105,7 @@ Important: equipment_id must be the equipment label, e.g. "Tank-B001". Do not us
 4. get_level_monitoring
 Arguments:
 {"equipment_id": "string"}
-Use for "Füllstand", "Füllstandüberwachung", "level monitoring", "filling level", "überwacht Füllstand".
+Use for "Füllstand", "Füllstandsüberwachung", "level monitoring", "filling level", "überwacht Füllstand".
 Important: equipment_id must be the equipment label, e.g. "Tank-B001". Do not use URI.
 
 5. get_instrumentation_functions
@@ -119,6 +119,68 @@ Arguments:
 {"equipment_id": "string", "pif_label": "string"}
 Use only when the user asks why or how a specific PIF belongs to an equipment.
 Example pif_label: "PIF_LSHH102A".
+"""
+
+TOOL_DESCRIPTIONS_V1 = """
+Available tools:
+
+General tool rules:
+- Use labels, not URIs, when calling tools.
+- If the exact equipment_id is unknown, call search_equipment first.
+- If search_equipment returns candidates, use the candidate "label" as equipment_id for later tools.
+- Do not use the candidate "uri".
+- If a specific PIF must be explained, use its exact pif_label, e.g. "PIF_LSHH102A".
+
+1. search_equipment
+Arguments:
+{"query": "string"}
+Use for finding plant equipment/components and equipment classes, such as tanks, pumps, valves, vessels, heat exchangers, BallValve, or equipment count questions.
+Do not use for PIFs, sensors, transmitters, switches, or instrument categories.
+
+2. search_pifs
+Arguments:
+{"query": "string"}
+Use only for finding instruments/PIFs/sensors/transmitters/switches or instrument categories such as level, pressure, temperature, and flow.
+Do not use for valves, pumps, tanks, vessels, heat exchangers, or equipment-count questions.
+
+3. get_equipment_capacity
+Arguments:
+{"equipment_id": "string"}
+Use for storage, volume, capacity, "speichert", "Volumen", "0.5 m³", "nominalCapacityVolume".
+Important: equipment_id must be the equipment label, e.g. "Tank-B001". Do not use URI.
+
+4. get_level_monitoring
+Arguments:
+{"equipment_id": "string"}
+Use for questions about whether an equipment monitors level/Füllstand.
+Relevant keywords: "Füllstand", "Füllstandsüberwachung", "Füllstandüberwachung", "level monitoring", "filling level", "überwacht Füllstand".
+Important: equipment_id must be the equipment label, e.g. "Tank-B001". Do not use URI.
+
+5. get_instrumentation_functions
+Arguments:
+{"equipment_id": "string"}
+Use for general questions about all PIFs/instrumentation functions connected to an equipment.
+This returns PIFs whose signal-generating function senses at a nozzle/sensing location belonging to the equipment.
+Important: equipment_id must be the equipment label, e.g. "Tank-B001". Do not use URI.
+
+6. explain_equipment_pif_path
+Arguments:
+{"equipment_id": "string", "pif_label": "string"}
+Use when the agent needs to explain or prove why a specific PIF belongs to a specific equipment.
+Use for evidence/traceability questions, especially when the user asks with terms such as:
+"nachvollziehbar", "belegt", "zugeordnet", "Evidenz", "Grundlage", "traceable", "evidence", "proof", "assignment".
+Use this when the user asks whether a specific PIF/tag is documented or traceably assigned to an equipment.
+Examples:
+- "Ist LSHH102A für Tank-B001 nachvollziehbar belegt?"
+- "Wie ist LSL102D dem Tank-B001 zugeordnet?"
+- "Welche Evidenz zeigt, dass PIF_LSHH102A zu Tank-B001 gehört?"
+Also use this after get_instrumentation_functions or get_level_monitoring when the final answer needs RDF path evidence.
+
+Important:
+- equipment_id must be the exact equipment label, e.g. "Tank-B001".
+- pif_label must be the exact PIF label, e.g. "PIF_LSHH102A".
+- Do not use URI.
+- If the user mentions only a tag such as "LSHH102A" or "LSL102D", first resolve it to the exact pif_label, usually by using get_instrumentation_functions for the equipment or search_pifs if needed.
 """
 
 def execute_tool(tool_name: str, arguments: dict[str, Any]) -> dict[str, Any]:
