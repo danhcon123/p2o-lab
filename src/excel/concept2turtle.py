@@ -1,8 +1,10 @@
-#!/usr/bin/env python3
 """
-konzepte_to_turtle.py
----------------------
-Convert the 'Konzepte' sheet of an Excel workbook to a Turtle (RDF) file.
+concept2turtle.py
+
+Copyright (c) 2026- Dresden University of Technology, Process-to-Order Group
+Licensed under the MIT License. See LICENSE file in the project root for full license information.
+
+This module converts the 'Konzepte' sheet of an Excel workbook to a Turtle (RDF) file.
 Source references from the 'Quellen' sheet are added as dc:description annotations.
 
 Usage example:
@@ -11,8 +13,9 @@ Usage example:
         -o output.ttl \
         -p myns=http://myns.org/ \
         --p2o-base http://myvocab.org/p2o#
-"""
 
+Contributors: Leon Urbas
+"""
 import re
 import sys
 import argparse
