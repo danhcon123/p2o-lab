@@ -67,7 +67,7 @@ def main():
     # read file and extract relevant text column
     texts, labels = bow.read_csv(args.filename, args.documentcolumnname, args.labelcolumnname)
     
-    vocabulary, matrix = bow.bow(texts, args.tokenizer, args.normalize, args.language, args.stopwords)
+    _, matrix = bow.bow(texts, args.tokenizer, args.normalize, args.language, args.stopwords)
 
     train_multioutput(matrix,labels,args.split, args.randomseed)
 
