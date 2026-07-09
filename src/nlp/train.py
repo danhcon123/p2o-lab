@@ -54,6 +54,9 @@ def parse_args():
     parser.add_argument("--documentcolumnname", "-d", default="Document", help="Name of document column")
     parser.add_argument("--labelcolumnname","-l", default="Label", help="Name of label column")
 
+    parser.add_argument("--split","-S", default=0.25, type=float, help="split training/test, default = 0.25")
+    parser.add_argument("--randomseed","-R", default=42, type=int, help="random seed, default = 42")
+
     parser.add_argument("--outfile","-o", default=None, help="basename of outfile (stdout if ommitted)")
 
     return parser.parse_args()  
@@ -66,7 +69,7 @@ def main():
     
     vocabulary, matrix = bow.bow(texts, args.tokenizer, args.normalize, args.language, args.stopwords)
 
-    train_multioutput(matrix,labels)
+    train_multioutput(matrix,labels,args.split, args.randomseed)
 
 if __name__ == "__main__":
     main()

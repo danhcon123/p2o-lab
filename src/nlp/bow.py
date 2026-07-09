@@ -97,6 +97,10 @@ def build_stopwords(normalizer : str, use_stopwords : Any, base : list[str]) -> 
 # Printing BoW as dots or x
 ###############################################################################
 def print_bow_matrix_x(vocabulary, matrix, max_rows : int = 10):
+    header = ""
+    for i in range(0,len(vocabulary),10):
+        header += f"{i // 10:<10}"  # Divide by 10 to get the leading digit and align it
+    print(f"  {header}")
     for i, row in enumerate(matrix[:max_rows].toarray()):
         row_str = "".join((f"{val}" if val > 0 else ".") for val in row)
         print(f"{i}|{row_str}")
