@@ -40,4 +40,4 @@ venv.bak/
 
 # VSCODE IDE
 .vscode/
-.env
+# .env # needed for running tests out of vscode suite
