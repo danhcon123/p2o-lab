@@ -1,0 +1,26 @@
+Node;Deviation;Causes
+1;NLF;Decreased/ cut-off flow from upstream due to any reason
+1;MF;Increased flow from upstream due to any reason
+1;NLF;Pump failure or trip
+1;NLF;Closure of ESDV by failures or errors
+1;NLF;Closure of MOV by failure or error
+1;NLF;Not receiving by downstream
+1;NLF;Failure of FV or any elements in its control system and close more
+1;MF;Excess pump is brought in service by error
+1;MF;Failure of FV or any elements in its control system and open more
+1;HP;Tank filling or breathing
+1;HP;External fire case
+1;HP;Thermal expansion of trapped liquid in case of box-up in any location of streams
+1;HP;Not receiving Methanol by downstream
+1;HL;Operator fault to identify the correct level in storage tank during tank has inlet
+1;HL;Transferring of Methanol from another tank to this tank due to any reason
+1;LL;Operator fault to identify the correct level in storage tank during tank has outlet
+1;LL;Transferring of Methanol from this tank to other tank due to any reason
+2;NLF;Closure or not opening of manual valves around Pig Launcher
+2;HP;Heat source such as sun radiation during box-up condition
+3;HP;Opening of PCV by failure or error
+3;HP;Drum filling or breathing
+3;LP;Closure of PCV by failure or error when it should be open
+3;HL;Drainage to drum and pump does not start in proper time due to any reason
+3;HL;Not receiving by truck due to any reason
+3;LL;Pump does not stop in proper time due to any reason

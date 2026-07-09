@@ -53,8 +53,8 @@ Explanation:
 Expected output files:
 
 ```text
-build\pydexpi_graph.html
-build\pydexpi_graph.ttl
+src\build\pydexpi_graph.html
+src\build\pydexpi_graph.ttl
 ```
 
 ---
