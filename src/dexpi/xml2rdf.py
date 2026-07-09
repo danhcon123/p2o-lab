@@ -1,7 +1,7 @@
 """
 xml2rdf.py
 
-Copyright (c) 2026- Dresden University of Technology, Process-to-Order Group
+Copyright (c) 2026 Dresden University of Technology, Process-to-Order Group
 Licensed under the MIT License. See LICENSE file in the project root for full license information.
 
 This module converts the 'Konzepte' sheet of an Excel workbook to a Turtle (RDF) file.
