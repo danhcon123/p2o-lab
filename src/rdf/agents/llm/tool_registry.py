@@ -120,6 +120,12 @@ Arguments:
 Use only when the user asks why or how a specific PIF belongs to an equipment.
 Verifies the OWL-inferred hazop:hasPIF relation and returns its supporting RDF path.
 Example pif_label: "PIF_LSHH102A".
+
+Hard constraints:
+- pif_label must be an exact value returned as "pif_label" by search_pifs or get_instrumentation_functions and normally starts with "PIF_".
+- A tag such as "LSL102D" is not a pif_label and must never be passed directly.
+- If only an instrument tag is available, resolve it to an exact pif_label before calling explain_equipment_pif_path.
+
 """
 
 TOOL_DESCRIPTIONS_V1 = """
