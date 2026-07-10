@@ -118,6 +118,7 @@ Important: equipment_id must be the equipment label, e.g. "Tank-B001". Do not us
 Arguments:
 {"equipment_id": "string", "pif_label": "string"}
 Use only when the user asks why or how a specific PIF belongs to an equipment.
+Verifies the OWL-inferred hazop:hasPIF relation and returns its supporting RDF path.
 Example pif_label: "PIF_LSHH102A".
 """
 
@@ -167,6 +168,7 @@ Important: equipment_id must be the equipment label, e.g. "Tank-B001". Do not us
 Arguments:
 {"equipment_id": "string", "pif_label": "string"}
 Use when the agent needs to explain or prove why a specific PIF belongs to a specific equipment.
+The tool verifies the OWL-inferred hazop:hasPIF relation and returns the explicit RDF path supporting that inference.
 Use for evidence/traceability questions, especially when the user asks with terms such as:
 "nachvollziehbar", "belegt", "zugeordnet", "Evidenz", "Grundlage", "traceable", "evidence", "proof", "assignment".
 Use this when the user asks whether a specific PIF/tag is documented or traceably assigned to an equipment.

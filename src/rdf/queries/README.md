@@ -48,7 +48,7 @@ This proves that `Tank-B001` has level-monitoring evidence in the RDF graph.
 This task defines a HAZOP shortcut relation in:
 
 ```text
-model/hazop/hazop_metamodel_1.ttl
+src/rdf/tools/hazop_metamodel_1.ttl
 ```
 
 The ontology defines `hazop:hasPIF` as an inferred relation using a property chain over the DEXPI path:
@@ -81,7 +81,7 @@ Run it with OWL inference:
 
 ```bash
 python -m rdf.query ./src/dexpi/build/pydexpi_graph.ttl \
-  ./model/hazop/hazop_metamodel_1.ttl \
+  ./src/rdf/tools/hazop_metamodel_1.ttl \
   -q ./src/rdf/queries/check_inferred_has_pif.sparql \
   -i owl
 ```
@@ -109,7 +109,7 @@ Run it with:
 
 ```bash
 python -m rdf.query ./src/dexpi/build/pydexpi_graph.ttl \
-  ./model/hazop/hazop_metamodel_1.ttl \
+  ./src/rdf/tools/hazop_metamodel_1.ttl \
   -q ./src/rdf/queries/check_inferred_level_monitoring.sparql \
   -i owl
 ```
