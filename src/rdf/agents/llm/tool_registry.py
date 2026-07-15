@@ -119,13 +119,17 @@ Arguments:
 {"equipment_id": "string", "pif_label": "string"}
 Use only when the user asks why or how a specific PIF belongs to an equipment.
 Verifies the OWL-inferred hazop:hasPIF relation and returns its supporting RDF path.
-Example pif_label: "PIF_LSHH102A".
 
-Hard constraints:
-- pif_label must be an exact value returned as "pif_label" by search_pifs or get_instrumentation_functions and normally starts with "PIF_".
-- A tag such as "LSL102D" is not a pif_label and must never be passed directly.
-- If only an instrument tag is available, resolve it to an exact pif_label before calling explain_equipment_pif_path.
+Argument rules:
 
+- pif_label must use the exact PIF-label format and start with PIF_.
+- If the user or a previous tool provides an instrument tag such as LSL102D, convert it to PIF_LSL102D before calling this tool.
+- Do not pass an instrument tag without the PIF_ prefix.
+If the input is a natural-language description rather than an exact tag, resolve it to an exact instrument tag first and then co- nstruct the PIF label.
+
+Correct argument:{"equipment_id": "Tank-B001", "pif_label": "PIF_LSHH102A"}
+Wrong argument:{"equipment_id": "Tank-B001", "pif_label": "LSHH102A"}
+Example conversion:LSL102D -> PIF_LSL102D
 """
 
 TOOL_DESCRIPTIONS_V1 = """
@@ -182,13 +186,20 @@ Examples:
 - "Ist LSHH102A für Tank-B001 nachvollziehbar belegt?"
 - "Wie ist LSL102D dem Tank-B001 zugeordnet?"
 - "Welche Evidenz zeigt, dass PIF_LSHH102A zu Tank-B001 gehört?"
-Also use this after get_instrumentation_functions or get_level_monitoring when the final answer needs RDF path evidence.
+Also use it after get_instrumentation_functions or get_level_monitoring when RDF path evidence is required.
 
-Important:
-- equipment_id must be the exact equipment label, e.g. "Tank-B001".
-- pif_label must be the exact PIF label, e.g. "PIF_LSHH102A".
-- Do not use URI.
-- If the user mentions only a tag such as "LSHH102A" or "LSL102D", first resolve it to the exact pif_label, usually by using get_instrumentation_functions for the equipment or search_pifs if needed.
+Argument rules:
+equipment_id: exact equipment label, e.g. "Tank-B001".
+
+pif_label: exact PIF label starting with "PIF_".
+Convert instrument tags by adding the prefix:
+"LSL102D" → "PIF_LSL102D"
+Never pass an unprefixed tag or a URI.
+For natural-language descriptions, first resolve the exact instrument tag, then add "PIF_".
+Correct:
+{"equipment_id": "Tank-B001", "pif_label": "PIF_LSHH102A"}
+Wrong:
+{"equipment_id": "Tank-B001", "pif_label": "LSHH102A"}
 """
 
 def execute_tool(tool_name: str, arguments: dict[str, Any]) -> dict[str, Any]:

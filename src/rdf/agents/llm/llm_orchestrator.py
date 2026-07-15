@@ -45,14 +45,20 @@ def answer_question_llm(question: str) -> dict:
                 trace["answer"] = "The LLM returned invalid tool arguments."
                 return trace
 
-            arguments = _resolve_equipment_from_observations(arguments, trace["facts"])
-            result = execute_tool(tool_name, arguments)
+            model_arguments = dict(arguments)
+            executed_arguments = _resolve_equipment_from_observations(
+                arguments, trace["facts"]
+            )
+            result = execute_tool(tool_name, executed_arguments)
 
             trace["tool_calls"].append(tool_name)
             trace["facts"].append(
                 {
                     "tool": tool_name,
-                    "arguments": arguments,
+                    # Keep "arguments" for backward compatibility.
+                    # "arguments": executed_arguments,
+                    "model_arguments": model_arguments,
+                    "executed_arguments": executed_arguments,
                     "result": result,
                 }
             )
