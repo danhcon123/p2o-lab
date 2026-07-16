@@ -39,23 +39,34 @@ def analogy_question(vectors, word1, word2, word3) -> list[tuple[str, float]]:
 def parse_args():
     parser = argparse.ArgumentParser(description="Word2Vec Analogy Solver")
     parser.add_argument("-m","--model", type=Path, default="GoogleNews-vectors-negative300.bin.gz", help="Path to the pretrained Word2Vec model")
-    parser.add_argument("-a", "--analogy", required=True, help="Analogy question in the format 'word1:word2, word3:?'")
+    parser.add_argument("-a", "--analogy", help="Analogy question in the format 'word1:word2, word3:?'")
+    parser.add_argument("-n", "--neighbourhood", help="Get the most similar words to a given word")
     return parser.parse_args()
 
 def main():
     args = parse_args()
     vectors = load_model(args.model)
 
-   # Parse the analogy question
-    try:
-        word1, word2, word3 = parse_analogy_question(args.analogy)
-        # Solve the analogy
-        result_vector = vectors.query(word1) - vectors.query(word2) + vectors.query(word3)
-        # Find similar words
-        similar_words = vectors.similar_to_vector(result_vector, topn=5)
-        print(f"The words that match '{word3}' are: {similar_words}")
-    except Exception as e:
-        print(f"Invalid analogy format. Please use the format 'word1:word2, word3:?'. Error: {e}")
+    # Parse the analogy question
+    if args.analogy:
+        try:
+            word1, word2, word3 = parse_analogy_question(args.analogy)
+            # Solve the analogy
+            result_vector = vectors.query(word1) - vectors.query(word2) + vectors.query(word3)
+            # Find similar words
+            similar_words = vectors.similar_to_vector(result_vector, topn=5)
+            print(f"The words that match '{word3}' are: {similar_words}")
+        except Exception as e:
+            print(f"Invalid analogy format. Please use the format 'word1:word2, word3:?'. Error: {e}")
+
+    # Get neighbourhood of a word
+    if args.neighbourhood:
+        try:
+            word = args.neighbourhood
+            similar_words = vectors.similar_to_vector(vectors.query(word), topn=5)
+            print(f"The most similar words to '{word}' are: {similar_words}")
+        except Exception as e:
+            raise ValueError(f"Error: {e}. The word is not in the vocabulary.")
 
 if __name__ == "__main__":
     main()

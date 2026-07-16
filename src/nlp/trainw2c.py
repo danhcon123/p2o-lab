@@ -185,9 +185,9 @@ def main():
     txt_path = f"{args.output}.txt"
     save_embeddings_txt(model, ix_to_word, txt_path)
 
-    # 5. Convert to .magnitude
-    magnitude_path = f"{args.output}.magnitude"
-    convert_to_magnitude(txt_path, magnitude_path)
+    # 5. Convert to .magnitude (currently does not work due to issues with gensim)
+    # magnitude_path = f"{args.output}.magnitude"
+    # convert_to_magnitude(txt_path, magnitude_path)
 
 if __name__ == "__main__":
     main()
