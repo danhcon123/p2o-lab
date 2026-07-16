@@ -10,7 +10,7 @@ from rdf.agents.fallback.fallback_orchestrator import answer_question_fallback
 
 load_dotenv()
 
-def answer_question(question: str) -> dict:
+def answer_question(question: str, verbose: bool) -> dict:
     """
     Main entry point.
 
@@ -21,7 +21,7 @@ def answer_question(question: str) -> dict:
 
     if provider == "ollama":
         try:
-            return answer_question_llm(question)
+            return answer_question_llm(question, verbose)
         except LLMClientError as exc:
             fallback = answer_question_fallback(question)
             fallback["llm_error"] = str(exc)
@@ -37,7 +37,8 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("question", type=str)
+    parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
 
-    result = answer_question(args.question)
+    result = answer_question(args.question, args.verbose)
     print(json.dumps(result, indent=2, ensure_ascii=False))

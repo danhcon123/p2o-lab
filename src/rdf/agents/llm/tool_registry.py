@@ -13,6 +13,7 @@ from rdf.tools.level_monitoring import get_level_monitoring
 from rdf.tools.instrumentation import get_instrumentation_functions
 from rdf.tools.explain_path import explain_equipment_pif_path
 from rdf.tools.search import search_equipment, search_pifs, search_predicates
+from rdf.tools.nozzle import get_nozzle
 
 ToolFunction = Callable[..., dict[str, Any]]
 
@@ -25,12 +26,14 @@ TOOL_REGISTRY: dict[str, ToolFunction] = {
     "get_level_monitoring": get_level_monitoring,
     "get_instrumentation_functions": get_instrumentation_functions,
     "explain_equipment_pif_path": explain_equipment_pif_path,
+    "get_nozzle": get_nozzle,
 }
 
 _EQUIPMENT_TOOLS = {
     "get_equipment_capacity",
     "get_level_monitoring",
-    "get_instrumentation_functions"
+    "get_instrumentation_functions",
+    "get_nozzle",
 }
 
 _PIF_PATH_TOOL = "explain_equipment_pif_path"
@@ -130,6 +133,7 @@ If the input is a natural-language description rather than an exact tag, resolve
 Correct argument:{"equipment_id": "Tank-B001", "pif_label": "PIF_LSHH102A"}
 Wrong argument:{"equipment_id": "Tank-B001", "pif_label": "LSHH102A"}
 Example conversion:LSL102D -> PIF_LSL102D
+
 """
 
 TOOL_DESCRIPTIONS_V1 = """
@@ -200,6 +204,12 @@ Correct:
 {"equipment_id": "Tank-B001", "pif_label": "PIF_LSHH102A"}
 Wrong:
 {"equipment_id": "Tank-B001", "pif_label": "LSHH102A"}
+
+7. get_nozzle
+Arguments:
+{"equipment_id": "string"}
+Use to get Nozzles of a equipment for e.g. "Tank-B001".
+Important: equipment_id must be the equipment label, e.g. "Tank-B001". Do not use URI.
 """
 
 def execute_tool(tool_name: str, arguments: dict[str, Any]) -> dict[str, Any]:

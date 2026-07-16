@@ -34,3 +34,4 @@ def get_equipment_capacity(equipment_id: str) -> dict:
         "unit": parts[1] if len(parts) > 1 else "",
         "status": "answered",
     }
+
