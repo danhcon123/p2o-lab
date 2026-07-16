@@ -13,6 +13,7 @@ from rdflib import Graph, Namespace
 # working directory doesn't matter (CLI vs pytest run from different cwds).
 SRC_DIR = Path(__file__).resolve().parents[2]
 DEFAULT_GRAPH = SRC_DIR / "dexpi" / "build" / "pydexpi_graph.ttl"
+DEFAULT_HAZOP_ONTOLOGY = Path(__file__).with_name("hazop_metamodel_1.ttl")
 
 
 DEXPI = Namespace("http://www.dexpi.org#")
@@ -65,4 +66,17 @@ def load_graph(
         key,
         str(ontology_path) if ontology_path else None,
         reasoner,
+    )
+
+
+def load_unreasoned_graph() -> Graph:
+    """Load the plant graph and HAZOP ontology without materialization."""
+    return load_graph(ontology_path=DEFAULT_HAZOP_ONTOLOGY)
+
+
+def load_reasoned_graph() -> Graph:
+    """Load the plant graph and materialize OWL-RL entailments."""
+    return load_graph(
+        ontology_path=DEFAULT_HAZOP_ONTOLOGY,
+        reasoner="owlrl",
     )

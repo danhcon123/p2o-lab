@@ -39,8 +39,7 @@ Run the XML-to-RDF converter from the project root folder:
 Example command:
 
 ```powershell
-# From project root
-python -m src.dexpi.xml2rdf "tests\dexpi_1\AEM_DEXPI_full_visual_v7_1_k001_cleanup.xml" -i -r -b build
+python -m dexpi.xml2rdf "tests\dexpi_1\AEM_DEXPI_full_visual_v7_1_k001_cleanup.xml" -i -r -b "src\dexpi\build"
 ```
 
 Explanation:
