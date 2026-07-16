@@ -1,17 +1,17 @@
 import re
 from pathlib import Path
 import argparse
-from typing import Any, AnyStr, Union
 
 import pandas as pd
 import numpy as np
 from sklearn.feature_extraction.text import CountVectorizer, TfidfTransformer
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
+from typing import Any, AnyStr, Union, Callable
 
-from nltk.stem import PorterStemmer, WordNetLemmatizer
-from nltk.corpus import stopwords
-import nltk
+from nltk.stem import PorterStemmer, WordNetLemmatizer # pyright: ignore[reportMissingTypeStubs]
+from nltk.corpus import stopwords # pyright: ignore[reportMissingTypeStubs]
+import nltk # pyright: ignore[reportMissingTypeStubs]
 
 nltk.download("stopwords")
 nltk.download("punkt")
@@ -52,14 +52,14 @@ NORMALIZE_CHOICES = [STEMMING, LEMMATIZING, NONE]
 # Tokenizers
 ###############################################################################
 DEFAULT_REGEX = r"[A-Za-zÄÖÜäöüß0-9-]+"
-def make_regex_tokenizer(pattern : AnyStr, normalizer : str):
+def make_regex_tokenizer(pattern : str, normalizerType : str) -> Callable[[str], list[str|bytes]]:
     regex = re.compile(pattern)
 
-    if normalizer == STEMMING:
+    if normalizerType == STEMMING:
         stemmer = PorterStemmer()
         return lambda text: [stemmer.stem(t) for t in regex.findall(text.lower())]
 
-    elif normalizer == LEMMATIZING:
+    elif normalizerType == LEMMATIZING:
         lemmatizer = WordNetLemmatizer()
         return lambda text: [lemmatizer.lemmatize(t) for t in regex.findall(text.lower())]
 
@@ -79,15 +79,15 @@ def get_stopwords(language: str) -> list[str]:
     else:
         raise ValueError(f"Unsupported language {language}.")
 
-def build_stopwords(normalizer : str, use_stopwords : Any, base : list[str]) -> Union[list[str],None]:
-    if not use_stopwords:
+def build_stopwords(normalizerType : str, useStopwords : Any, base : list[str]) -> Union[list[str],None]:
+    if not useStopwords:
         return None
 
-    if normalizer == STEMMING:
+    if normalizerType == STEMMING:
         stemmer = PorterStemmer()
         return [stemmer.stem(w) for w in base]
 
-    elif normalizer == LEMMATIZING:
+    elif normalizerType == LEMMATIZING:
         lemmatizer = WordNetLemmatizer()
         return [lemmatizer.lemmatize(w) for w in base]
 
@@ -118,8 +118,8 @@ def print_cooccurrence(vocabulary, matrix, max_terms=20, binary=True):
     co = (X.T @ X).toarray()             # (terms x terms)
     np.fill_diagonal(co, 0)              # ignore self co-occurrence
 
-    n = min(max_terms, len(feature_names))
-    terms = feature_names[:n]
+    n = min(max_terms, len(X.feature_names))
+    terms = X.feature_names[:n]
 
     # header
     header = "".ljust(12) + "".join(t[:6].ljust(7) for t in terms)
@@ -144,10 +144,11 @@ def print_tfidf_matrix(vocabulary, matrix, max_rows=10, decimals=2):
     transformer = TfidfTransformer()
     tfidf = transformer.fit_transform(matrix)
 
-    for i, row in enumerate(tfidf[:max_rows].toarray()):
+    for i, row in enumerate(tfidf[:max_rows]):
+        values = dict(zip(row.indices, row.data))   # col -> tfidf value
         row_str = " ".join(
-            (f"{val:.{decimals}f}" if val > 0 else ".".ljust(decimals + 2))
-            for val in row
+            (f"{values[c]:.{decimals}f}" if c in values else ".".ljust(decimals + 2))
+            for c in range(row.shape[1])
         )
         print(f"{i}| {row_str}")
 
@@ -191,14 +192,14 @@ def parse_args():
 
     return parser.parse_args()  
 
-def bow(texts : pd.Series[Any], tokenizer : str, normalize : str, language : str, stopwords : list[str]):
+def bow(texts : pd.Series[Any], regex : str, doNormalize : str, language : str, useStopwords : list[str]):
 
-    # create tokenizer
-    tokenizer = make_regex_tokenizer(tokenizer, normalize)
+    # create tokenizer callable
+    tokenizer = make_regex_tokenizer(regex, doNormalize)
 
     # get and build stopwords (optional)
     base_stopwords = get_stopwords(language)
-    stopwords = build_stopwords(normalize, stopwords, base_stopwords)
+    stopwords = build_stopwords(doNormalize, useStopwords, base_stopwords)
 
     # vectorize texts
     vectorizer = CountVectorizer(tokenizer=tokenizer, stop_words=stopwords)
