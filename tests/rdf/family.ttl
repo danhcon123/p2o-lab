@@ -1,0 +1,41 @@
+@prefix : <http://example.org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Define classes
+:Person a rdfs:Class .
+
+# Define properties
+:hasParent a owl:ObjectProperty;
+    rdfs:domain :Person ;
+    rdfs:range :Person .
+:hasChild a owl:ObjectProperty ;
+    owl:inverseOf :hasParent .
+
+:hasGrandParent a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Person .
+
+:hasGrandParent owl:propertyChainAxiom ( :hasParent :hasParent ) .
+
+:hasSibling a owl:ObjectProperty, owl:SymmetricProperty ;
+    owl:propertyChainAxiom ( :hasParent :hasChild ) .
+
+# Define individuals
+:Alice a :Person .
+:Bob a :Person .
+:Charlie a :Person .
+
+# Define relationships
+:Bob :hasParent :Alice .
+:Emily :hasParent :Alice .
+:Bob :hasParent :David .
+:Charlie :hasParent :Bob .
+
+# Expected Inferences: 
+# :Emily a :Person
+# :David a :Person
+# :Charlie :hasGrandParent :Alice 
+# :Bob :hasSibling :Emily .
+# :Emily :hasSibling :Bob .

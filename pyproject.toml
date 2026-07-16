@@ -16,6 +16,10 @@ dependencies = [
     "requests",
     "scikit-learn>=1.9.0",
     "nltk>=3.10.0",
+    "magnitude>=1.1.2",
+    "pymagnitude-lite>=0.1.143",
+    "pypdf2>=3.0.1",
+    "torch>=2.13.0",
 ]
 
 [dependency-groups]
@@ -23,6 +27,9 @@ dev = [
     "pytest>=9.0.3",
     "ruff>=0.15.12",
 ]
+
+[tool.uv.extra-build-dependencies]
+pymagnitude = ["imp"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
