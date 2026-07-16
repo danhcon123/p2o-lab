@@ -7,7 +7,7 @@ from rdf.agents.llm.prompts import build_initial_messages, build_tool_observatio
 from rdf.agents.llm.tool_registry import execute_tool
 
 
-def answer_question_llm(question: str) -> dict:
+def answer_question_llm(question: str, verbose: bool) -> dict:
     """
     Ollama tool-caling loop.
 
@@ -18,6 +18,8 @@ def answer_question_llm(question: str) -> dict:
     max_steps = int(os.getenv("MAX_AGENT_STEPS", "5"))
 
     messages = build_initial_messages(question)
+    if verbose: 
+        print(messages)
 
     trace = {
         "question": question,

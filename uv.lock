@@ -606,15 +606,6 @@ wheels = [
 ]
 
 [[package]]
-name = "magnitude"
-version = "1.1.2"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/b0/c0/c6617a007b302a42433c93e3ba9d5de39175267f614415689aeb7203a38c/magnitude-1.1.2.tar.gz", hash = "sha256:8823a4c534848adc9856bebd51b8c38dfbd82da31e0fb321672fc8fd5301aae4", size = 1746578, upload-time = "2025-07-29T05:24:11.576Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a1/3a/6e99f7a2a20935b058e79125763ad7169ea29caa6bbc304867fcca96685a/magnitude-1.1.2-py3-none-any.whl", hash = "sha256:e857bc68e0a404b164c1dcb85c84a99d3eb3ec266c2cb427f9ba303a87121ce4", size = 14744, upload-time = "2025-07-29T05:24:09.37Z" },
-]
-
-[[package]]
 name = "markupsafe"
 version = "3.0.3"
 source = { registry = "https://pypi.org/simple" }
@@ -1028,7 +1019,6 @@ name = "p2o-lab"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "magnitude" },
     { name = "matplotlib" },
     { name = "nltk" },
     { name = "openpyxl" },
@@ -1053,7 +1043,6 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "magnitude", specifier = ">=1.1.2" },
     { name = "matplotlib", specifier = ">=3.11.0" },
     { name = "nltk", specifier = ">=3.10.0" },
     { name = "openpyxl", specifier = ">=3.1.5" },
