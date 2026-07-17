@@ -1,0 +1,17 @@
+@startuml
+'User: Hazop Operator
+'LLMOrchestrator: Skript on Local Computer 
+'OlamaModel: LLm either on Cloud or on local computer
+'rdfGraph: dexpi convertet to .ttl format
+
+User -> LLMOrchestrator: userPrompt
+LLMOrchestrator -> OlamaModel: userPrompt + System Prompt + Tool prompt
+OlamaModel -> LLMOrchestrator: rdf Tool name + rdf Tool arguments
+LLMOrchestrator -> rdfGraph: sparqlQuery with args from OlamaModel
+rdfGraph -> LLMOrchestrator: Query result
+LLMOrchestrator -> OlamaModel: Query result
+OlamaModel -> OlamaModel: Decides if further querys are executed or if Answer is sufficient
+OlamaModel -> LLMOrchestrator: Final result
+LLMOrchestrator -> User: Result in standardized json structure
+
+@enduml
