@@ -15,12 +15,13 @@ rdf/
   agents/               Turns a natural-language question into tool calls + an answer.
 ```
 
-| Path                 | What it is                                                                                                                                                                                                |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `query.py`         | Standalone CLI. Loads TTL files, runs one`.sparql` file against them, prints the result table. Not used by the agents — it's a manual debugging/exploration tool.                                      |
-| `queries/*.sparql` | A library of saved queries (`inspect_*`, `check_*`, `get_*`) used with `query.py` while exploring the graph by hand. Not imported by any Python code.                                             |
+
+| Path               | What it is                                                                                                                                                                                          |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `query.py`         | Standalone CLI. Loads TTL files, runs one`.sparql` file against them, prints the result table. Not used by the agents — it's a manual debugging/exploration tool.                                  |
+| `queries/*.sparql` | A library of saved queries (`inspect_*`, `check_*`, `get_*`) used with `query.py` while exploring the graph by hand. Not imported by any Python code.                                               |
 | `tools/`           | Python functions used by the agents. Each function loads the graph via`tools/graph_store.py` and returns a plain dict with a `status` field. See `tools/README.md` for the full function reference. |
-| `agents/`          | Orchestration layer described below.                                                                                                                                                                      |
+| `agents/`          | Orchestration layer described below.                                                                                                                                                                |
 
 ## Agents architecture
 
@@ -63,7 +64,7 @@ Both paths return the same trace shape: `question`, `mode`, `tool_calls`, `facts
 
 ## Running the agent
 
-⚠️ Before running the agent, the DEXPI XML must already be converted to a `.ttl` knowledge graph and saved under `src/dexpi/build/`, for example `src/dexpi/build/your_turtle_file.ttl`. The instructions for generating this file are described in `../../INSTRUCTION.md`.
+⚠️ Before running the agent, the DEXPI XML must already be converted to a `.ttl` knowledge graph and saved under `src/dexpi/build/`, for example `src/dexpi/build/your_turtle_file.ttl`. The instructions for generating this file are described in [`../../INSTRUCTION.md`](../../INSTRUCTION.md).
 
 Before using the LLM/Ollama path, copy the `.env.example` file in the repository root to a new `.env` file, also in the repository root:
 
