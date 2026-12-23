@@ -26,11 +26,15 @@ def get_nozzle(equipment_id: str) -> dict:
     if not cap_rows:
         return {"equipment": equipment_id, "status": "no_data"}
 
-    raw = str(cap_rows[0][0]).strip()
-    parts = raw.split(maxsplit=1)
+    # Return all unique Nozzles
+    nozzles = sorted({
+        str(row[0]).strip()
+        for row in cap_rows
+    })
+    
     return {
         "equipment": equipment_id,
-        "nozzle": parts,
+        "nozzle": nozzles,
         "status": "answered",
     }
 
